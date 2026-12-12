@@ -117,6 +117,8 @@ export interface SingleFormulaSpec {
    */
   scoringBase: 'rawWeighted' | 'normalizedScale';
   scale: number;
+  /** normalizedScale에서 stdScore 정규화 분모: 200(이론만점 200 기준) 또는 'maxStd'(해당연도 전국최고표점 기준, 기본값) */
+  stdDenominator?: 200 | 'maxStd';
   /** fixed: 지정된 전 영역 반영, topN: 국/수/탐/(영) 중 상위 N개 영역 선택 */
   selectionMode?: 'fixed' | 'topN';
   topNCount?: number;

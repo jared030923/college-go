@@ -244,3 +244,7 @@
    - `vite.config.ts`(`loadEnv` 기반 `VITE_BASE_PATH`), `.gitignore`, `.github/workflows/deploy.yml`을 구성하고 `https://github.com/jared030923/college-go`에 푸시 후 GitHub Actions(`Deploy to GitHub Pages`) 배포를 완료했다.
    - **라이브 URL**: `https://jared030923.github.io/college-go/`
    - 라이브 페이지 브라우저 실접속 검증 결과 HTTP 200 OK, `/college-go/data/masterDataset.json` 정상 로드, 콘솔 에러 0건, 서강대(`512.29 / 550`)·계명대(`396.50 / 400`) 정상 렌더링 확인 완료.
+4. **긴급 엔진·자동백분위 근본 수정 및 재배포 (`2026-12-13`)**:
+   - **변표 객체 파싱 버그 수정 (`scripts/build-dataset-from-master.mjs`)**: `buildLinearTable()`이 JSON 객체형 변표(세종·숙명·숭실·기준 변표 3종)를 빈 `{}`로 파싱하던 문제와 `conv-std-mid` 오타를 수정하고, 42개 변표 전체가 `0..100` 101키를 갖는지 빌드 시 `assert` 검증을 추가했다.
+   - **표준점수 200점 고정분모 vs 최고표점 비율 분리 (`src/engine/types.ts`, `src/engine/calculator.ts`, `scripts/build-dataset-from-master.mjs`)**: `stdDenominator: 200 | 'maxStd'`를 도입해 세종대·고려대·경희대·한국외대·건국대·동국대·국민대·광운대 등 200점 기준 원점수 대학이 최고표점(139) 분모로 1.44배 과대계산되던 버그를 해결했다. 아울러 한양대(`R0012`~`R0014`, `R0487`) `scale`을 수능 90% 기준 `900점`으로, 경희대 예체능(`R0490`) 수학 미반영(`60/-/40`) 파싱을 보정했다.
+   - **2027 확정 자동 백분위 분포 교체 (`src/data/scoreDistribution.ts`, `src/engine/scoreLookup.ts`, `src/components/ScoreInputPanel.tsx`)**: 탐구 17과목 임시 추정 함수(`buildInquiryCuts`)를 제거하고, 평가원 2027 확정 과목별 최고점·최고백분위 및 1~8등급 확정 표준점수/백분위로 교체했다(예: 생윤 55점 → `59% 5등급`, 지구과학Ⅰ 57점 → `71% 4등급`, 세종대 AI로봇학과 `667.48 vs 709.32` = `불합격`).

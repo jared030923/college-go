@@ -213,13 +213,17 @@ function resolveAreaNormalized100(
   metric: AreaMetric,
   stdScore: number,
   percentile: number,
-  maxStd: number
+  maxStd: number,
+  stdDenominator?: 200 | 'maxStd'
 ): number {
   if (metric === 'percentile') {
     return percentile;
   }
-  // Both stdScore and stdScoreRatio normalize cleanly against examStats maxStd onto 0~100
-  return maxStd > 0 ? (stdScore / maxStd) * 100 : 0;
+  if (metric === 'stdScoreRatio') {
+    return maxStd > 0 ? (stdScore / maxStd) * 100 : 0;
+  }
+  const denom = stdDenominator === 200 ? 200 : maxStd;
+  return denom > 0 ? (stdScore / denom) * 100 : 0;
 }
 
 interface EffectiveInquiryResult {
@@ -420,21 +424,30 @@ export function evaluateSingleFormula(
       spec.koreanMetric,
       score.korean.stdScore,
       score.korean.percentile,
-      examStats.koreanMaxStd
+      examStats.koreanMaxStd,
+      spec.stdDenominator
     );
     const mathNorm = resolveAreaNormalized100(
       spec.mathMetric,
       score.math.stdScore,
       score.math.percentile,
-      examStats.mathMaxStd
+      examStats.mathMaxStd,
+      spec.stdDenominator
     );
 
     const table = spec.conversionTableId ? tableMap.get(spec.conversionTableId) : undefined;
     let inqMax = examStats.inquiryMaxStd;
     if (spec.inquiryMetric === 'percentile') {
       inqMax = 100;
+    } else if (
+      spec.stdDenominator === 200 &&
+      (spec.inquiryMetric === 'stdScore' || spec.inquiryMetric === 'convertedStdScore')
+    ) {
+      // 200점 고정 분모 체계에서는 탐구 1과목 평균 만점 100점 (= 2과목 합 200점) 기준
+      inqMax = 100;
     } else if (spec.inquiryMetric === 'convertedStdScore' && table) {
-      const maxTablePoint = Math.max(...Object.values(table.points));
+      const vals = Object.values(table.points);
+      const maxTablePoint = vals.length > 0 ? Math.max(...vals) : 0;
       inqMax = maxTablePoint > 0 ? maxTablePoint : examStats.inquiryMaxStd;
     }
     const inqNorm = inqMax > 0 ? (inqAvgValue / inqMax) * 100 : 0;

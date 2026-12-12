@@ -31,11 +31,23 @@ export function getSubjectStdBounds(subjectKey: string): {
 }
 
 function buildAnchorPoints(curve: SubjectCurveSpec): [number, number][] {
+  const pcts = curve.gradePercentiles ?? GRADE_CUMULATIVE_PERCENTILES;
+  const maxPct = curve.maxPercentile ?? 100;
   const pts: [number, number][] = [[curve.minStd, 0]];
   for (let i = curve.gradeCuts.length - 1; i >= 0; i--) {
-    pts.push([curve.gradeCuts[i], GRADE_CUMULATIVE_PERCENTILES[i]]);
+    const s = curve.gradeCuts[i];
+    const p = pcts[i];
+    if (pts[pts.length - 1][0] === s) {
+      pts[pts.length - 1] = [s, Math.max(pts[pts.length - 1][1], p)];
+    } else {
+      pts.push([s, p]);
+    }
   }
-  pts.push([curve.maxStd, 100]);
+  if (pts[pts.length - 1][0] === curve.maxStd) {
+    pts[pts.length - 1] = [curve.maxStd, maxPct];
+  } else {
+    pts.push([curve.maxStd, maxPct]);
+  }
   return pts;
 }
 
@@ -57,10 +69,11 @@ export function lookupScoreFromStd(
   }
 
   const anchors = buildAnchorPoints(curve);
+  const maxPct = curve.maxPercentile ?? 100;
   let percentile = 0;
 
   if (clampedVal >= curve.maxStd) {
-    percentile = 100;
+    percentile = maxPct;
   } else if (clampedVal <= curve.minStd) {
     percentile = 0;
   } else {
@@ -94,7 +107,8 @@ export function lookupStdFromPercentile(
   const anchors = buildAnchorPoints(curve);
 
   let stdScore = curve.minStd;
-  if (p >= 100) {
+  const maxPct = curve.maxPercentile ?? 100;
+  if (p >= maxPct) {
     stdScore = curve.maxStd;
   } else if (p <= 0) {
     stdScore = curve.minStd;

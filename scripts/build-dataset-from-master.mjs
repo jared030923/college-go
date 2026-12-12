@@ -28,9 +28,23 @@ function readCsvTable(filePath) {
   return { headers, col, rows };
 }
 
-function buildLinearTable(anchors) {
+function normalizeAnchors(anchors) {
+  if (!anchors) return [];
+  if (Array.isArray(anchors)) {
+    return anchors.map((pair) => [Number(pair[0]), Number(pair[1])]).filter(([p, v]) => Number.isFinite(p) && Number.isFinite(v));
+  }
+  if (typeof anchors === 'object') {
+    return Object.entries(anchors)
+      .map(([k, v]) => [Number(k), Number(v)])
+      .filter(([p, v]) => Number.isFinite(p) && Number.isFinite(v));
+  }
+  return [];
+}
+
+function buildLinearTable(rawAnchors) {
   const result = {};
-  if (!Array.isArray(anchors) || anchors.length === 0) return result;
+  const anchors = normalizeAnchors(rawAnchors);
+  if (anchors.length === 0) return result;
   if (anchors.length === 1) {
     for (let p = 0; p <= 100; p++) result[p] = anchors[0][1];
     return result;
@@ -497,23 +511,31 @@ function main() {
   const convTbl = readCsvTable(path.join(MASTER_DIR, 'conversion_tables.csv'));
 
   // 1. Conversion Tables
-  const baselineMidRow = convTbl.rows.find((c) => c.conv_table_id === 'conv-std-mid');
-  const fallbackAnchors = baselineMidRow?.anchors_json
-    ? JSON.parse(baselineMidRow.anchors_json)
-    : [[0, 35], [50, 54], [70, 59.2], [90, 65.1], [100, 69.8]];
+  const rawAnchorsById = new Map();
+  for (const row of convTbl.rows) {
+    if (row.anchors_json) {
+      try {
+        const parsed = JSON.parse(row.anchors_json);
+        if (normalizeAnchors(parsed).length > 0) {
+          rawAnchorsById.set(row.conv_table_id, parsed);
+        }
+      } catch {
+        // ignore invalid json
+      }
+    }
+  }
+  const fallbackAnchors =
+    rawAnchorsById.get('conv-major-integrated') ??
+    [[0, 30.53], [50, 49.57], [70, 57.1], [90, 63.53], [100, 69.24]];
 
   const conversionTables = [];
   const convIdByUnivName = new Map();
 
   for (const row of convTbl.rows) {
-    let anchors = fallbackAnchors;
-    if (row.anchors_json) {
-      try {
-        anchors = JSON.parse(row.anchors_json);
-      } catch {
-        anchors = fallbackAnchors;
-      }
-    }
+    const anchors =
+      rawAnchorsById.get(row.conv_table_id) ??
+      rawAnchorsById.get(row.fallback_table_id) ??
+      fallbackAnchors;
     const isBaseline = row.group_code === 'baseline';
     const label = isBaseline
       ? row.university_name
@@ -521,10 +543,13 @@ function main() {
         ? `${row.university_name} 2027 변표`
         : `${row.university_name} (2027 ${row.status}·참고변표)`;
 
+    const points = buildLinearTable(anchors);
+    assert.equal(Object.keys(points).length, 101, `Conversion table ${row.conv_table_id} did not produce 101 points`);
+
     conversionTables.push({
       id: row.conv_table_id,
       label,
-      points: buildLinearTable(anchors),
+      points,
     });
 
     if (!isBaseline && !convIdByUnivName.has(row.university_name)) {
@@ -614,6 +639,9 @@ function main() {
       const kmEiMatch = rwText.match(
         /(\d+(?:\.\d+)?)%[^/]*\/\s*(\d+(?:\.\d+)?)%[^/]*\/\s*(?:감점|가산|미반영|-)\s*\/\s*(\d+(?:\.\d+)?)%/
       );
+      const kNoMathEiMatch = rwText.match(
+        /(\d+(?:\.\d+)?)%[^/]*\/\s*-\s*\/\s*(?:감점|가산|미반영|-)\s*\/\s*(\d+(?:\.\d+)?)%/
+      );
       const fourSlashMatch = rwText.match(
         /^\s*(\d+(?:\.\d+)?)\s*%?\s*\/\s*(\d+(?:\.\d+)?)\s*%?\s*\/\s*(\d+(?:\.\d+)?)\s*%?\s*\/\s*(\d+(?:\.\d+)?)/
       );
@@ -627,6 +655,11 @@ function main() {
         wm = Number(kmEiMatch[2]);
         we = 0;
         wi = Number(kmEiMatch[3]);
+      } else if (kNoMathEiMatch) {
+        wk = Number(kNoMathEiMatch[1]);
+        wm = 0;
+        we = 0;
+        wi = Number(kNoMathEiMatch[2]);
       } else if (fourSlashMatch) {
         wk = Number(fourSlashMatch[1]);
         wm = Number(fourSlashMatch[2]);
@@ -646,13 +679,48 @@ function main() {
     }
 
     const mType = r.metric_type;
+    const rawMetText = `${r.raw_metric || ''} ${r.raw_weights || ''}`;
     const isStdRatio = mType === 'std_ratio' || r.calc_mode === 'max_std_ratio';
-    const isStd = mType === 'stdScore' || mType === 'standard_score' || mType === '표준점수+자체변표' || mType === 'convertedStdScore' || mType === 'conv_std' || isStdRatio;
-    const isConv = mType === 'convertedStdScore' || mType === 'conv_std' || mType === '표준점수+자체변표' || r.conv_table_required === 'Y';
+    const isMixedStd = mType === 'mixed' && /국[·・]?수\s*표준점수/.test(rawMetText);
+    const isStd = mType === 'stdScore' || mType === 'standard_score' || mType === '표준점수+자체변표' || mType === 'convertedStdScore' || mType === 'conv_std' || isStdRatio || isMixedStd;
+    const isConv = mType === 'convertedStdScore' || mType === 'conv_std' || mType === '표준점수+자체변표' || r.conv_table_required === 'Y' || (isMixedStd && /변표|변환표준점수/.test(rawMetText));
 
     const koreanMetric = isStdRatio ? 'stdScoreRatio' : isStd ? 'stdScore' : 'percentile';
     const mathMetric = isStdRatio ? 'stdScoreRatio' : isStd ? 'stdScore' : 'percentile';
     const inquiryMetric = isConv ? 'convertedStdScore' : isStd ? 'stdScore' : 'percentile';
+
+    const MAX_STD_RATIO_UNIVS = new Set([
+      '서울시립대학교',
+      '숙명여자대학교',
+      '숭실대학교',
+      '인하대학교',
+      '아주대학교',
+      '한양대학교 ERICA',
+      '한양대학교 (ERICA)',
+      '한양대학교(ERICA)',
+      '서울과학기술대학교',
+      '성균관대학교',
+      '중앙대학교',
+      '충북대학교',
+      '건국대학교 (글로컬캠퍼스)',
+      '차의과학대학교',
+      '전남대학교',
+      '경상국립대학교',
+      '울산대학교',
+      '한림대학교',
+      '대구가톨릭대학교',
+      '광주과학기술원',
+      '한양대학교',
+    ]);
+    const mentionsMaxStd = /최고점|최고표점|최고표준점수/.test(`${r.raw_scale || ''} ${r.raw_metric || ''}`);
+    const usesStd200 =
+      !isRawWeighted &&
+      !isStdRatio &&
+      isStd &&
+      !mentionsMaxStd &&
+      !MAX_STD_RATIO_UNIVS.has(univRec.name) &&
+      !MAX_STD_RATIO_UNIVS.has(r.university_name);
+    const stdDenominator = usesStd200 ? 200 : 'maxStd';
 
     const rawInqCnt = Number(r.inquiry_count);
     const inquiryCount = rawInqCnt === 2 ? 2 : 1;
@@ -708,6 +776,7 @@ function main() {
       label: `${r.admission_type} · ${r.formula_type}`.slice(0, 80),
       scoringBase,
       scale,
+      ...(scoringBase === 'normalizedScale' && isStd ? { stdDenominator } : {}),
       ...topNConfig,
       koreanMetric,
       mathMetric,

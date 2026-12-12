@@ -60,11 +60,11 @@ describe('2027 CSAT lookupScoreFromStd & lookupStdFromPercentile', () => {
   it('maps 2027 inquiry subjects using subject-specific maxStd and grade1Cut', () => {
     expect(lookupScoreFromStd('생활과 윤리', 65)).toMatchObject({
       stdScore: 65,
-      percentile: 100,
+      percentile: 98,
       grade: 1,
     });
     expect(lookupScoreFromStd('생활과 윤리', 63)).toMatchObject({
-      percentile: 96,
+      percentile: 93,
       grade: 1,
     });
     expect(lookupScoreFromStd('정치와 법', 77)).toMatchObject({
@@ -81,9 +81,20 @@ describe('2027 CSAT lookupScoreFromStd & lookupStdFromPercentile', () => {
       grade: 1,
     });
     expect(lookupScoreFromStd('화학Ⅱ', 69)).toMatchObject({
-      percentile: 96,
+      percentile: 98,
       grade: 1,
     });
+
+    // User-reported regression: 생윤 55 (5등급), 지구과학Ⅰ 57 (4등급), 국어 106 (5등급), 수학 123 (2등급)
+    const saeng55 = lookupScoreFromStd('생활과 윤리', 55);
+    expect(saeng55.grade).toBe(5);
+    expect(saeng55.percentile).toBeLessThan(62);
+    expect(saeng55.percentile).toBeGreaterThanOrEqual(41);
+
+    const earth57 = lookupScoreFromStd('지구과학Ⅰ', 57);
+    expect(earth57.grade).toBe(4);
+    expect(earth57.percentile).toBeLessThan(78);
+    expect(earth57.percentile).toBeGreaterThanOrEqual(61);
   });
 
   it('inverse-maps percentile to monotonic stdScore', () => {
@@ -610,12 +621,57 @@ describe('csvAdapter and nationwide dataset validation', () => {
     expect(kaist.totalScore).toBeLessThan(600);
 
     const konkukFreeM = calculateUniversityScore(topNat, formulaMap.get('R0500')!, undefined, DEFAULT_EXAM_STATS, DEFAULT_DATASET.conversionTables);
-    expect(konkukFreeM.totalScore).toBeGreaterThan(900);
-    expect(konkukFreeM.totalScore).toBeLessThanOrEqual(1000);
+    expect(konkukFreeM.totalScore).toBeGreaterThan(640);
+    expect(konkukFreeM.totalScore).toBeLessThanOrEqual(800);
+
+    // 5. All 42 conversion tables must have 101 points (0..100), and stdDenominator=200 + Sejong AI Robot regression
+    for (const ct of DEFAULT_DATASET.conversionTables) {
+      expect(Object.keys(ct.points).length).toBe(101);
+    }
+
+    const repKor = lookupScoreFromStd('국어', 106);
+    const repMath = lookupScoreFromStd('수학', 123);
+    const repInq1 = lookupScoreFromStd('생활과 윤리', 55);
+    const repInq2 = lookupScoreFromStd('지구과학Ⅰ', 57);
+    const repScore: StudentScore = {
+      korean: { subject: '화법과 작문', stdScore: repKor.stdScore, percentile: repKor.percentile, grade: repKor.grade },
+      math: { subject: '미적분', stdScore: repMath.stdScore, percentile: repMath.percentile, grade: repMath.grade },
+      english: { grade: 2 },
+      history: { grade: 3 },
+      inquiry1: { category: '사탐', subject: '생활과 윤리', stdScore: repInq1.stdScore, percentile: repInq1.percentile, grade: repInq1.grade },
+      inquiry2: { category: '과탐', subject: '지구과학Ⅰ', stdScore: repInq2.stdScore, percentile: repInq2.percentile, grade: repInq2.grade },
+    };
+    const sejongAiRobot = DEFAULT_DATASET.departments.find((d) => d.id === 'D0840')!;
+    const sejongUniv = DEFAULT_DATASET.universities.find((u) => u.id === sejongAiRobot.universityId)!;
+    const sejongPred = predictDepartment(
+      repScore,
+      sejongAiRobot,
+      sejongUniv,
+      formulaMap.get(sejongAiRobot.formulaId!)!,
+      DEFAULT_EXAM_STATS,
+      DEFAULT_DATASET.conversionTables
+    );
+    expect(sejongPred.verdict).toBe('불합격');
+    expect(sejongPred.myScore).toBeGreaterThan(640);
+    expect(sejongPred.myScore).toBeLessThan(690);
+
+    for (const rid of ['R0006', 'R0028', 'R0031', 'R0045', 'R0052']) {
+      const out = calculateUniversityScore(topNat, formulaMap.get(rid)!, undefined, DEFAULT_EXAM_STATS, DEFAULT_DATASET.conversionTables);
+      expect(out.totalScore).toBeGreaterThan(630);
+      expect(out.totalScore).toBeLessThan(760);
+    }
+    const khuNatOut = calculateUniversityScore(topNat, formulaMap.get('R0018')!, undefined, DEFAULT_EXAM_STATS, DEFAULT_DATASET.conversionTables);
+    expect(khuNatOut.totalScore).toBeGreaterThan(360);
+    expect(khuNatOut.totalScore).toBeLessThan(460);
+
+    const hanyangNatOut = calculateUniversityScore(topNat, formulaMap.get('R0013')!, undefined, DEFAULT_EXAM_STATS, DEFAULT_DATASET.conversionTables);
+    expect(hanyangNatOut.scale).toBe(900);
+    expect(hanyangNatOut.totalScore).toBeGreaterThan(780);
+    expect(hanyangNatOut.totalScore).toBeLessThanOrEqual(900);
 
     const wku = calculateUniversityScore(topNat, formulaMap.get('R0645')!, undefined, DEFAULT_EXAM_STATS, DEFAULT_DATASET.conversionTables);
-    expect(wku.totalScore).toBeGreaterThan(350);
-    expect(wku.totalScore).toBeLessThanOrEqual(410);
+    expect(wku.totalScore).toBeGreaterThan(290);
+    expect(wku.totalScore).toBeLessThanOrEqual(350);
 
     for (const rid of ['R0860', 'R0529']) {
       const out = calculateUniversityScore(topNat, formulaMap.get(rid)!, undefined, DEFAULT_EXAM_STATS, DEFAULT_DATASET.conversionTables);

@@ -208,18 +208,23 @@ export const ScoreInputPanel: React.FC<ScoreInputPanelProps> = ({
       </div>
 
       {/* 2027 표점 -> 백분위/등급 자동입력 토글 */}
-      <label className="mb-3 flex cursor-pointer items-center justify-between gap-2 rounded-xl border border-indigo-200 bg-indigo-50/70 px-3 py-2 text-xs">
-        <span className="flex items-center gap-1.5 font-semibold text-indigo-900">
-          <Wand2 className="h-3.5 w-3.5 text-indigo-600" />
-          2027 표점 입력 시 백분위·등급 자동계산
-        </span>
-        <input
-          type="checkbox"
-          checked={autoMapStd}
-          onChange={(e) => setAutoMapStd(e.target.checked)}
-          className="h-4 w-4 rounded border-indigo-300 text-indigo-600"
-        />
-      </label>
+      <div className="mb-3 rounded-xl border border-indigo-200 bg-indigo-50/70 px-3 py-2 text-xs">
+        <label className="flex cursor-pointer items-center justify-between gap-2">
+          <span className="flex items-center gap-1.5 font-semibold text-indigo-900">
+            <Wand2 className="h-3.5 w-3.5 text-indigo-600" />
+            2027 표점 입력 시 백분위·등급 자동계산
+          </span>
+          <input
+            type="checkbox"
+            checked={autoMapStd}
+            onChange={(e) => setAutoMapStd(e.target.checked)}
+            className="h-4 w-4 rounded border-indigo-300 text-indigo-600"
+          />
+        </label>
+        <p className="mt-1 text-[10px] leading-snug text-indigo-700/80">
+          2027 확정 1~8등급 컷 구간 보간값입니다. 성적통지표가 있으면 백분위·등급 칸을 직접 수정하세요.
+        </p>
+      </div>
 
       {/* 원클릭 성적 프리셋 */}
       <div className="mb-3 space-y-1.5">
