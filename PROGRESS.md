@@ -222,3 +222,25 @@
   - 교육대·교원대·누락 국립: 전국 교육대 9교(부산교대는 부산대 통합 반영), 한국교원대, 국립군산대
   - 전문대학: 136교 별도 조사본 존재, 웹앱 미연동
 - **다음 재개 추천 순서**: Batch 1-F(`group-L/M` 의·한의·보건·중견 사립 10교) → 2027 탐구 변표 미공지 25개교 공지 시 반영.
+
+---
+
+## 2단계~3단계: 2027 정확도 보강 · 웹앱 성능/UX 개선 · 실화면 QA · GitHub Pages 배포 완료 (2026-12-12)
+
+1. **1단계 — 2027 실전 정확도 보강**:
+   - **2027 기준 변표 보정 (`data/master/conversion_tables.csv`)**: 수능 성적 통지(12/11) 이후 25개 미공지 대학은 입학처 순차 공지(12월 중순~23일 예정) 전까지 추측 입력 없이 `미공지`를 유지하되, 공통 기준 변표(`conv-sky-hum`, `conv-sky-nat`, `conv-major-integrated`)를 실제 2027 확정 공지 3교(세종·숙명·숭실) 실채점 분포(`100→69.24 ~ 0→30.53`) 기준으로 정밀 보정했다.
+   - **전수 공식 스캔 및 7개 규칙 컴파일 버그 수정 (`scripts/build-dataset-from-master.mjs`, `src/engine/__tests__/engine.test.ts`)**:
+     - `서강대(R0023, R0024)`: `rawWeighted` A/B형(`국×1.1+수×1.3+탐×0.6` vs `국×1.3+수×1.1+탐×0.6`) `bestOf` 2트랙(`scale: 550`)으로 정상 컴파일(13,553점 폭주 → 512.29점).
+     - `KAIST(R0583)`: `rawWeighted` `1/1/1` 배수 및 `과탐Ⅱ 5% 가산`(`scienceIIBonusRate`) 정확 파싱(13,780점 → 516.72점).
+     - `건국대 KU자유전공학부(R0500)`: A형(40/30/10/20)·B형(30/40/10/20) `bestOf` 반영(295점 과소계산 → 967.95점).
+     - `원광대(R0645)`: `국·수 중 상위1 + 영 + 탐1` `bestOf` 반영(592/400점 초과 → 398/400점).
+     - `목원대(R0860)`·`평택대(R0529)`: `topN` 후보에 포함된 한국사 비율표 중복 가산 제거(1592/1334점 → 1000점 이하 정상화).
+     - `화성의과학대(R0953)`: `국·수·영 중 2 + 탐2` `bestOf` 3트랙 반영(1055/720점 → 720점 이내 정상화).
+2. **2단계 — 초기 번들 경량화 · UX 개선 · 프로덕션 실화면 QA**:
+   - `scripts/build-dataset-from-master.mjs`가 `public/data/masterDataset.json`을 함께 생성하고, `src/App.tsx`가 `${import.meta.env.BASE_URL}data/masterDataset.json`을 비동기 `fetch()`로 로드하도록 변경(`STORAGE_KEYS.dataset = 'collegego.dataset.v6'`, 로딩/재시도 UI 및 기준일·예측 건수·면책 안내 `<footer>` 추가).
+   - 프로덕션 빌드 JS 번들이 **3.13 MB → 345.53 kB (gzip 101.30 kB)**로 약 **89% 경량화**되었고 Vite 대용량 청크 경고가 0건으로 해소되었다(`validate:master`, `sync:dataset`, `validate:data`, `npm test` 18/18, `npm run build` 전부 통과).
+   - `vite preview`(`http://127.0.0.1:4173`) 실화면 QA 6개 시나리오(초기 fetch·헤더/푸터, 프리셋 3종 전환, 서강대·계명대·단국대 천안 정밀 예측, 전체 탐색·포트폴리오 담기, 데이터 관리 검증 탭 `오류 0건`, 모바일 `390×844` 레이아웃) 전 항목 **PASS**, 콘솔 에러 0건.
+3. **3단계 — GitHub Pages 자동 배포 및 라이브 검증**:
+   - `vite.config.ts`(`loadEnv` 기반 `VITE_BASE_PATH`), `.gitignore`, `.github/workflows/deploy.yml`을 구성하고 `https://github.com/jared030923/college-go`에 푸시 후 GitHub Actions(`Deploy to GitHub Pages`) 배포를 완료했다.
+   - **라이브 URL**: `https://jared030923.github.io/college-go/`
+   - 라이브 페이지 브라우저 실접속 검증 결과 HTTP 200 OK, `/college-go/data/masterDataset.json` 정상 로드, 콘솔 에러 0건, 서강대(`512.29 / 550`)·계명대(`396.50 / 400`) 정상 렌더링 확인 완료.
