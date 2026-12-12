@@ -1,0 +1,629 @@
+import { describe, expect, it } from 'vitest';
+import { DEFAULT_CONVERSION_TABLES } from '../../data/conversionTables.ts';
+import { DEFAULT_EXAM_STATS, SCORE_PRESETS } from '../../data/examStats.ts';
+import { DEFAULT_FORMULAS } from '../../data/formulas.ts';
+import { DEFAULT_DATASET } from '../../data/index.ts';
+import {
+  calculateUniversityScore,
+  lookupConversionTable,
+} from '../calculator.ts';
+import {
+  generateCutlineTemplateCsv,
+  importCutlineCsv,
+  importPublicCatalogCsv,
+  parseCsv,
+} from '../csvAdapter.ts';
+import { diagnosePortfolio } from '../portfolio.ts';
+import { predictAll, predictDepartment } from '../predictor.ts';
+import {
+  lookupScoreFromStd,
+  lookupStdFromPercentile,
+} from '../scoreLookup.ts';
+import type {
+  DepartmentEntry,
+  PortfolioSlots,
+  StudentScore,
+  UniversityRecord,
+} from '../types.ts';
+import { validateDataset } from '../validator.ts';
+
+const topNat = SCORE_PRESETS[0].score;
+const upperHum = SCORE_PRESETS[1].score;
+const midBal = SCORE_PRESETS[2].score;
+
+describe('2027 CSAT lookupScoreFromStd & lookupStdFromPercentile', () => {
+  it('maps 2027 official Korean and Math maxStd and grade cuts accurately', () => {
+    expect(lookupScoreFromStd('국어', 139)).toMatchObject({
+      stdScore: 139,
+      percentile: 100,
+      grade: 1,
+    });
+    expect(lookupScoreFromStd('국어', 130)).toMatchObject({
+      stdScore: 130,
+      percentile: 96,
+      grade: 1,
+    });
+    expect(lookupScoreFromStd('국어', 125)).toMatchObject({
+      percentile: 89,
+      grade: 2,
+    });
+    expect(lookupScoreFromStd('수학', 139)).toMatchObject({
+      percentile: 100,
+      grade: 1,
+    });
+    expect(lookupScoreFromStd('수학', 127)).toMatchObject({
+      percentile: 96,
+      grade: 1,
+    });
+  });
+
+  it('maps 2027 inquiry subjects using subject-specific maxStd and grade1Cut', () => {
+    expect(lookupScoreFromStd('생활과 윤리', 65)).toMatchObject({
+      stdScore: 65,
+      percentile: 100,
+      grade: 1,
+    });
+    expect(lookupScoreFromStd('생활과 윤리', 63)).toMatchObject({
+      percentile: 96,
+      grade: 1,
+    });
+    expect(lookupScoreFromStd('정치와 법', 77)).toMatchObject({
+      stdScore: 77,
+      percentile: 100,
+      grade: 1,
+    });
+    expect(lookupScoreFromStd('정치와 법', 68)).toMatchObject({
+      percentile: 96,
+      grade: 1,
+    });
+    expect(lookupScoreFromStd('화학Ⅱ', 75)).toMatchObject({
+      percentile: 100,
+      grade: 1,
+    });
+    expect(lookupScoreFromStd('화학Ⅱ', 69)).toMatchObject({
+      percentile: 96,
+      grade: 1,
+    });
+  });
+
+  it('inverse-maps percentile to monotonic stdScore', () => {
+    const p80 = lookupStdFromPercentile('국어', 80);
+    const p95 = lookupStdFromPercentile('국어', 95);
+    const p99 = lookupStdFromPercentile('국어', 99);
+    expect(p80.stdScore).toBeLessThan(p95.stdScore);
+    expect(p95.stdScore).toBeLessThanOrEqual(p99.stdScore);
+  });
+});
+
+describe('lookupConversionTable', () => {
+  it('returns exact anchor points and linearly interpolates intermediate percentiles', () => {
+    const table = DEFAULT_CONVERSION_TABLES[0];
+    expect(lookupConversionTable(table, 95)).toBe(67.1);
+    expect(lookupConversionTable(table, 97)).toBe(68.0);
+    expect(lookupConversionTable(table, 96)).toBe(67.55);
+    expect(lookupConversionTable(table, 95.5)).toBeCloseTo(67.32, 2);
+  });
+});
+
+describe('calculateUniversityScore — 8 rule types', () => {
+  it('computes SNU rawWeighted with science II bonus and checks eligibility', () => {
+    const snuNat = DEFAULT_FORMULAS.find((f) => f.id === 'snu-nat')!;
+    const out = calculateUniversityScore(
+      topNat,
+      snuNat,
+      undefined,
+      DEFAULT_EXAM_STATS,
+      DEFAULT_CONVERSION_TABLES
+    );
+    expect(out.eligible).toBe(true);
+    // 2027 topNat: 133*1 + 134*1.2 (160.8) + (67+65)*0.8 (105.6) + 3.0 (생II) = 402.4
+    expect(out.totalScore).toBe(402.4);
+    expect(out.advantageTags).toContain('과탐Ⅱ 가산 ×1');
+
+    const ineligibleOut = calculateUniversityScore(
+      upperHum,
+      snuNat,
+      undefined,
+      DEFAULT_EXAM_STATS,
+      DEFAULT_CONVERSION_TABLES
+    );
+    expect(ineligibleOut.eligible).toBe(false);
+    expect(ineligibleOut.ineligibleReasons.length).toBeGreaterThanOrEqual(2);
+  });
+
+  it('auto-selects the higher variant in bestOf formula (SKKU 2027 가군 인문)', () => {
+    const skkuHum = DEFAULT_FORMULAS.find((f) => f.id === 'skku-ga-hum')!;
+    const mathHeavyScore: StudentScore = {
+      ...upperHum,
+      korean: { subject: '화법과 작문', stdScore: 118, percentile: 77, grade: 3 },
+      math: { subject: '확률과 통계', stdScore: 137, percentile: 99, grade: 1 },
+    };
+    const out = calculateUniversityScore(
+      mathHeavyScore,
+      skkuHum,
+      undefined,
+      DEFAULT_EXAM_STATS,
+      DEFAULT_CONVERSION_TABLES
+    );
+    expect(out.selectedVariantLabel).toContain('수학 우수형');
+    expect(out.appliedRulesSummary[0]).toContain('수학 우수형');
+  });
+
+  it('selects top N areas in topN formula (Hallym 일반 top 3)', () => {
+    const hallymTop3 = DEFAULT_FORMULAS.find((f) => f.id === 'hallym-top3')!;
+    const weakKorScore: StudentScore = {
+      ...midBal,
+      korean: { subject: '화법과 작문', stdScore: 95, percentile: 40, grade: 5 },
+      english: { grade: 1 },
+    };
+    const out = calculateUniversityScore(
+      weakKorScore,
+      hallymTop3,
+      undefined,
+      DEFAULT_EXAM_STATS,
+      DEFAULT_CONVERSION_TABLES
+    );
+    const korItem = out.breakdown.find((b) => b.area === '국어');
+    expect(korItem?.contribution).toBe(0);
+    expect(korItem?.weightLabel).toContain('미반영');
+  });
+
+  it('verifies 2027 top-15 rules: SNU II+II(+5), Yonsei 통합형, SKKU 군별/미적3%, KHU 영어감점·과탐+8, Konkuk A/B, Sogang 다군', () => {
+    // 1. SNU II+II = +5점 (vs I+II = +3점)
+    const snuNat = DEFAULT_FORMULAS.find((f) => f.id === 'snu-nat')!;
+    const doubleSci2: StudentScore = {
+      ...topNat,
+      inquiry1: { category: '과탐', subject: '물리학Ⅱ', stdScore: 66, percentile: 98, grade: 1 },
+      inquiry2: { category: '과탐', subject: '생명과학Ⅱ', stdScore: 65, percentile: 96, grade: 1 },
+    };
+    const snuOut = calculateUniversityScore(
+      doubleSci2,
+      snuNat,
+      undefined,
+      DEFAULT_EXAM_STATS,
+      DEFAULT_CONVERSION_TABLES
+    );
+    const bonusRow = snuOut.breakdown.find((b) => b.area === '가산점');
+    expect(bonusRow?.contribution).toBe(5);
+
+    // 2. Yonsei 2027 상경 통합형: no 사탐 가산 (whereas 인문형 has 사탐 3% 가산)
+    const yonseiInt = DEFAULT_FORMULAS.find((f) => f.id === 'yonsei-integrated')!;
+    const yonseiHum = DEFAULT_FORMULAS.find((f) => f.id === 'yonsei-hum')!;
+    const yIntOut = calculateUniversityScore(upperHum, yonseiInt, undefined, DEFAULT_EXAM_STATS, DEFAULT_CONVERSION_TABLES);
+    const yHumOut = calculateUniversityScore(upperHum, yonseiHum, undefined, DEFAULT_EXAM_STATS, DEFAULT_CONVERSION_TABLES);
+    expect(yIntOut.advantageTags).not.toContain('사탐 가산');
+    expect(yHumOut.advantageTags).toContain('사탐 가산');
+
+    // 3. SKKU 2027: 나군은 백분위, 다군은 탐구 1과목, 미적분 3% 가산, 사범대 제외
+    const skkuDaHum = DEFAULT_FORMULAS.find((f) => f.id === 'skku-da-hum')!;
+    const calcInHum: StudentScore = {
+      ...upperHum,
+      math: { subject: '미적분', stdScore: 130, percentile: 97, grade: 1 },
+    };
+    const skkuDaOut = calculateUniversityScore(calcInHum, skkuDaHum, undefined, DEFAULT_EXAM_STATS, DEFAULT_CONVERSION_TABLES);
+    expect(skkuDaOut.advantageTags).toContain('미적분 가산');
+    expect(skkuDaOut.breakdown.some((b) => b.area === '탐구(1과목)')).toBe(true);
+    expect(DEFAULT_DATASET.departments.some((d) => d.universityId === 'skku' && d.college === '사범대학')).toBe(false);
+
+    // 4. Kyung Hee 2027: 영어 2등급 감점 0점, 3등급 -2점, 과탐 2과목 +8점
+    const khuNat = DEFAULT_FORMULAS.find((f) => f.id === 'khu-nat')!;
+    const khuEng2 = calculateUniversityScore(
+      { ...topNat, english: { grade: 2 } },
+      khuNat,
+      undefined,
+      DEFAULT_EXAM_STATS,
+      DEFAULT_CONVERSION_TABLES
+    );
+    const khuEng3 = calculateUniversityScore(
+      { ...topNat, english: { grade: 3 } },
+      khuNat,
+      undefined,
+      DEFAULT_EXAM_STATS,
+      DEFAULT_CONVERSION_TABLES
+    );
+    expect(khuEng2.breakdown.find((b) => b.area === '영어')?.contribution).toBe(0);
+    expect(khuEng3.breakdown.find((b) => b.area === '영어')?.contribution).toBe(-2);
+    expect(khuEng2.breakdown.find((b) => b.area === '가산점')?.contribution).toBe(8);
+
+    // 5. Konkuk 2027: A/B형, 과탐 가산 폐지, KU자유전공 bestOf
+    const konkukFree = DEFAULT_FORMULAS.find((f) => f.id === 'konkuk-ab-free')!;
+    const kuOut = calculateUniversityScore(topNat, konkukFree, undefined, DEFAULT_EXAM_STATS, DEFAULT_CONVERSION_TABLES);
+    expect(kuOut.advantageTags).not.toContain('과탐 가산');
+
+    // 6. Sogang 다군 자유전공 3종 & 15개교 ruleStatus === '2027확정'
+    const sogangDa = DEFAULT_DATASET.departments.filter((d) => d.universityId === 'sogang' && d.group === '다');
+    expect(sogangDa.length).toBe(3);
+    const verifiedCount = DEFAULT_DATASET.departments.filter((d) => d.ruleStatus === '2027확정').length;
+    expect(verifiedCount).toBeGreaterThanOrEqual(200);
+  });
+
+  it('handles inquiryCount=1 (Gachon), 2027 HUFS second-lang disallowance, and override toggle', () => {
+    const gachon1 = DEFAULT_FORMULAS.find((f) => f.id === 'gachon-gen1-nat')!;
+    const out1 = calculateUniversityScore(
+      midBal,
+      gachon1,
+      undefined,
+      DEFAULT_EXAM_STATS,
+      DEFAULT_CONVERSION_TABLES
+    );
+    const inqRow = out1.breakdown.find((b) => b.area.startsWith('탐구'));
+    expect(inqRow?.area).toBe('탐구(1과목)');
+
+    const hufs = DEFAULT_FORMULAS.find((f) => f.id === 'hufs-soc')!;
+    const outWith2ndLang = calculateUniversityScore(
+      upperHum,
+      hufs,
+      undefined,
+      DEFAULT_EXAM_STATS,
+      DEFAULT_CONVERSION_TABLES
+    );
+    const outWithout2ndLang = calculateUniversityScore(
+      { ...upperHum, secondLang: { enabled: false, subject: '아랍어Ⅰ', grade: 1 } },
+      hufs,
+      undefined,
+      DEFAULT_EXAM_STATS,
+      DEFAULT_CONVERSION_TABLES
+    );
+    expect(outWith2ndLang.totalScore).toBe(outWithout2ndLang.totalScore);
+    expect(outWith2ndLang.advantageTags).not.toContain('제2외국어 대체');
+
+    const outOverride2ndLang = calculateUniversityScore(
+      upperHum,
+      hufs,
+      { allowSecondLangReplace: true },
+      DEFAULT_EXAM_STATS,
+      DEFAULT_CONVERSION_TABLES
+    );
+    expect(outOverride2ndLang.totalScore).toBeGreaterThan(outWithout2ndLang.totalScore);
+    expect(outOverride2ndLang.advantageTags).toContain('제2외국어 대체');
+  });
+
+  it('verifies Stage 1 2027 master-CSV corrections & expanded 수도권 sync', () => {
+    // SKKU 가군 의예과: 30/30/20/20 분리 확인
+    const skkuMed = DEFAULT_FORMULAS.find((f) => f.id === 'skku-ga-med')!;
+    const skkuMedOut = calculateUniversityScore(topNat, skkuMed, undefined, DEFAULT_EXAM_STATS, DEFAULT_CONVERSION_TABLES);
+    expect(skkuMedOut.appliedRulesSummary.some((s) => s.includes('국 30% · 수 30%'))).toBe(true);
+
+    // 홍익대: 만점 200점 체계 + 탐구 표준점수
+    const hongikNat = DEFAULT_FORMULAS.find((f) => f.id === 'hongik-nat')!;
+    const hongikOut = calculateUniversityScore(topNat, hongikNat, undefined, DEFAULT_EXAM_STATS, DEFAULT_CONVERSION_TABLES);
+    expect(hongikOut.totalScore).toBeGreaterThan(150);
+    expect(hongikOut.totalScore).toBeLessThanOrEqual(220);
+
+    // 숙명여대: 인문 사탐 3% 가산 vs 나군 자유전공 가산 없음
+    const smHum = DEFAULT_FORMULAS.find((f) => f.id === 'sookmyung-hum')!;
+    const smFree = DEFAULT_FORMULAS.find((f) => f.id === 'sookmyung-free')!;
+    expect(calculateUniversityScore(upperHum, smHum, undefined, DEFAULT_EXAM_STATS, DEFAULT_CONVERSION_TABLES).advantageTags).toContain('사탐 가산');
+    expect(calculateUniversityScore(upperHum, smFree, undefined, DEFAULT_EXAM_STATS, DEFAULT_CONVERSION_TABLES).advantageTags).not.toContain('사탐 가산');
+
+    // 국민대 미래융합전공(C): 수학 미반영 (0%)
+    const kmFusionC = DEFAULT_FORMULAS.find((f) => f.id === 'kookmin-fusion-c')!;
+    const kmOut = calculateUniversityScore(upperHum, kmFusionC, undefined, DEFAULT_EXAM_STATS, DEFAULT_CONVERSION_TABLES);
+    expect(kmOut.breakdown.find((b) => b.area === '수학')?.contribution).toBe(0);
+
+    // 숭실대 인문: 영어 1·2등급 만점 동일 + 사탐 6% 가산
+    const ssuHum = DEFAULT_FORMULAS.find((f) => f.id === 'ssu-hum')!;
+    const ssuG1 = calculateUniversityScore({ ...upperHum, english: { grade: 1 } }, ssuHum, undefined, DEFAULT_EXAM_STATS, DEFAULT_CONVERSION_TABLES);
+    const ssuG2 = calculateUniversityScore({ ...upperHum, english: { grade: 2 } }, ssuHum, undefined, DEFAULT_EXAM_STATS, DEFAULT_CONVERSION_TABLES);
+    expect(ssuG1.totalScore).toBe(ssuG2.totalScore);
+    expect(ssuG1.advantageTags).toContain('사탐 가산');
+
+    // 세종대 다군 자유전공: 35/35/10/20
+    const sejongFree = DEFAULT_FORMULAS.find((f) => f.id === 'sejong-free')!;
+    const sjOut = calculateUniversityScore(upperHum, sejongFree, undefined, DEFAULT_EXAM_STATS, DEFAULT_CONVERSION_TABLES);
+    expect(sjOut.appliedRulesSummary.some((s) => s.includes('국 35% · 수 35% · 탐 10% · 영 20%'))).toBe(true);
+
+    // 인하대 융합 A/B형 bestOf
+    const inhaFusionNat = DEFAULT_FORMULAS.find((f) => f.id === 'inha-fusion-nat')!;
+    const inhaOut = calculateUniversityScore(topNat, inhaFusionNat, undefined, DEFAULT_EXAM_STATS, DEFAULT_CONVERSION_TABLES);
+    expect(inhaOut.selectedVariantLabel).toMatch(/^[AB]형/);
+
+    // 상명대 자연: 4영역 우수순 + 미적분·과탐 가산
+    const smuNat = DEFAULT_FORMULAS.find((f) => f.id === 'smu-nat')!;
+    const smuOut = calculateUniversityScore(topNat, smuNat, undefined, DEFAULT_EXAM_STATS, DEFAULT_CONVERSION_TABLES);
+    expect(smuOut.advantageTags).toContain('미적분 가산');
+    expect(smuOut.advantageTags).toContain('과탐 가산');
+
+    // 2027확정 전국 대학 150개교+ 확인 + 공식PDF 미확보(제주국제대)는 기존참고 유지 확인
+    const verifiedDepts = DEFAULT_DATASET.departments.filter((d) => d.ruleStatus === '2027확정');
+    const verifiedUnivCount = new Set(verifiedDepts.map((d) => d.universityId)).size;
+    expect(verifiedUnivCount).toBeGreaterThanOrEqual(150);
+    expect(verifiedDepts.length).toBeGreaterThanOrEqual(5000);
+    expect(
+      DEFAULT_DATASET.departments.find((d) => d.universityId === 'sungshin')?.ruleStatus
+    ).toBe('2027확정');
+    expect(
+      DEFAULT_DATASET.departments.find((d) => d.universityId === 'hansung')?.ruleStatus
+    ).toBe('2027확정');
+    expect(
+      DEFAULT_DATASET.departments.find((d) => d.name.includes('전 모집단위 합계'))?.ruleStatus
+    ).toBe('기존참고');
+  });
+});
+
+describe('predictDepartment — precise, percentile-approx, no-cutline, and multi-admissionType', () => {
+  const univ: UniversityRecord = { id: 'test-u', name: '테스트대', region: '서울' };
+  const formula = DEFAULT_FORMULAS.find((f) => f.id === 'yonsei-hum')!;
+
+  it('classifies 5 verdicts accurately in precise mode', () => {
+    const calc = calculateUniversityScore(
+      upperHum,
+      formula,
+      undefined,
+      DEFAULT_EXAM_STATS,
+      DEFAULT_CONVERSION_TABLES
+    );
+    const my = calc.totalScore;
+
+    const makeDept = (cut70Score: number): DepartmentEntry => ({
+      id: `d-${cut70Score}`,
+      universityId: 'test-u',
+      college: '문과대',
+      name: '테스트과',
+      group: '가',
+      track: '인문',
+      admissionType: '일반전형',
+      formulaId: formula.id,
+      prevYear: {
+        year: 2026,
+        quota: 40,
+        additionalPassRank: 20,
+        cut70Score,
+      },
+      dataSource: '참고샘플',
+    });
+
+    expect(
+      predictDepartment(upperHum, makeDept(my - 10), univ, formula, DEFAULT_EXAM_STATS, DEFAULT_CONVERSION_TABLES).verdict
+    ).toBe('최초합');
+    expect(
+      predictDepartment(upperHum, makeDept(my - 1), univ, formula, DEFAULT_EXAM_STATS, DEFAULT_CONVERSION_TABLES).verdict
+    ).toBe('추합 안정');
+    expect(
+      predictDepartment(upperHum, makeDept(my + 1.5), univ, formula, DEFAULT_EXAM_STATS, DEFAULT_CONVERSION_TABLES).verdict
+    ).toBe('추합 적정');
+    expect(
+      predictDepartment(upperHum, makeDept(my + 6), univ, formula, DEFAULT_EXAM_STATS, DEFAULT_CONVERSION_TABLES).verdict
+    ).toBe('추합 소신');
+    expect(
+      predictDepartment(upperHum, makeDept(my + 20), univ, formula, DEFAULT_EXAM_STATS, DEFAULT_CONVERSION_TABLES).verdict
+    ).toBe('불합격');
+  });
+
+  it('uses distinct admissionTypes and formulas for same department (Gachon)', () => {
+    const gachonCsEntries = DEFAULT_DATASET.departments.filter(
+      (d) => d.universityId === 'gachon' && d.name === '컴퓨터공학과'
+    );
+    expect(gachonCsEntries.length).toBe(2);
+    expect(gachonCsEntries[0].admissionType).not.toBe(gachonCsEntries[1].admissionType);
+    expect(gachonCsEntries[0].formulaId).not.toBe(gachonCsEntries[1].formulaId);
+  });
+
+  it('returns 입결미등록 when no cutlines exist', () => {
+    const emptyDept: DepartmentEntry = {
+      id: 'empty',
+      universityId: 'test-u',
+      college: '공대',
+      name: '신설학과',
+      group: '다',
+      track: '자연',
+      admissionType: '일반전형',
+      prevYear: { year: 2026, quota: 20 },
+      dataSource: '사용자입력',
+    };
+    const res = predictDepartment(
+      topNat,
+      emptyDept,
+      univ,
+      undefined,
+      DEFAULT_EXAM_STATS,
+      DEFAULT_CONVERSION_TABLES
+    );
+    expect(res.mode).toBe('no-cutline');
+    expect(res.verdict).toBe('입결미등록');
+  });
+});
+
+describe('diagnosePortfolio', () => {
+  it('diagnoses balanced vs high-risk 3-card combinations', () => {
+    const results = predictAll(upperHum, DEFAULT_DATASET);
+    const map = new Map(results.map((r) => [r.department.id, r]));
+
+    const stableDept = results.find(
+      (r) =>
+        r.department.group === '가' &&
+        (r.verdict === '최초합' || r.verdict === '추합 안정')
+    );
+    const modDept = results.find(
+      (r) => r.department.group === '나' && r.verdict === '추합 적정'
+    );
+    const reachDept = results.find(
+      (r) =>
+        r.department.group === '다' &&
+        (r.verdict === '추합 소신' ||
+          r.verdict === '추합 안정' ||
+          r.verdict === '최초합')
+    );
+
+    if (stableDept && modDept && reachDept) {
+      const slots: PortfolioSlots = {
+        가: stableDept.department.id,
+        나: modDept.department.id,
+        다: reachDept.department.id,
+      };
+      const diag = diagnosePortfolio(slots, map);
+      expect(diag.selectedCount).toBe(3);
+      expect(['안정형', '균형형']).toContain(diag.riskLevel);
+    }
+
+    const riskyIds = results.filter((r) => r.verdict === '불합격');
+    const gaRisk = riskyIds.find((r) => r.department.group === '가');
+    const naRisk = riskyIds.find((r) => r.department.group === '나');
+    const daRisk = riskyIds.find((r) => r.department.group === '다');
+    if (gaRisk && naRisk && daRisk) {
+      const diagRisk = diagnosePortfolio(
+        {
+          가: gaRisk.department.id,
+          나: naRisk.department.id,
+          다: daRisk.department.id,
+        },
+        map
+      );
+      expect(diagRisk.riskLevel).toBe('고위험');
+    }
+  });
+});
+
+describe('csvAdapter and nationwide dataset validation', () => {
+  it('parses RFC-4180 quoted CSV and round-trips cutline template', () => {
+    const parsed = parseCsv('a,"b,c","d""e"\n1,2,3');
+    expect(parsed).toEqual([
+      ['a', 'b,c', 'd"e'],
+      ['1', '2', '3'],
+    ]);
+
+    const template = generateCutlineTemplateCsv();
+    const res = importCutlineCsv(template, DEFAULT_DATASET);
+    expect(res.addedCount).toBe(2);
+    expect(validateDataset(res.bundle).valid).toBe(true);
+  });
+
+  it('excludes 실기/예체능 and keeps pure CSAT departments when importing 공공데이터포털 CSV', () => {
+    const samplePublicCsv = [
+      '학교명,대학구분명,시도명,단과대학명,학과명,학과상태명,입학정원수,표준분류대계열명',
+      '서울대학교,대학,서울특별시,공과대학,컴퓨터공학부,기존,27,공학계열',
+      '충남대학교,대학,대전광역시,경상대학,회계학과,기존,60,사회계열',
+      '충남대학교,대학,대전광역시,예술대학,음악학과,기존,30,예체능계열',
+      '충남대학교,대학,대전광역시,예술대학,실기디자인전공,기존,30,공학계열',
+      '한국전문대학교,전문대학,경기도,공과,기계과,기존,40,공학계열',
+    ].join('\n');
+
+    const res = importPublicCatalogCsv(samplePublicCsv, DEFAULT_DATASET);
+    expect(res.addedCount).toBe(1);
+    expect(
+      res.bundle.departments.some(
+        (d) => d.universityId === 'cnu' && d.name === '회계학과'
+      )
+    ).toBe(true);
+    expect(
+      res.bundle.departments.some(
+        (d) => d.name === '음악학과' || d.name === '실기디자인전공'
+      )
+    ).toBe(false);
+    expect(validateDataset(res.bundle).valid).toBe(true);
+  });
+
+  it('validates 150+ nationwide universities, 5000+ pure CSAT departments, 군외, isCarryoverOnly, and verdict diversity', () => {
+    const report = validateDataset(DEFAULT_DATASET);
+    expect(report.valid).toBe(true);
+    expect(report.errors).toEqual([]);
+    expect(report.stats.universities).toBeGreaterThanOrEqual(150);
+    expect(report.stats.departments).toBeGreaterThanOrEqual(5000);
+
+    const outGroupDepts = DEFAULT_DATASET.departments.filter((d) => d.group === '군외');
+    expect(outGroupDepts.length).toBeGreaterThanOrEqual(3);
+
+    const carryoverDepts = DEFAULT_DATASET.departments.filter((d) => d.isCarryoverOnly);
+    expect(carryoverDepts.length).toBeGreaterThan(100);
+    // Only 제주국제대(미확인 요약행) may emit a quota=0 warning
+    expect(report.warnings.length).toBeLessThanOrEqual(1);
+
+    const topResults = predictAll(topNat, DEFAULT_DATASET);
+    expect(topResults.every((r) => r.myScore !== null && Number.isFinite(r.myScore))).toBe(true);
+    const topVerdicts = new Set(topResults.map((r) => r.verdict));
+    expect(topVerdicts.has('최초합')).toBe(true);
+    expect(topVerdicts.has('불합격')).toBe(true);
+
+    const midResults = predictAll(midBal, DEFAULT_DATASET);
+    expect(midResults.every((r) => r.myScore !== null && Number.isFinite(r.myScore))).toBe(true);
+    const midVerdicts = new Set(midResults.map((r) => r.verdict));
+    expect(midVerdicts.has('최초합')).toBe(true);
+    expect(midVerdicts.has('추합 적정')).toBe(true);
+    expect(midVerdicts.has('불합격')).toBe(true);
+  });
+
+  it('parses slash-list, space-grade English tables, flexible weights, and topN rules in masterDataset', () => {
+    const formulaMap = new Map(DEFAULT_DATASET.formulas.map((f) => [f.id, f]));
+    // 1. Slash-separated English table & flexible 3-area weights: 연세대(R0003), 고려대(R0006, 2등급 감점), 단국대(R0086), 덕성여대(R0263)
+    for (const rid of ['R0003', 'R0086', 'R0263']) {
+      const f = formulaMap.get(rid)!;
+      expect(f).toBeDefined();
+      const res = calculateUniversityScore(
+        { ...midBal, english: { grade: 2 } },
+        f,
+        undefined,
+        DEFAULT_EXAM_STATS,
+        DEFAULT_CONVERSION_TABLES
+      );
+      const engContrib = res.breakdown.find((b) => b.area === '영어')?.contribution ?? 0;
+      expect(engContrib).toBeGreaterThan(0);
+    }
+
+    const ku = formulaMap.get('R0006')!;
+    const kuOut = calculateUniversityScore(
+      { ...midBal, english: { grade: 2 } },
+      ku,
+      undefined,
+      DEFAULT_EXAM_STATS,
+      DEFAULT_CONVERSION_TABLES
+    );
+    expect(kuOut.breakdown.find((b) => b.area === '영어')?.contribution).toBe(-3);
+    expect(kuOut.totalScore).toBeGreaterThan(600);
+
+    // 2. Space-separated "1등급 100 / 2등급 97" English table: 한성대(R0530), 한국공학대(R0550)
+    for (const rid of ['R0530', 'R0550']) {
+      const f = formulaMap.get(rid)!;
+      const res = calculateUniversityScore(
+        { ...midBal, english: { grade: 2 } },
+        f,
+        undefined,
+        DEFAULT_EXAM_STATS,
+        DEFAULT_CONVERSION_TABLES
+      );
+      expect(res.breakdown.find((b) => b.area === '영어')?.contribution ?? 0).toBeGreaterThan(0);
+    }
+
+    // 3. topN rules previously missed when calc_mode='percentile': 한세대(R0553), 신한대(R0543)
+    for (const rid of ['R0553', 'R0543']) {
+      const f = formulaMap.get(rid)!;
+      expect(f.kind).toBe('single');
+      if (f.kind === 'single') {
+        expect(f.spec.selectionMode).toBe('topN');
+      }
+      const res = calculateUniversityScore(
+        { ...midBal, english: { grade: 2 } },
+        f,
+        undefined,
+        DEFAULT_EXAM_STATS,
+        DEFAULT_CONVERSION_TABLES
+      );
+      expect(res.totalScore).toBeGreaterThan(700);
+    }
+
+    // 4. bestOf/rawWeighted/topN-history regression checks: 서강대(R0023), KAIST(R0583), 건국대자전(R0500), 원광대(R0645), 목원대(R0860), 평택대(R0529), 화성의과학대(R0953)
+    const sogang = calculateUniversityScore(topNat, formulaMap.get('R0023')!, undefined, DEFAULT_EXAM_STATS, DEFAULT_DATASET.conversionTables);
+    expect(sogang.totalScore).toBeGreaterThan(450);
+    expect(sogang.totalScore).toBeLessThan(600);
+
+    const kaist = calculateUniversityScore(topNat, formulaMap.get('R0583')!, undefined, DEFAULT_EXAM_STATS, DEFAULT_DATASET.conversionTables);
+    expect(kaist.totalScore).toBeGreaterThan(450);
+    expect(kaist.totalScore).toBeLessThan(600);
+
+    const konkukFreeM = calculateUniversityScore(topNat, formulaMap.get('R0500')!, undefined, DEFAULT_EXAM_STATS, DEFAULT_DATASET.conversionTables);
+    expect(konkukFreeM.totalScore).toBeGreaterThan(900);
+    expect(konkukFreeM.totalScore).toBeLessThanOrEqual(1000);
+
+    const wku = calculateUniversityScore(topNat, formulaMap.get('R0645')!, undefined, DEFAULT_EXAM_STATS, DEFAULT_DATASET.conversionTables);
+    expect(wku.totalScore).toBeGreaterThan(350);
+    expect(wku.totalScore).toBeLessThanOrEqual(410);
+
+    for (const rid of ['R0860', 'R0529']) {
+      const out = calculateUniversityScore(topNat, formulaMap.get(rid)!, undefined, DEFAULT_EXAM_STATS, DEFAULT_DATASET.conversionTables);
+      expect(out.totalScore).toBeLessThanOrEqual(1000);
+    }
+
+    const hwaseong = calculateUniversityScore(topNat, formulaMap.get('R0953')!, undefined, DEFAULT_EXAM_STATS, DEFAULT_DATASET.conversionTables);
+    expect(hwaseong.totalScore).toBeGreaterThan(500);
+    expect(hwaseong.totalScore).toBeLessThanOrEqual(730);
+  });
+});

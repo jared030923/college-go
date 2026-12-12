@@ -1,0 +1,453 @@
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import {
+  AlertTriangle,
+  Compass,
+  Database,
+  GraduationCap,
+  Info,
+  ListFilter,
+  Loader2,
+  RefreshCw,
+} from 'lucide-react';
+import { AllDepartmentsTable } from './components/AllDepartmentsTable.tsx';
+import { DataManagerModal } from './components/DataManagerModal.tsx';
+import { DepartmentEditorModal } from './components/DepartmentEditorModal.tsx';
+import { DepartmentExplorer } from './components/DepartmentExplorer.tsx';
+import { PortfolioPanel } from './components/PortfolioPanel.tsx';
+import { ScoreInputPanel } from './components/ScoreInputPanel.tsx';
+import { SCORE_PRESETS } from './data/examStats.ts';
+import { predictAll } from './engine/predictor.ts';
+import type {
+  AdmissionGroup,
+  DatasetBundle,
+  DepartmentEntry,
+  PortfolioSlots,
+  PredictionResult,
+  SavedPortfolio,
+  StudentScore,
+  UniversityRecord,
+} from './engine/types.ts';
+
+const STORAGE_KEYS = {
+  score: 'collegego.score.v4',
+  dataset: 'collegego.dataset.v6',
+  slots: 'collegego.portfolioSlots.v4',
+  savedPortfolios: 'collegego.savedPortfolios.v4',
+};
+
+function loadJson<T>(key: string, fallback: T): T {
+  try {
+    const raw = localStorage.getItem(key);
+    if (!raw) return fallback;
+    return JSON.parse(raw) as T;
+  } catch {
+    return fallback;
+  }
+}
+
+export const App: React.FC = () => {
+  const [score, setScore] = useState<StudentScore>(() =>
+    loadJson(STORAGE_KEYS.score, SCORE_PRESETS[0].score)
+  );
+  const [defaultDataset, setDefaultDataset] = useState<DatasetBundle | null>(null);
+  const [customDataset, setCustomDataset] = useState<DatasetBundle | null>(() =>
+    loadJson<DatasetBundle | null>(STORAGE_KEYS.dataset, null)
+  );
+  const [loadError, setLoadError] = useState<string | null>(null);
+
+  const fetchDefaultDataset = useCallback(async () => {
+    setLoadError(null);
+    try {
+      const url = `${import.meta.env.BASE_URL}data/masterDataset.json`;
+      const res = await fetch(url);
+      if (!res.ok) {
+        throw new Error(`데이터셋을 불러오지 못했습니다 (HTTP ${res.status})`);
+      }
+      const data = (await res.json()) as DatasetBundle;
+      setDefaultDataset(data);
+    } catch (err) {
+      setLoadError(
+        err instanceof Error ? err.message : '데이터셋 로딩 중 오류가 발생했습니다.'
+      );
+    }
+  }, []);
+
+  useEffect(() => {
+    void fetchDefaultDataset();
+  }, [fetchDefaultDataset]);
+
+  const dataset = customDataset ?? defaultDataset;
+
+  const [portfolioSlots, setPortfolioSlots] = useState<PortfolioSlots>(() =>
+    loadJson(STORAGE_KEYS.slots, { 가: null, 나: null, 다: null })
+  );
+  const [savedPortfolios, setSavedPortfolios] = useState<SavedPortfolio[]>(() =>
+    loadJson(STORAGE_KEYS.savedPortfolios, [])
+  );
+
+  const [activeTab, setActiveTab] = useState<'explorer' | 'all'>('explorer');
+  const [selectedUniversityId, setSelectedUniversityId] = useState<string>('snu');
+  const [selectedDepartmentId, setSelectedDepartmentId] = useState<string>('D0001');
+
+  useEffect(() => {
+    if (!dataset) return;
+    const hasUniv = dataset.universities.some((u) => u.id === selectedUniversityId);
+    const nextUnivId = hasUniv
+      ? selectedUniversityId
+      : (dataset.universities[0]?.id ?? 'snu');
+    if (nextUnivId !== selectedUniversityId) {
+      setSelectedUniversityId(nextUnivId);
+    }
+    const hasDept = dataset.departments.some(
+      (d) => d.id === selectedDepartmentId && d.universityId === nextUnivId
+    );
+    if (!hasDept) {
+      const firstDept =
+        dataset.departments.find((d) => d.universityId === nextUnivId)?.id ??
+        dataset.departments[0]?.id ??
+        '';
+      if (firstDept) setSelectedDepartmentId(firstDept);
+    }
+  }, [dataset, selectedUniversityId, selectedDepartmentId]);
+
+  const [showDataManager, setShowDataManager] = useState(false);
+  const [editorState, setEditorState] = useState<{
+    open: boolean;
+    department?: DepartmentEntry;
+    presetUnivId?: string;
+  }>({ open: false });
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_KEYS.score, JSON.stringify(score));
+    } catch {
+      // ignore storage quota errors
+    }
+  }, [score]);
+
+  useEffect(() => {
+    try {
+      if (!customDataset) {
+        localStorage.removeItem(STORAGE_KEYS.dataset);
+      } else {
+        localStorage.setItem(STORAGE_KEYS.dataset, JSON.stringify(customDataset));
+      }
+    } catch {
+      // ignore storage quota errors
+    }
+  }, [customDataset]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_KEYS.slots, JSON.stringify(portfolioSlots));
+    } catch {
+      // ignore
+    }
+  }, [portfolioSlots]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(
+        STORAGE_KEYS.savedPortfolios,
+        JSON.stringify(savedPortfolios)
+      );
+    } catch {
+      // ignore
+    }
+  }, [savedPortfolios]);
+
+  const results = useMemo(
+    () => (dataset ? predictAll(score, dataset) : []),
+    [score, dataset]
+  );
+
+  const resultsByDeptId = useMemo(
+    () => new Map(results.map((r) => [r.department.id, r])),
+    [results]
+  );
+
+  const handleTogglePortfolio = (result: PredictionResult) => {
+    const g = result.department.group;
+    if (g === '군외') return;
+    setPortfolioSlots((prev) => ({
+      ...prev,
+      [g]: prev[g] === result.department.id ? null : result.department.id,
+    }));
+  };
+
+  const handleRemoveSlot = (group: AdmissionGroup) => {
+    if (group === '군외') return;
+    setPortfolioSlots((prev) => ({ ...prev, [group]: null }));
+  };
+
+  const handleSavePortfolio = (name: string) => {
+    const newItem: SavedPortfolio = {
+      id: `pf-${Date.now()}`,
+      name,
+      createdAt: new Date().toISOString(),
+      slots: { ...portfolioSlots },
+    };
+    setSavedPortfolios((prev) => [newItem, ...prev]);
+  };
+
+  const handleSaveDepartment = ({
+    newUniversity,
+    department,
+  }: {
+    newUniversity?: UniversityRecord;
+    department: DepartmentEntry;
+  }) => {
+    if (!dataset) return;
+    const universities = newUniversity
+      ? [...dataset.universities, newUniversity]
+      : dataset.universities;
+    const exists = dataset.departments.some((d) => d.id === department.id);
+    const departments = exists
+      ? dataset.departments.map((d) => (d.id === department.id ? department : d))
+      : [department, ...dataset.departments];
+    setCustomDataset({
+      ...dataset,
+      updatedAt: new Date().toISOString().slice(0, 10),
+      universities,
+      departments,
+    });
+    setSelectedUniversityId(department.universityId);
+    setSelectedDepartmentId(department.id);
+    setActiveTab('explorer');
+  };
+
+  const handleResetDataset = () => {
+    setCustomDataset(null);
+    if (defaultDataset) {
+      setSelectedUniversityId(defaultDataset.universities[0]?.id ?? 'snu');
+      setSelectedDepartmentId(defaultDataset.departments[0]?.id ?? '');
+    }
+  };
+
+  const datasetStats = useMemo(() => {
+    if (!dataset) return null;
+    let precise = 0;
+    let pctApprox = 0;
+    for (const d of dataset.departments) {
+      if (d.prevYear?.cut70Score !== undefined) precise++;
+      else if (d.prevYear?.cut70PercentileAvg !== undefined) pctApprox++;
+    }
+    return {
+      precise,
+      pctApprox,
+      totalCovered: precise + pctApprox,
+    };
+  }, [dataset]);
+
+  if (!dataset) {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-slate-50 px-4 text-slate-900">
+        <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 text-center shadow-sm">
+          {loadError ? (
+            <>
+              <AlertTriangle className="mx-auto mb-3 h-8 w-8 text-rose-500" />
+              <h2 className="text-base font-bold text-slate-900">
+                입시 데이터셋을 불러오지 못했습니다
+              </h2>
+              <p className="mt-1 text-xs text-slate-500">{loadError}</p>
+              <button
+                type="button"
+                onClick={() => void fetchDefaultDataset()}
+                className="mt-4 inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-700"
+              >
+                <RefreshCw className="h-3.5 w-3.5" />
+                다시 불러오기
+              </button>
+            </>
+          ) : (
+            <>
+              <Loader2 className="mx-auto mb-3 h-8 w-8 animate-spin text-indigo-600" />
+              <h2 className="text-base font-bold text-slate-900">
+                2027 정시 데이터셋 불러오는 중
+              </h2>
+              <p className="mt-1 text-xs text-slate-500">
+                전국 152개 대학 · 5,362개 모집단위 반영공식을 준비하고 있습니다.
+              </p>
+            </>
+          )}
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="min-h-screen bg-slate-50 text-slate-900">
+      {/* Top Navbar */}
+      <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3">
+          <div className="flex items-center gap-2.5">
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-600 text-white shadow-sm">
+              <GraduationCap className="h-5 w-5" />
+            </div>
+            <div>
+              <h1 className="text-base font-extrabold tracking-tight text-slate-900">
+                CollegeGo 정시 진학 예측기
+              </h1>
+              <p className="text-[11px] text-slate-500">
+                {dataset.examStats.yearLabel} · {dataset.universities.length}개 대학 ·{' '}
+                {dataset.departments.length}개 모집단위
+              </p>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-2">
+            <div className="flex rounded-xl bg-slate-100 p-1 text-xs font-semibold">
+              <button
+                type="button"
+                onClick={() => setActiveTab('explorer')}
+                className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 transition ${
+                  activeTab === 'explorer'
+                    ? 'bg-white text-indigo-700 shadow-sm'
+                    : 'text-slate-600 hover:text-slate-900'
+                }`}
+              >
+                <Compass className="h-3.5 w-3.5" />
+                대학·학과 정밀 예측
+              </button>
+              <button
+                type="button"
+                onClick={() => setActiveTab('all')}
+                className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 transition ${
+                  activeTab === 'all'
+                    ? 'bg-white text-indigo-700 shadow-sm'
+                    : 'text-slate-600 hover:text-slate-900'
+                }`}
+              >
+                <ListFilter className="h-3.5 w-3.5" />
+                전체 학과 탐색
+              </button>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => setShowDataManager(true)}
+              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+            >
+              <Database className="h-3.5 w-3.5 text-indigo-600" />
+              데이터 관리
+            </button>
+          </div>
+        </div>
+
+        {/* Disclaimer Bar */}
+        <div className="border-t border-slate-100 bg-indigo-50/60 px-4 py-1.5 text-center text-[11px] text-indigo-900">
+          <span className="inline-flex items-center gap-1">
+            <Info className="h-3.5 w-3.5 shrink-0 text-indigo-600" />
+            2027학년도 수능 확정 등급컷·표준점수 자동 연동 · 정시 수능위주 전형 전용(실기·수시 제외). [데이터 관리]에서 대학별 최신 확정 변표·70% 컷을 업로드할 수 있습니다.
+          </span>
+        </div>
+      </header>
+
+      {/* Main Content */}
+      <main className="mx-auto max-w-7xl space-y-5 px-4 py-5">
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
+          {/* Left: Score Input */}
+          <aside className="lg:col-span-4 xl:col-span-3">
+            <div className="lg:sticky lg:top-24">
+              <ScoreInputPanel score={score} onChange={setScore} />
+            </div>
+          </aside>
+
+          {/* Right: Main Explorer / All Table + Portfolio */}
+          <div className="space-y-5 lg:col-span-8 xl:col-span-9">
+            {activeTab === 'explorer' ? (
+              <DepartmentExplorer
+                universities={dataset.universities}
+                results={results}
+                selectedUniversityId={selectedUniversityId}
+                selectedDepartmentId={selectedDepartmentId}
+                onSelectUniversity={setSelectedUniversityId}
+                onSelectDepartment={setSelectedDepartmentId}
+                portfolioSlots={portfolioSlots}
+                onTogglePortfolio={handleTogglePortfolio}
+                onEditDepartment={(res) =>
+                  setEditorState({ open: true, department: res.department })
+                }
+                onOpenAddDepartment={(presetUnivId) =>
+                  setEditorState({ open: true, presetUnivId })
+                }
+              />
+            ) : (
+              <AllDepartmentsTable
+                results={results}
+                portfolioSlots={portfolioSlots}
+                onSelectResult={(res) => {
+                  setSelectedUniversityId(res.university.id);
+                  setSelectedDepartmentId(res.department.id);
+                  setActiveTab('explorer');
+                }}
+                onTogglePortfolio={handleTogglePortfolio}
+              />
+            )}
+
+            <PortfolioPanel
+              slots={portfolioSlots}
+              resultsByDeptId={resultsByDeptId}
+              savedPortfolios={savedPortfolios}
+              onRemoveSlot={handleRemoveSlot}
+              onSelectDepartment={(univId, deptId) => {
+                setSelectedUniversityId(univId);
+                setSelectedDepartmentId(deptId);
+                setActiveTab('explorer');
+              }}
+              onSavePortfolio={handleSavePortfolio}
+              onLoadPortfolio={(saved) => setPortfolioSlots(saved.slots)}
+              onDeletePortfolio={(id) =>
+                setSavedPortfolios((prev) => prev.filter((p) => p.id !== id))
+              }
+            />
+          </div>
+        </div>
+      </main>
+
+      {/* Footer */}
+      <footer className="border-t border-slate-200 bg-white/80 px-4 py-5 text-xs text-slate-500">
+        <div className="mx-auto flex max-w-7xl flex-col gap-1.5 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <p className="font-semibold text-slate-700">
+              {dataset.examStats.yearLabel} · 전국 4년제 {dataset.universities.length}개 대학/캠퍼스 ·{' '}
+              {dataset.departments.length}개 모집단위 (예측 가능{' '}
+              {datasetStats?.totalCovered.toLocaleString()}건: 정밀환산{' '}
+              {datasetStats?.precise.toLocaleString()}건 + 백분위근사{' '}
+              {datasetStats?.pctApprox.toLocaleString()}건)
+            </p>
+            <p className="mt-0.5 text-[11px] text-slate-500">
+              본 예측은 2027 정시 요강과 2026 어디가 공식 70%컷 기반 참고 자료이며, 탐구 변표 미공지 대학은 2027 공통 기준 변표로 근사 계산됩니다. 최종 원서접수 전 반드시 각 대학 입학처 최종 요강과 확정 변표를 확인하세요.
+            </p>
+          </div>
+          <div className="shrink-0 text-[11px] text-slate-400">
+            기준일: {dataset.updatedAt}
+          </div>
+        </div>
+      </footer>
+
+      {/* Modals */}
+      {editorState.open && (
+        <DepartmentEditorModal
+          universities={dataset.universities}
+          formulas={dataset.formulas}
+          initialDepartment={editorState.department}
+          presetUniversityId={editorState.presetUnivId}
+          onClose={() => setEditorState({ open: false })}
+          onSave={handleSaveDepartment}
+        />
+      )}
+
+      {showDataManager && (
+        <DataManagerModal
+          dataset={dataset}
+          onUpdateDataset={setCustomDataset}
+          onResetDefault={handleResetDataset}
+          onClose={() => setShowDataManager(false)}
+        />
+      )}
+    </div>
+  );
+};
+
+export default App;
