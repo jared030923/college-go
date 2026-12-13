@@ -3941,25 +3941,25 @@ D3939,R0556,group-I-capital-remaining,협성대학교,,일반전형,가,학과�
 D3940,R0556,group-I-capital-remaining,협성대학교,,일반전형,가,학과단위,보건관리학과,5,5명,,N,2026,761.5,68,9.7,16,"2026 어디가 공식 70%컷 (환산 761.5, 백분위 68, 경쟁률 9.7, 충원 16)",확정
 D3941,R0556,group-I-capital-remaining,협성대학교,,일반전형,가,학과단위,의생명화학과,5,5명,,N,2026,772,70,9.7,16,"2026 어디가 공식 70%컷 (환산 772, 백분위 70, 경쟁률 9.7, 충원 16)",확정
 D3942,R0556,group-I-capital-remaining,협성대학교,,일반전형,다,학과단위,디자인 자율전공학부(2유형),0,0명(수시이월),,Y,2026,,,,,,입결미확인
-D3943,R0557,group-K-capital-remaining-campuses,경동대학교,양주캠퍼스,일반학생전형,나,학과단위,유아교육과,2,2명,학생부 30%(교과 25% + 출결 5%),N,2026,,43,19.67,,"2026 어디가 공식 70%컷 (백분위 43, 경쟁률 19.67) 2026 환산 676점(2027 환산척도 상이로 백분위 70%컷 기준 적용)",확정
-D3944,R0557,group-K-capital-remaining-campuses,경동대학교,양주캠퍼스,일반학생전형,나,학과단위,경찰학과,1,1명,학생부 30%(교과 25% + 출결 5%),N,2026,,73,8,,"2026 어디가 공식 70%컷 (백분위 73, 경쟁률 8) 2026 환산 684점(2027 환산척도 상이로 백분위 70%컷 기준 적용)",확정
-D3945,R0557,group-K-capital-remaining-campuses,경동대학교,양주캠퍼스,일반학생전형,다,학과단위,행정학과,1,1명,학생부 30%(교과 25% + 출결 5%),N,2026,,55,20,,"2026 어디가 공식 70%컷 (백분위 55, 경쟁률 20) 2026 환산 676점(2027 환산척도 상이로 백분위 70%컷 기준 적용)",확정
-D3946,R0557,group-K-capital-remaining-campuses,경동대학교,양주캠퍼스,일반학생전형,나,학과단위,경영학과,1,1명,학생부 30%(교과 25% + 출결 5%),N,2026,,69,14,,"2026 어디가 공식 70%컷 (백분위 69, 경쟁률 14) 2026 환산 684점(2027 환산척도 상이로 백분위 70%컷 기준 적용)",확정
-D3947,R0557,group-K-capital-remaining-campuses,경동대학교,양주캠퍼스,일반학생전형,나,학과단위,보건행정학과,1,1명,학생부 30%(교과 25% + 출결 5%),N,2026,,33,15.5,,"2026 어디가 공식 70%컷 (백분위 33, 경쟁률 15.5) 2026 환산 676점(2027 환산척도 상이로 백분위 70%컷 기준 적용)",확정
-D3948,R0557,group-K-capital-remaining-campuses,경동대학교,양주캠퍼스,일반학생전형,가,학과단위,사회복지학과,1,1명,학생부 30%(교과 25% + 출결 5%),N,2026,,57,18.25,,"2026 어디가 공식 70%컷 (백분위 57, 경쟁률 18.25) 2026 환산 676점(2027 환산척도 상이로 백분위 70%컷 기준 적용)",확정
-D3949,R0557,group-K-capital-remaining-campuses,경동대학교,양주캠퍼스,일반학생전형,가,학과단위,호텔관광경영학과,1,1명,학생부 30%(교과 25% + 출결 5%),N,2026,,38,18.33,,"2026 어디가 공식 70%컷 (백분위 38, 경쟁률 18.33) 2026 환산 676점(2027 환산척도 상이로 백분위 70%컷 기준 적용)",확정
-D3950,R0557,group-K-capital-remaining-campuses,경동대학교,양주캠퍼스,일반학생전형,나,학과단위,항공서비스학과,1,1명,학생부 30%(교과 25% + 출결 5%),N,2026,,45,10,,"2026 어디가 공식 70%컷 (백분위 45, 경쟁률 10) 2026 환산 676점(2027 환산척도 상이로 백분위 70%컷 기준 적용)",확정
-D3951,R0557,group-K-capital-remaining-campuses,경동대학교,양주캠퍼스,일반학생전형,다,학과단위,외식사업학과,1,1명,학생부 30%(교과 25% + 출결 5%),N,2026,,44,9.2,,"2026 어디가 공식 70%컷 (백분위 44, 경쟁률 9.2) 2026 환산 676점(2027 환산척도 상이로 백분위 70%컷 기준 적용)",확정
-D3952,R0557,group-K-capital-remaining-campuses,경동대학교,양주캠퍼스,일반학생전형,나,학과단위,호텔조리학과,1,1명,학생부 30%(교과 25% + 출결 5%),N,2026,,48,7.33,,"2026 어디가 공식 70%컷 (백분위 48, 경쟁률 7.33) 2026 환산 676점(2027 환산척도 상이로 백분위 70%컷 기준 적용)",확정
-D3953,R0557,group-K-capital-remaining-campuses,경동대학교,양주캠퍼스,일반학생전형,나,학과단위,컴퓨터공학과,1,1명,학생부 30%(교과 25% + 출결 5%),N,2026,,64,17,,"2026 어디가 공식 70%컷 (백분위 64, 경쟁률 17) 2026 환산 676점(2027 환산척도 상이로 백분위 70%컷 기준 적용)",확정
+D3943,R0557,group-K-capital-remaining-campuses,경동대학교,양주캠퍼스,일반학생전형,나,학과단위,유아교육과,2,2명,학생부 30%(교과 25% + 출결 5%),N,2026,676,43,19.67,,"2026 어디가 공식 70%컷 (환산 676, 백분위 43, 경쟁률 19.67)",확정
+D3944,R0557,group-K-capital-remaining-campuses,경동대학교,양주캠퍼스,일반학생전형,나,학과단위,경찰학과,1,1명,학생부 30%(교과 25% + 출결 5%),N,2026,684,73,8,,"2026 어디가 공식 70%컷 (환산 684, 백분위 73, 경쟁률 8)",확정
+D3945,R0557,group-K-capital-remaining-campuses,경동대학교,양주캠퍼스,일반학생전형,다,학과단위,행정학과,1,1명,학생부 30%(교과 25% + 출결 5%),N,2026,676,55,20,,"2026 어디가 공식 70%컷 (환산 676, 백분위 55, 경쟁률 20)",확정
+D3946,R0557,group-K-capital-remaining-campuses,경동대학교,양주캠퍼스,일반학생전형,나,학과단위,경영학과,1,1명,학생부 30%(교과 25% + 출결 5%),N,2026,684,69,14,,"2026 어디가 공식 70%컷 (환산 684, 백분위 69, 경쟁률 14)",확정
+D3947,R0557,group-K-capital-remaining-campuses,경동대학교,양주캠퍼스,일반학생전형,나,학과단위,보건행정학과,1,1명,학생부 30%(교과 25% + 출결 5%),N,2026,676,33,15.5,,"2026 어디가 공식 70%컷 (환산 676, 백분위 33, 경쟁률 15.5)",확정
+D3948,R0557,group-K-capital-remaining-campuses,경동대학교,양주캠퍼스,일반학생전형,가,학과단위,사회복지학과,1,1명,학생부 30%(교과 25% + 출결 5%),N,2026,676,57,18.25,,"2026 어디가 공식 70%컷 (환산 676, 백분위 57, 경쟁률 18.25)",확정
+D3949,R0557,group-K-capital-remaining-campuses,경동대학교,양주캠퍼스,일반학생전형,가,학과단위,호텔관광경영학과,1,1명,학생부 30%(교과 25% + 출결 5%),N,2026,676,38,18.33,,"2026 어디가 공식 70%컷 (환산 676, 백분위 38, 경쟁률 18.33)",확정
+D3950,R0557,group-K-capital-remaining-campuses,경동대학교,양주캠퍼스,일반학생전형,나,학과단위,항공서비스학과,1,1명,학생부 30%(교과 25% + 출결 5%),N,2026,676,45,10,,"2026 어디가 공식 70%컷 (환산 676, 백분위 45, 경쟁률 10)",확정
+D3951,R0557,group-K-capital-remaining-campuses,경동대학교,양주캠퍼스,일반학생전형,다,학과단위,외식사업학과,1,1명,학생부 30%(교과 25% + 출결 5%),N,2026,676,44,9.2,,"2026 어디가 공식 70%컷 (환산 676, 백분위 44, 경쟁률 9.2)",확정
+D3952,R0557,group-K-capital-remaining-campuses,경동대학교,양주캠퍼스,일반학생전형,나,학과단위,호텔조리학과,1,1명,학생부 30%(교과 25% + 출결 5%),N,2026,676,48,7.33,,"2026 어디가 공식 70%컷 (환산 676, 백분위 48, 경쟁률 7.33)",확정
+D3953,R0557,group-K-capital-remaining-campuses,경동대학교,양주캠퍼스,일반학생전형,나,학과단위,컴퓨터공학과,1,1명,학생부 30%(교과 25% + 출결 5%),N,2026,676,64,17,,"2026 어디가 공식 70%컷 (환산 676, 백분위 64, 경쟁률 17)",확정
 D3954,R0557,group-K-capital-remaining-campuses,경동대학교,양주캠퍼스,일반학생전형,가,학과단위,소프트웨어융합보안학과,1,1명,학생부 30%(교과 25% + 출결 5%),N,2026,,,,,,입결미확인
-D3955,R0557,group-K-capital-remaining-campuses,경동대학교,양주캠퍼스,일반학생전형,나,학과단위,건축공학과,1,1명,학생부 30%(교과 25% + 출결 5%),N,2026,,63,13,,"2026 어디가 공식 70%컷 (백분위 63, 경쟁률 13) 2026 환산 676점(2027 환산척도 상이로 백분위 70%컷 기준 적용)",확정
-D3956,R0557,group-K-capital-remaining-campuses,경동대학교,양주캠퍼스,일반학생전형,나,학과단위,건설시스템공학과,1,1명,학생부 30%(교과 25% + 출결 5%),N,2026,,47,10.33,,"2026 어디가 공식 70%컷 (백분위 47, 경쟁률 10.33) 2026 환산 676점(2027 환산척도 상이로 백분위 70%컷 기준 적용)",확정
-D3957,R0557,group-K-capital-remaining-campuses,경동대학교,양주캠퍼스,일반학생전형,나,학과단위,건축디자인학과,1,1명,학생부 30%(교과 25% + 출결 5%),N,2026,,36,11,,"2026 어디가 공식 70%컷 (백분위 36, 경쟁률 11) 2026 환산 676점(2027 환산척도 상이로 백분위 70%컷 기준 적용)",확정
-D3958,R0557,group-K-capital-remaining-campuses,경동대학교,양주캠퍼스,일반학생전형,나,학과단위,디자인학과,1,1명,학생부 30%(교과 25% + 출결 5%),N,2026,,53,9.5,,"2026 어디가 공식 70%컷 (백분위 53, 경쟁률 9.5) 2026 환산 676점(2027 환산척도 상이로 백분위 70%컷 기준 적용)",확정
-D3959,R0557,group-K-capital-remaining-campuses,경동대학교,양주캠퍼스,일반학생전형,나,학과단위,스포츠마케팅학과,1,1명,학생부 30%(교과 25% + 출결 5%),N,2026,,49,12.33,,"2026 어디가 공식 70%컷 (백분위 49, 경쟁률 12.33) 2026 환산 676점(2027 환산척도 상이로 백분위 70%컷 기준 적용)",확정
+D3955,R0557,group-K-capital-remaining-campuses,경동대학교,양주캠퍼스,일반학생전형,나,학과단위,건축공학과,1,1명,학생부 30%(교과 25% + 출결 5%),N,2026,676,63,13,,"2026 어디가 공식 70%컷 (환산 676, 백분위 63, 경쟁률 13)",확정
+D3956,R0557,group-K-capital-remaining-campuses,경동대학교,양주캠퍼스,일반학생전형,나,학과단위,건설시스템공학과,1,1명,학생부 30%(교과 25% + 출결 5%),N,2026,676,47,10.33,,"2026 어디가 공식 70%컷 (환산 676, 백분위 47, 경쟁률 10.33)",확정
+D3957,R0557,group-K-capital-remaining-campuses,경동대학교,양주캠퍼스,일반학생전형,나,학과단위,건축디자인학과,1,1명,학생부 30%(교과 25% + 출결 5%),N,2026,676,36,11,,"2026 어디가 공식 70%컷 (환산 676, 백분위 36, 경쟁률 11)",확정
+D3958,R0557,group-K-capital-remaining-campuses,경동대학교,양주캠퍼스,일반학생전형,나,학과단위,디자인학과,1,1명,학생부 30%(교과 25% + 출결 5%),N,2026,676,53,9.5,,"2026 어디가 공식 70%컷 (환산 676, 백분위 53, 경쟁률 9.5)",확정
+D3959,R0557,group-K-capital-remaining-campuses,경동대학교,양주캠퍼스,일반학생전형,나,학과단위,스포츠마케팅학과,1,1명,학생부 30%(교과 25% + 출결 5%),N,2026,676,49,12.33,,"2026 어디가 공식 70%컷 (환산 676, 백분위 49, 경쟁률 12.33)",확정
 D3960,R0557,group-K-capital-remaining-campuses,경동대학교,양주캠퍼스,일반학생전형,가,학과단위,체육학과,1,1명,학생부 30%(교과 25% + 출결 5%),N,2026,,,,,,입결미확인
-D3961,R0557,group-K-capital-remaining-campuses,경동대학교,양주캠퍼스,일반학생전형,나,학과단위,군사학과,1,1명,학생부 30%(교과 25% + 출결 5%),N,2026,,58,9,,"2026 어디가 공식 70%컷 (백분위 58, 경쟁률 9) 2026 환산 676점(2027 환산척도 상이로 백분위 70%컷 기준 적용)",확정
+D3961,R0557,group-K-capital-remaining-campuses,경동대학교,양주캠퍼스,일반학생전형,나,학과단위,군사학과,1,1명,학생부 30%(교과 25% + 출결 5%),N,2026,676,58,9,,"2026 어디가 공식 70%컷 (환산 676, 백분위 58, 경쟁률 9)",확정
 D3962,R0558,group-K-capital-remaining-campuses,동국대학교,고양캠퍼스,일반전형,가,학과단위,융합환경과학과,16,16명,,N,2026,683.98,88,5.5,10,"2026 어디가 공식 70%컷 (환산 683.98, 백분위 88, 경쟁률 5.5, 충원 10)",확정
 D3963,R0558,group-K-capital-remaining-campuses,동국대학교,고양캠퍼스,일반전형,가,학과단위,생명과학과,9,9명,,N,2026,682.25,87,4.5,19,"2026 어디가 공식 70%컷 (환산 682.25, 백분위 87, 경쟁률 4.5, 충원 19)",확정
 D3964,R0559,group-K-capital-remaining-campuses,동국대학교,고양캠퍼스,일반전형,나,학과단위,식품바이오융합공학과,16,16명,,N,2026,690.16,88,5.14,8,"2026 어디가 공식 70%컷 (환산 690.16, 백분위 88, 경쟁률 5.14, 충원 8)",확정
@@ -4167,16 +4167,16 @@ D4165,R0848,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,경동대�
 D4166,R0848,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,경동대학교,원주문막,일반학생,가,학과단위,응급구조학과,1,1,학생부 30%(교과25+출결5),N,,,,,,미확인,입결미확인
 D4167,R0848,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,경동대학교,원주문막,일반학생,가,학과단위,임상병리학과,1,1,학생부 30%(교과25+출결5),N,,,,,,미확인,입결미확인
 D4168,R0848,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,경동대학교,원주문막,일반학생,나,학과단위,치기공학과,1,1,학생부 30%(교과25+출결5),N,,,,,,미확인,입결미확인
-D4169,R0849,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,광주대학교,광주,수능(일반학생),가,학과단위,간호학과,0,수시이월,학생부 30%(교과27+출결3),Y,,,,,,미확인,입결미확인
-D4170,R0849,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,광주대학교,광주,수능(일반학생),가,학과단위,작업치료학과,0,수시이월,학생부 30%(교과27+출결3),Y,,,,,,미확인,입결미확인
-D4171,R0849,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,광주대학교,광주,수능(일반학생),가,학과단위,보건행정학과,0,수시이월,학생부 30%(교과27+출결3),Y,,,,,,미확인,입결미확인
-D4172,R0849,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,광주대학교,광주,수능(일반학생),가,학과단위,보건복지대학(사회복지·식품영양·응급구조·반려동물보건산업),0,수시이월,학생부 30%(교과27+출결3),Y,,,,,,미확인,입결미확인
-D4173,R0849,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,광주대학교,광주,수능(일반학생),가,학과단위,문화산업대학(예체능)(스포츠과학·태권도·디자인·뷰티·사진),0,수시이월,학생부 30%(교과27+출결3),Y,,,,,,미확인,입결미확인
-D4174,R0849,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,광주대학교,광주,수능(일반학생),가,학과단위,문화산업대학(문화)(문예창작·항공서비스·호텔조리제과제빵),0,수시이월,학생부 30%(교과27+출결3),Y,,,,,,미확인,입결미확인
-D4175,R0849,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,광주대학교,광주,수능(일반학생),가,학과단위,유아교육과,0,수시이월,학생부 30%(교과27+출결3),Y,,,,,,미확인,입결미확인
-D4176,R0849,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,광주대학교,광주,수능(일반학생),가,학과단위,인문사회과학대학(교육상담·심리·경찰·소방·문헌·경영·회계·무역),0,수시이월,학생부 30%(교과27+출결3),Y,,,,,,미확인,입결미확인
-D4177,R0849,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,광주대학교,광주,수능(일반학생),다,학과단위,건축학과(5년제),0,수시이월,학생부 30%(교과27+출결3),Y,,,,,,미확인,입결미확인
-D4178,R0849,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,광주대학교,광주,수능(일반학생),다,학과단위,공과대학(건축공학·컴퓨터공학·전기공학·토목공학·기계자동차공학),0,수시이월,학생부 30%(교과27+출결3),Y,,,,,,미확인,입결미확인
+D4169,R0849,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,광주대학교,광주,수능(일반학생),가,학과단위,간호학과,0,수시이월,학생부 30%(교과27+출결3),Y,2026,485.1,63,10.43,9,"2026 어디가 공식 70%컷 (환산 485.1, 백분위 63, 경쟁률 10.43, 충원 9)",확정
+D4170,R0849,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,광주대학교,광주,수능(일반학생),가,학과단위,작업치료학과,0,수시이월,학생부 30%(교과27+출결3),Y,2026,260.4,23,3.06,33,"2026 어디가 공식 70%컷 (환산 260.4, 백분위 23, 경쟁률 3.06, 충원 33)",확정
+D4171,R0849,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,광주대학교,광주,수능(일반학생),가,학과단위,보건행정학과,0,수시이월,학생부 30%(교과27+출결3),Y,2026,326.9,32,3,10,"2026 어디가 공식 70%컷 (환산 326.9, 백분위 32, 경쟁률 3, 충원 10)",확정
+D4172,R0849,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,광주대학교,광주,수능(일반학생),가,학과단위,보건복지대학(사회복지·식품영양·응급구조·반려동물보건산업),0,수시이월,학생부 30%(교과27+출결3),Y,2026,223.3,13,4.11,47,"2026 어디가 공식 70%컷 (환산 223.3, 백분위 13, 경쟁률 4.11, 충원 47)",확정
+D4173,R0849,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,광주대학교,광주,수능(일반학생),가,학과단위,문화산업대학(예체능)(스포츠과학·태권도·디자인·뷰티·사진),0,수시이월,학생부 30%(교과27+출결3),Y,2026,,17,1.29,11,"2026 어디가 공식 70%컷 (백분위 17, 경쟁률 1.29, 충원 11) 2026 환산 213.85점(2027 환산척도 상이로 백분위 70%컷 기준 적용)",확정
+D4174,R0849,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,광주대학교,광주,수능(일반학생),가,학과단위,문화산업대학(문화)(문예창작·항공서비스·호텔조리제과제빵),0,수시이월,학생부 30%(교과27+출결3),Y,2026,288.05,28,2.58,6,"2026 어디가 공식 70%컷 (환산 288.05, 백분위 28, 경쟁률 2.58, 충원 6)",확정
+D4175,R0849,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,광주대학교,광주,수능(일반학생),가,학과단위,유아교육과,0,수시이월,학생부 30%(교과27+출결3),Y,2026,,34,1.67,5,"2026 어디가 공식 70%컷 (백분위 34, 경쟁률 1.67, 충원 5) 2026 환산 296.1점(2027 환산척도 상이로 백분위 70%컷 기준 적용)",확정
+D4176,R0849,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,광주대학교,광주,수능(일반학생),가,학과단위,인문사회과학대학(교육상담·심리·경찰·소방·문헌·경영·회계·무역),0,수시이월,학생부 30%(교과27+출결3),Y,2026,,46,3.69,32,"2026 어디가 공식 70%컷 (백분위 46, 경쟁률 3.69, 충원 32) 2026 환산 361.9점(2027 환산척도 상이로 백분위 70%컷 기준 적용)",확정
+D4177,R0849,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,광주대학교,광주,수능(일반학생),다,학과단위,건축학과(5년제),0,수시이월,학생부 30%(교과27+출결3),Y,2026,394.45,49,3.23,16,"2026 어디가 공식 70%컷 (환산 394.45, 백분위 49, 경쟁률 3.23, 충원 16)",확정
+D4178,R0849,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,광주대학교,광주,수능(일반학생),다,학과단위,공과대학(건축공학·컴퓨터공학·전기공학·토목공학·기계자동차공학),0,수시이월,학생부 30%(교과27+출결3),Y,2026,,11,4.26,72,"2026 어디가 공식 70%컷 (백분위 11, 경쟁률 4.26, 충원 72) 2026 환산 195.65점(2027 환산척도 상이로 백분위 70%컷 기준 적용)",확정
 D4179,R0849,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,광주대학교,광주,수능(일반학생),다,학과단위,글로벌콘텐츠학부(외국인 유학생 전담),40,40,학생부 30%(교과27+출결3),N,,,,,,미확인,입결미확인
 D4180,R0849,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,광주대학교,광주,수능(일반학생),다,학과단위,창의융합학부(군 장병·제복공무원 전담),0,수시이월,학생부 30%(교과27+출결3),Y,,,,,,미확인,입결미확인
 D4181,R0849,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,광주대학교,광주,수능(수급자·차상위),가,학과단위,간호학과,0,수시이월,학생부 30%(교과27+출결3),Y,,,,,,미확인,입결미확인
@@ -4186,13 +4186,13 @@ D4184,R0849,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,광주대�
 D4185,R0849,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,광주대학교,광주,수능(수급자·차상위),다,학과단위,건축학과(5년제),0,수시이월,학생부 30%(교과27+출결3),Y,,,,,,미확인,입결미확인
 D4186,R0849,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,광주대학교,광주,수능(수급자·차상위),가,학과단위,가군 그룹선발(보건복지·문화산업·인문사회 통합),0,수시이월,학생부 30%(교과27+출결3),Y,,,,,,미확인,입결미확인
 D4187,R0849,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,광주대학교,광주,수능(수급자·차상위),다,학과단위,다군 그룹선발(공과·창의융합 통합),0,수시이월,학생부 30%(교과27+출결3),Y,,,,,,미확인,입결미확인
-D4188,R0850,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,광주여자대학교,광주,일반학생전형,가,학과단위,융합학부 통합선발(항공·경찰·사회복지·상담심리·한국어·미용·화장품·외식·공간·스포츠),0,수시이월,학생부 28.6%(300/900),Y,,,,,,미확인,입결미확인
-D4189,R0850,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,광주여자대학교,광주,일반학생전형,나,학과단위,AI미디어콘텐츠학과,0,수시이월,학생부 28.6%(300/900),Y,,,,,,미확인,입결미확인
-D4190,R0850,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,광주여자대학교,광주,일반학생전형,나,학과단위,자유전공학부,0,수시이월,학생부 28.6%(300/900),Y,,,,,,미확인,입결미확인
-D4191,R0850,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,광주여자대학교,광주,일반학생전형,가,학과단위,글로벌융합학부(외국인 전담),73,73,학생부 28.6%(300/900),N,,,,,,미확인,입결미확인
-D4192,R0850,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,광주여자대학교,광주,일반학생전형,가,학과단위,유아교육과,0,수시이월,학생부 28.6%(300/900),Y,,,,,,미확인,입결미확인
+D4188,R0850,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,광주여자대학교,광주,일반학생전형,가,학과단위,융합학부 통합선발(항공·경찰·사회복지·상담심리·한국어·미용·화장품·외식·공간·스포츠),0,수시이월,학생부 28.6%(300/900),Y,2026,,21,1.23,13,"2026 어디가 공식 70%컷 (백분위 21, 경쟁률 1.23, 충원 13) 2026 환산 480점(2027 환산척도 상이로 백분위 70%컷 기준 적용)",확정
+D4189,R0850,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,광주여자대학교,광주,일반학생전형,나,학과단위,AI미디어콘텐츠학과,0,수시이월,학생부 28.6%(300/900),Y,2026,,16,0.53,,"2026 어디가 공식 70%컷 (백분위 16, 경쟁률 0.53) 2026 환산 516점(2027 환산척도 상이로 백분위 70%컷 기준 적용)",확정
+D4190,R0850,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,광주여자대학교,광주,일반학생전형,나,학과단위,자유전공학부,0,수시이월,학생부 28.6%(300/900),Y,2026,,32,1.86,4,"2026 어디가 공식 70%컷 (백분위 32, 경쟁률 1.86, 충원 4) 2026 환산 548점(2027 환산척도 상이로 백분위 70%컷 기준 적용)",확정
+D4191,R0850,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,광주여자대학교,광주,일반학생전형,가,학과단위,글로벌융합학부(외국인 전담),73,73,학생부 28.6%(300/900),N,2026,480,,1,,"2026 어디가 공식 70%컷 (환산 480, 경쟁률 1) (어디가 백분위 란 '1' 제외)",확정
+D4192,R0850,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,광주여자대학교,광주,일반학생전형,가,학과단위,유아교육과,0,수시이월,학생부 28.6%(300/900),Y,2026,,21,0.75,,"2026 어디가 공식 70%컷 (백분위 21, 경쟁률 0.75) 2026 환산 525점(2027 환산척도 상이로 백분위 70%컷 기준 적용)",확정
 D4193,R0850,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,광주여자대학교,광주,일반학생전형,가,학과단위,초등특수교육과,0,수시이월,학생부 28.6%(300/900),Y,,,,,,미확인,입결미확인
-D4194,R0850,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,광주여자대학교,광주,일반학생전형,가,학과단위,간호학과,1,1,학생부 28.6%(300/900),N,,,,,,미확인,입결미확인
+D4194,R0850,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,광주여자대학교,광주,일반학생전형,가,학과단위,간호학과,1,1,학생부 28.6%(300/900),N,2026,,46,4.07,18,"2026 어디가 공식 70%컷 (백분위 46, 경쟁률 4.07, 충원 18) 2026 환산 553점(2027 환산척도 상이로 백분위 70%컷 기준 적용)",확정
 D4195,R0850,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,광주여자대학교,광주,일반학생전형,가,학과단위,물리치료학과,0,수시이월,학생부 28.6%(300/900),Y,,,,,,미확인,입결미확인
 D4196,R0850,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,광주여자대학교,광주,일반학생전형,나,학과단위,치위생학과,0,수시이월,학생부 28.6%(300/900),Y,,,,,,미확인,입결미확인
 D4197,R0850,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,광주여자대학교,광주,일반학생전형,가,학과단위,반려동물보건학과,0,수시이월,학생부 28.6%(300/900),Y,,,,,,미확인,입결미확인
@@ -4212,8 +4212,8 @@ D4210,R0851,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,나사렛�
 D4211,R0851,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,나사렛대학교,천안,수능위주 일반학생전형,가,학과단위,유아특수교육과,5,5,없음,N,2026,545.0,,4.12,9,2026 최종등록자 커트라인(100점기준 54.5→1000환산 545.0),입결일부확보
 D4212,R0851,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,나사렛대학교,천안,수능위주 일반학생전형,가,학과단위,특수교육과,5,5,없음,N,2026,692.0,,4.14,1,2026 최종등록자 커트라인(100점기준 69.2→1000환산 692.0),입결일부확보
 D4213,R0851,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,나사렛대학교,천안,수능위주 일반학생전형,가,학과단위,중등특수교육과,3,3,없음,N,2026,676.0,,4.0,1,2026 최종등록자 커트라인(100점기준 67.6→1000환산 676.0),입결일부확보
-D4214,R0852,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,남부대학교,광주,수능위주(일반학생),가,학과단위,간호학과,10,10,없음,N,,,,,,미확인,입결미확인
-D4215,R0852,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,남부대학교,광주,수능위주(일반학생),가,학과단위,방사선학과,0,수시이월,없음,Y,,,,,,미확인,입결미확인
+D4214,R0852,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,남부대학교,광주,수능위주(일반학생),가,학과단위,간호학과,10,10,없음,N,2026,643.5,59,4.92,25,"2026 어디가 공식 70%컷 (환산 643.5, 백분위 59, 경쟁률 4.92, 충원 25)",확정
+D4215,R0852,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,남부대학교,광주,수능위주(일반학생),가,학과단위,방사선학과,0,수시이월,없음,Y,2026,,64,5.67,5,"2026 어디가 공식 70%컷 (백분위 64, 경쟁률 5.67, 충원 5) 2026 환산 483점(2027 환산척도 상이로 백분위 70%컷 기준 적용)",확정
 D4216,R0852,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,남부대학교,광주,수능위주(농어촌학생),가,학과단위,간호학과,0,수시이월,없음,Y,,,,,,미확인,입결미확인
 D4217,R0852,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,남부대학교,광주,수능위주(농어촌학생),가,학과단위,방사선학과,0,수시이월,없음,Y,,,,,,미확인,입결미확인
 D4218,R0852,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,남부대학교,광주,수능위주(기초/차상위/한부모),가,학과단위,간호학과,0,수시이월,없음,Y,,,,,,미확인,입결미확인
@@ -4229,7 +4229,7 @@ D4227,R0853,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,남부대�
 D4228,R0853,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,남부대학교,광주,수능위주(일반학생),가,학과단위,호텔조리학과,0,수시이월,학생부 40%(교과36+출결4),Y,,,,,,미확인,입결미확인
 D4229,R0853,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,남부대학교,광주,수능위주(일반학생),가,학과단위,식품영양학과,0,수시이월,학생부 40%(교과36+출결4),Y,,,,,,미확인,입결미확인
 D4230,R0853,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,남부대학교,광주,수능위주(일반학생),가,학과단위,물리치료학과,0,수시이월,학생부 40%(교과36+출결4),Y,,,,,,미확인,입결미확인
-D4231,R0853,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,남부대학교,광주,수능위주(일반학생),가,학과단위,응급구조학과,0,수시이월,학생부 40%(교과36+출결4),Y,,,,,,미확인,입결미확인
+D4231,R0853,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,남부대학교,광주,수능위주(일반학생),가,학과단위,응급구조학과,0,수시이월,학생부 40%(교과36+출결4),Y,2026,435.6,42,1.89,9,"2026 어디가 공식 70%컷 (환산 435.6, 백분위 42, 경쟁률 1.89, 충원 9)",확정
 D4232,R0853,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,남부대학교,광주,수능위주(일반학생),나,학과단위,AI기계공학부(자동차기계·AI로봇부품),0,수시이월,학생부 40%(교과36+출결4),Y,,,,,,미확인,입결미확인
 D4233,R0853,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,남부대학교,광주,수능위주(일반학생),나,학과단위,AI전기공학과,0,수시이월,학생부 40%(교과36+출결4),Y,,,,,,미확인,입결미확인
 D4234,R0853,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,남부대학교,광주,수능위주(일반학생),가,학과단위,스포츠레저학과,0,수시이월,학생부 40%(교과36+출결4),Y,,,,,,미확인,입결미확인
@@ -4277,43 +4277,43 @@ D4275,R0857,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,대전대�
 D4276,R0857,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,대전대학교,대전,일반전형,다,학과단위,식품영양학과,0,수시이월,없음,Y,2026,755,,8.0,6,2026 요강 p.46 80%컷 환산점수 755,입결일부확보
 D4277,R0857,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,대전대학교,대전,일반전형,다,학과단위,보건의료경영학과,0,수시이월,없음,Y,,,,,,미확인,입결미확인
 D4278,R0857,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,대전대학교,대전,일반전형,나,학과단위,화장품학과,0,수시이월,없음,Y,,,,,,미확인,입결미확인
-D4279,R0858,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,동신대학교,나주,일반전형,가,학과단위,한의예과,8,8,없음,N,,,,,,미확인,입결미확인
-D4280,R0858,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,동신대학교,나주,일반전형,가,학과단위,간호학과,0,수시이월,없음,Y,,,,,,미확인,입결미확인
-D4281,R0858,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,동신대학교,나주,일반전형,가,학과단위,물리치료학과,0,수시이월,없음,Y,,,,,,미확인,입결미확인
+D4279,R0858,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,동신대학교,나주,일반전형,가,학과단위,한의예과,8,8,없음,N,2026,995,93,12.3,5,"2026 어디가 공식 70%컷 (환산 995, 백분위 93, 경쟁률 12.3, 충원 5)",확정
+D4280,R0858,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,동신대학교,나주,일반전형,가,학과단위,간호학과,0,수시이월,없음,Y,2026,663.5,60,7,6,"2026 어디가 공식 70%컷 (환산 663.5, 백분위 60, 경쟁률 7, 충원 6)",확정
+D4281,R0858,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,동신대학교,나주,일반전형,가,학과단위,물리치료학과,0,수시이월,없음,Y,2026,611.5,51,2.56,7,"2026 어디가 공식 70%컷 (환산 611.5, 백분위 51, 경쟁률 2.56, 충원 7)",확정
 D4282,R0858,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,동신대학교,나주,농어촌학생(정원외),가,학과단위,한의예과,0,수시이월,없음,Y,,,,,,미확인,입결미확인
 D4283,R0858,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,동신대학교,나주,기초생활수급자등(정원외),가,학과단위,한의예과,0,수시이월,없음,Y,,,,,,미확인,입결미확인
-D4284,R0858,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,동신대학교,나주,기초생활수급자등(정원외),가,학과단위,간호학과,0,수시이월,없음,Y,,,,,,미확인,입결미확인
+D4284,R0858,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,동신대학교,나주,기초생활수급자등(정원외),가,학과단위,간호학과,0,수시이월,없음,Y,2026,576.63,45,1.4,,"2026 어디가 공식 70%컷 (환산 576.63, 백분위 45, 경쟁률 1.4)",확정
 D4285,R0858,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,동신대학교,나주,기초생활수급자등(정원외),가,학과단위,물리치료학과,0,수시이월,없음,Y,,,,,,미확인,입결미확인
 D4286,R0859,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,동신대학교,나주,일반전형,다,학과단위,건축학과,0,수시이월,학생부 20%(교과16+출결4),Y,,,,,,미확인,입결미확인
 D4287,R0859,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,동신대학교,나주,일반전형,다,학과단위,산림조경학과,0,수시이월,학생부 20%(교과16+출결4),Y,,,,,,미확인,입결미확인
-D4288,R0859,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,동신대학교,나주,일반전형,다,학과단위,토목환경공학과,0,수시이월,학생부 20%(교과16+출결4),Y,,,,,,미확인,입결미확인
+D4288,R0859,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,동신대학교,나주,일반전형,다,학과단위,토목환경공학과,0,수시이월,학생부 20%(교과16+출결4),Y,2026,,17,0.6,,"2026 어디가 공식 70%컷 (백분위 17, 경쟁률 0.6) 2026 환산 400점(2027 환산척도 상이로 백분위 70%컷 기준 적용)",확정
 D4289,R0859,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,동신대학교,나주,일반전형,다,학과단위,AI보안학과,0,수시이월,학생부 20%(교과16+출결4),Y,,,,,,미확인,입결미확인
 D4290,R0859,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,동신대학교,나주,일반전형,다,학과단위,AI미디어콘텐츠학과,0,수시이월,학생부 20%(교과16+출결4),Y,,,,,,미확인,입결미확인
-D4291,R0859,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,동신대학교,나주,일반전형,다,학과단위,전기공학과,0,수시이월,학생부 20%(교과16+출결4),Y,,,,,,미확인,입결미확인
-D4292,R0859,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,동신대학교,나주,일반전형,다,학과단위,미래에너지기술학부(이차전지/신재생에너지),0,수시이월,학생부 20%(교과16+출결4),Y,,,,,,미확인,입결미확인
-D4293,R0859,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,동신대학교,나주,일반전형,다,학과단위,응급구조학과,0,수시이월,학생부 20%(교과16+출결4),Y,,,,,,미확인,입결미확인
+D4291,R0859,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,동신대학교,나주,일반전형,다,학과단위,전기공학과,0,수시이월,학생부 20%(교과16+출결4),Y,2026,576.2,27,1.83,20,"2026 어디가 공식 70%컷 (환산 576.2, 백분위 27, 경쟁률 1.83, 충원 20)",확정
+D4292,R0859,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,동신대학교,나주,일반전형,다,학과단위,미래에너지기술학부(이차전지/신재생에너지),0,수시이월,학생부 20%(교과16+출결4),Y,2026,,42,0.2,,"2026 어디가 공식 70%컷 (백분위 42, 경쟁률 0.2) 2026 환산 579점(2027 환산척도 상이로 백분위 70%컷 기준 적용)",확정
+D4293,R0859,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,동신대학교,나주,일반전형,다,학과단위,응급구조학과,0,수시이월,학생부 20%(교과16+출결4),Y,2026,558.2,27,2,3,"2026 어디가 공식 70%컷 (환산 558.2, 백분위 27, 경쟁률 2, 충원 3)",확정
 D4294,R0859,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,동신대학교,나주,일반전형,다,학과단위,방사선학과,0,수시이월,학생부 20%(교과16+출결4),Y,,,,,,미확인,입결미확인
-D4295,R0859,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,동신대학교,나주,일반전형,다,학과단위,작업치료학과,0,수시이월,학생부 20%(교과16+출결4),Y,,,,,,미확인,입결미확인
-D4296,R0859,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,동신대학교,나주,일반전형,다,학과단위,보건행정학과,0,수시이월,학생부 20%(교과16+출결4),Y,,,,,,미확인,입결미확인
-D4297,R0859,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,동신대학교,나주,일반전형,다,학과단위,안경광학과,0,수시이월,학생부 20%(교과16+출결4),Y,,,,,,미확인,입결미확인
+D4295,R0859,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,동신대학교,나주,일반전형,다,학과단위,작업치료학과,0,수시이월,학생부 20%(교과16+출결4),Y,2026,639,48,2.5,1,"2026 어디가 공식 70%컷 (환산 639, 백분위 48, 경쟁률 2.5, 충원 1)",확정
+D4296,R0859,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,동신대학교,나주,일반전형,다,학과단위,보건행정학과,0,수시이월,학생부 20%(교과16+출결4),Y,2026,659,55,1.2,2,"2026 어디가 공식 70%컷 (환산 659, 백분위 55, 경쟁률 1.2, 충원 2)",확정
+D4297,R0859,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,동신대학교,나주,일반전형,다,학과단위,안경광학과,0,수시이월,학생부 20%(교과16+출결4),Y,2026,,22,1.3,3,"2026 어디가 공식 70%컷 (백분위 22, 경쟁률 1.3, 충원 3) 2026 환산 531.8점(2027 환산척도 상이로 백분위 70%컷 기준 적용)",확정
 D4298,R0859,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,동신대학교,나주,일반전형,다,학과단위,언어치료학과,0,수시이월,학생부 20%(교과16+출결4),Y,,,,,,미확인,입결미확인
-D4299,R0859,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,동신대학교,나주,일반전형,다,학과단위,식품영양학과,0,수시이월,학생부 20%(교과16+출결4),Y,,,,,,미확인,입결미확인
+D4299,R0859,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,동신대학교,나주,일반전형,다,학과단위,식품영양학과,0,수시이월,학생부 20%(교과16+출결4),Y,2026,588,26,1.67,4,"2026 어디가 공식 70%컷 (환산 588, 백분위 26, 경쟁률 1.67, 충원 4)",확정
 D4300,R0859,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,동신대학교,나주,일반전형,다,학과단위,스포츠의학과,0,수시이월,학생부 20%(교과16+출결4),Y,,,,,,미확인,입결미확인
 D4301,R0859,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,동신대학교,나주,일반전형,다,학과단위,반려동물학과,0,수시이월,학생부 20%(교과16+출결4),Y,,,,,,미확인,입결미확인
 D4302,R0859,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,동신대학교,나주,일반전형,다,학과단위,뷰티미용학과,0,수시이월,학생부 20%(교과16+출결4),Y,,,,,,미확인,입결미확인
-D4303,R0859,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,동신대학교,나주,일반전형,다,학과단위,사회복지학과,0,수시이월,학생부 20%(교과16+출결4),Y,,,,,,미확인,입결미확인
-D4304,R0859,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,동신대학교,나주,일반전형,다,학과단위,상담심리학과,0,수시이월,학생부 20%(교과16+출결4),Y,,,,,,미확인,입결미확인
-D4305,R0859,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,동신대학교,나주,일반전형,다,학과단위,유아교육학과,0,수시이월,학생부 20%(교과16+출결4),Y,,,,,,미확인,입결미확인
+D4303,R0859,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,동신대학교,나주,일반전형,다,학과단위,사회복지학과,0,수시이월,학생부 20%(교과16+출결4),Y,2026,517.4,11,0.69,,"2026 어디가 공식 70%컷 (환산 517.4, 백분위 11, 경쟁률 0.69)",확정
+D4304,R0859,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,동신대학교,나주,일반전형,다,학과단위,상담심리학과,0,수시이월,학생부 20%(교과16+출결4),Y,2026,,33,1.07,,"2026 어디가 공식 70%컷 (백분위 33, 경쟁률 1.07) 2026 환산 570.6점(2027 환산척도 상이로 백분위 70%컷 기준 적용)",확정
+D4305,R0859,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,동신대학교,나주,일반전형,다,학과단위,유아교육학과,0,수시이월,학생부 20%(교과16+출결4),Y,2026,623.6,47,0.27,,"2026 어디가 공식 70%컷 (환산 623.6, 백분위 47, 경쟁률 0.27)",확정
 D4306,R0859,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,동신대학교,나주,일반전형,다,학과단위,경찰행정학과,0,수시이월,학생부 20%(교과16+출결4),Y,,,,,,미확인,입결미확인
-D4307,R0859,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,동신대학교,나주,일반전형,다,학과단위,소방안전학과,0,수시이월,학생부 20%(교과16+출결4),Y,,,,,,미확인,입결미확인
+D4307,R0859,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,동신대학교,나주,일반전형,다,학과단위,소방안전학과,0,수시이월,학생부 20%(교과16+출결4),Y,2026,595.4,28,1.33,4,"2026 어디가 공식 70%컷 (환산 595.4, 백분위 28, 경쟁률 1.33, 충원 4)",확정
 D4308,R0859,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,동신대학교,나주,일반전형,다,학과단위,군사학과,0,수시이월,학생부 20%(교과16+출결4),Y,,,,,,미확인,입결미확인
 D4309,R0859,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,동신대학교,나주,일반전형,다,학과단위,도시계획학과,0,수시이월,학생부 20%(교과16+출결4),Y,,,,,,미확인,입결미확인
 D4310,R0859,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,동신대학교,나주,일반전형,다,학과단위,호텔관광경영학과,0,수시이월,학생부 20%(교과16+출결4),Y,,,,,,미확인,입결미확인
-D4311,R0859,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,동신대학교,나주,일반전형,다,학과단위,생활체육학과,0,수시이월,학생부 20%(교과16+출결4),Y,,,,,,미확인,입결미확인
+D4311,R0859,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,동신대학교,나주,일반전형,다,학과단위,생활체육학과,0,수시이월,학생부 20%(교과16+출결4),Y,2026,471.6,,0.73,,"2026 어디가 공식 70%컷 (환산 471.6, 경쟁률 0.73) (어디가 백분위 란 '6' 제외)",확정
 D4312,R0859,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,동신대학교,나주,일반전형,다,학과단위,태권도학과,0,수시이월,학생부 20%(교과16+출결4),Y,,,,,,미확인,입결미확인
 D4313,R0859,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,동신대학교,나주,일반전형,다,학과단위,뮤지컬·실용음악학과,0,수시이월,학생부 20%(교과16+출결4),Y,,,,,,미확인,입결미확인
 D4314,R0859,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,동신대학교,나주,일반전형,다,학과단위,공연예술무용학과,0,수시이월,학생부 20%(교과16+출결4),Y,,,,,,미확인,입결미확인
-D4315,R0859,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,동신대학교,나주,일반전형,다,학과단위,자유전공학부,0,수시이월,학생부 20%(교과16+출결4),Y,,,,,,미확인,입결미확인
+D4315,R0859,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,동신대학교,나주,일반전형,다,학과단위,자유전공학부,0,수시이월,학생부 20%(교과16+출결4),Y,2026,542.6,14,0.57,,"2026 어디가 공식 70%컷 (환산 542.6, 백분위 14, 경쟁률 0.57)",확정
 D4316,R0859,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,동신대학교,나주,일반전형,다,학과단위,국제한국어학과,0,수시이월,학생부 20%(교과16+출결4),Y,,,,,,미확인,입결미확인
 D4317,R0859,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,동신대학교,나주,일반전형,다,학과단위,국제학부,97,97,학생부 20%(교과16+출결4),N,,,,,,미확인,입결미확인
 D4318,R0859,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,동신대학교,나주,자율인재전형,다,학과단위,에너지공과대학(7개 학과 광역),0,수시이월,학생부 20%(교과16+출결4),Y,,,,,,미확인,입결미확인
@@ -4369,7 +4369,7 @@ D4367,R0860,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,목원대�
 D4368,R0860,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,목원대학교,대전,수능위주 일반학생전형,다,학과단위,음악교육과(교직),0,수시이월,없음,Y,,,,,,미확인,입결미확인
 D4369,R0860,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,목원대학교,대전,수능위주 일반학생전형,다,학과단위,공연콘텐츠학부(성악·뮤지컬/공연콘텐츠기획/국악),0,수시이월,없음,Y,,,,,,미확인,입결미확인
 D4370,R0860,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,목원대학교,대전,수능위주 일반학생전형,다,학과단위,자율전공학부,0,수시이월,없음,Y,2026,896.00,,19.00,4,2026 요강 p.35 최종합격자 평균 환산점수 896.00,입결일부확보
-D4371,R0861,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,목포가톨릭대학교,목포,일반학생,가,학과단위,간호학과,2,2,없음,N,2026,,,3.00,,2026 요강 p.4 간호학과 일반학생 경쟁률 3.00 / 평균 3.28(단위미표기),입결일부확보
+D4371,R0861,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,목포가톨릭대학교,목포,일반학생,가,학과단위,간호학과,2,2,없음,N,2026,,54,3.00,4,"2026 어디가 공식 70%컷 (백분위 54, 경쟁률 3, 충원 4) 2026 환산 77.6점(2027 환산척도 상이로 백분위 70%컷 기준 적용)",확정
 D4372,R0861,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,목포가톨릭대학교,목포,농어촌학생(정원외),가,학과단위,간호학과,0,수시이월,없음,Y,,,,,,미확인,입결미확인
 D4373,R0861,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,목포가톨릭대학교,목포,기초생활수급자및차상위계층자(정원외),가,학과단위,간호학과,0,수시이월,없음,Y,,,,,,미확인,입결미확인
 D4374,R0862,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,목포가톨릭대학교,목포,일반학생,가,학과단위,사회복지학과,1,1,학생부 40%(교과36%+봉사4%),N,,,,,,미확인,입결미확인
@@ -4460,41 +4460,41 @@ D4458,R0867,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,상명대�
 D4459,R0867,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,상명대학교,천안캠퍼스,수능(수능전형),나,학과단위,휴먼지능로봇공학과,14,14,없음,N,2026,,65,3.86,6,"2026 어디가 공식 70%컷 (백분위 65, 경쟁률 3.86, 충원 6) 2026 환산 830점(2027 환산척도 상이로 백분위 70%컷 기준 적용)",확정
 D4460,R0867,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,상명대학교,천안캠퍼스,수능(수능전형),나,학과단위,AI모빌리티공학과,12,12,없음,N,2026,,63,3.92,5,"2026 어디가 공식 70%컷 (백분위 63, 경쟁률 3.92, 충원 5) 2026 환산 818점(2027 환산척도 상이로 백분위 70%컷 기준 적용)",확정
 D4461,R0867,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,상명대학교,천안캠퍼스,수능(수능전형),나,학과단위,자유전공(공학계열),51,51,없음,N,2026,,64,4.65,31,"2026 어디가 공식 70%컷 (백분위 64, 경쟁률 4.65, 충원 31) 2026 환산 844점(2027 환산척도 상이로 백분위 70%컷 기준 적용)",확정
-D4462,R0870,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,상지대학교,원주,수능일반,나,학과단위,간호학과[교직],12,12,없음,N,,,,,,미확인,입결미확인
+D4462,R0870,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,상지대학교,원주,수능일반,나,학과단위,간호학과[교직],12,12,없음,N,2026,715,73,3.41,9,"2026 어디가 공식 70%컷 (환산 715, 백분위 73, 경쟁률 3.41, 충원 9)",확정
 D4463,R0870,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,상지대학교,원주,수능강원인재,나,학과단위,간호학과[교직],0,수시이월,없음,Y,,,,,,미확인,입결미확인
 D4464,R0870,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,상지대학교,원주,수능강원인재균형,나,학과단위,간호학과[교직],0,수시이월,없음,Y,,,,,,미확인,입결미확인
-D4465,R0868,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,상지대학교,원주,수능일반,다,학과단위,한의예과(A형),15,15,없음,N,,,,,,미확인,입결미확인
+D4465,R0868,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,상지대학교,원주,수능일반,다,학과단위,한의예과(A형),15,15,없음,N,2026,,66,18.8,14,"2026 어디가 공식 70%컷 (백분위 66, 경쟁률 18.8, 충원 14) 2026 환산 976점(2027 환산척도 상이로 백분위 70%컷 기준 적용)",확정
 D4466,R0868,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,상지대학교,원주,수능강원인재,다,학과단위,한의예과(A형),0,수시이월,없음,Y,,,,,,미확인,입결미확인
-D4467,R0869,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,상지대학교,원주,수능일반,다,학과단위,한의예과(B형),9,9,없음,N,,,,,,미확인,입결미확인
+D4467,R0869,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,상지대학교,원주,수능일반,다,학과단위,한의예과(B형),9,9,없음,N,2026,981,97,37.44,53,"2026 어디가 공식 70%컷 (환산 981, 백분위 97, 경쟁률 37.44, 충원 53)",확정
 D4468,R0869,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,상지대학교,원주,수능강원인재균형,다,학과단위,한의예과(B형),0,수시이월,없음,Y,,,,,,미확인,입결미확인
-D4469,R0871,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,상지대학교,원주,수능일반,가,학과단위,경영학과[교직],0,수시이월,학생부교과 20%(+출결감점),Y,,,,,,미확인,입결미확인
-D4470,R0871,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,상지대학교,원주,수능일반,가,학과단위,국제경영학과,0,수시이월,학생부교과 20%(+출결감점),Y,,,,,,미확인,입결미확인
-D4471,R0871,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,상지대학교,원주,수능일반,가,학과단위,호텔항공관광경영학과,0,수시이월,학생부교과 20%(+출결감점),Y,,,,,,미확인,입결미확인
-D4472,R0871,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,상지대학교,원주,수능일반,가,학과단위,동물자원학과,1,1,학생부교과 20%(+출결감점),N,,,,,,미확인,입결미확인
-D4473,R0871,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,상지대학교,원주,수능일반,가,학과단위,스마트팜생명과학과,0,수시이월,학생부교과 20%(+출결감점),Y,,,,,,미확인,입결미확인
-D4474,R0871,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,상지대학교,원주,수능일반,가,학과단위,조경산림학과,0,수시이월,학생부교과 20%(+출결감점),Y,,,,,,미확인,입결미확인
+D4469,R0871,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,상지대학교,원주,수능일반,가,학과단위,경영학과[교직],0,수시이월,학생부교과 20%(+출결감점),Y,2026,,25,5.4,10,"2026 어디가 공식 70%컷 (백분위 25, 경쟁률 5.4, 충원 10) 2026 환산 519점(2027 환산척도 상이로 백분위 70%컷 기준 적용)",확정
+D4470,R0871,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,상지대학교,원주,수능일반,가,학과단위,국제경영학과,0,수시이월,학생부교과 20%(+출결감점),Y,2026,,52,13.43,22,"2026 어디가 공식 70%컷 (백분위 52, 경쟁률 13.43, 충원 22) 2026 환산 575.1점(2027 환산척도 상이로 백분위 70%컷 기준 적용)",확정
+D4471,R0871,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,상지대학교,원주,수능일반,가,학과단위,호텔항공관광경영학과,0,수시이월,학생부교과 20%(+출결감점),Y,2026,,46,8.3,6,"2026 어디가 공식 70%컷 (백분위 46, 경쟁률 8.3, 충원 6) 2026 환산 575점(2027 환산척도 상이로 백분위 70%컷 기준 적용)",확정
+D4472,R0871,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,상지대학교,원주,수능일반,가,학과단위,동물자원학과,1,1,학생부교과 20%(+출결감점),N,2026,,54,5.6,4,"2026 어디가 공식 70%컷 (백분위 54, 경쟁률 5.6, 충원 4) (2026 다군→2027 가군 이동, 2026 환산 555.1점 대신 백분위 70%컷 적용)",확정
+D4473,R0871,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,상지대학교,원주,수능일반,가,학과단위,스마트팜생명과학과,0,수시이월,학생부교과 20%(+출결감점),Y,2026,,59,14.44,11,"2026 어디가 공식 70%컷 (백분위 59, 경쟁률 14.44, 충원 11) 2026 환산 583.8점(2027 환산척도 상이로 백분위 70%컷 기준 적용)",확정
+D4474,R0871,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,상지대학교,원주,수능일반,가,학과단위,조경산림학과,0,수시이월,학생부교과 20%(+출결감점),Y,2026,685.5,38,11.2,22,"2026 어디가 공식 70%컷 (환산 685.5, 백분위 38, 경쟁률 11.2, 충원 22)",확정
 D4475,R0871,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,상지대학교,원주,수능일반,가,학과단위,리빙디자인학과,3,3,학생부교과 20%(+출결감점),N,,,,,,미확인,입결미확인
 D4476,R0871,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,상지대학교,원주,수능일반,가,학과단위,산업융합디자인학과,4,4,학생부교과 20%(+출결감점),N,,,,,,미확인,입결미확인
 D4477,R0871,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,상지대학교,원주,수능일반,가,학과단위,시각영상디자인학과,5,5,학생부교과 20%(+출결감점),N,,,,,,미확인,입결미확인
 D4478,R0871,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,상지대학교,원주,수능일반,가,학과단위,생활체육학전공(야간),0,수시이월,학생부교과 20%(+출결감점),Y,,,,,,미확인,입결미확인
 D4479,R0871,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,상지대학교,원주,수능일반,가,학과단위,태권도학전공,0,수시이월,학생부교과 20%(+출결감점),Y,,,,,,미확인,입결미확인
-D4480,R0871,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,상지대학교,원주,수능일반,나,학과단위,물리치료학과,5,5,학생부교과 20%(+출결감점),N,,,,,,미확인,입결미확인
-D4481,R0871,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,상지대학교,원주,수능일반,나,학과단위,보건계열(제약바이오/보건의료경영/식품영양/언어치료),5,5,학생부교과 20%(+출결감점),N,,,,,,미확인,입결미확인
-D4482,R0871,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,상지대학교,원주,수능일반,나,학과단위,임상병리학과,3,3,학생부교과 20%(+출결감점),N,,,,,,미확인,입결미확인
-D4483,R0871,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,상지대학교,원주,수능일반,나,학과단위,작업치료학과,5,5,학생부교과 20%(+출결감점),N,,,,,,미확인,입결미확인
-D4484,R0871,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,상지대학교,원주,수능일반,나,학과단위,자유전공학부,5,5,학생부교과 20%(+출결감점),N,,,,,,미확인,입결미확인
+D4480,R0871,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,상지대학교,원주,수능일반,나,학과단위,물리치료학과,5,5,학생부교과 20%(+출결감점),N,2026,669,45,5,2,"2026 어디가 공식 70%컷 (환산 669, 백분위 45, 경쟁률 5, 충원 2)",확정
+D4481,R0871,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,상지대학교,원주,수능일반,나,학과단위,보건계열(제약바이오/보건의료경영/식품영양/언어치료),5,5,학생부교과 20%(+출결감점),N,2026,,59,7.56,28,"2026 어디가 공식 70%컷 (백분위 59, 경쟁률 7.56, 충원 28) 2026 환산 584.8점(2027 환산척도 상이로 백분위 70%컷 기준 적용)",확정
+D4482,R0871,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,상지대학교,원주,수능일반,나,학과단위,임상병리학과,3,3,학생부교과 20%(+출결감점),N,2026,661.7,65,5.75,3,"2026 어디가 공식 70%컷 (환산 661.7, 백분위 65, 경쟁률 5.75, 충원 3)",확정
+D4483,R0871,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,상지대학교,원주,수능일반,나,학과단위,작업치료학과,5,5,학생부교과 20%(+출결감점),N,2026,,60,4.2,2,"2026 어디가 공식 70%컷 (백분위 60, 경쟁률 4.2, 충원 2) 2026 환산 585.6점(2027 환산척도 상이로 백분위 70%컷 기준 적용)",확정
+D4484,R0871,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,상지대학교,원주,수능일반,나,학과단위,자유전공학부,5,5,학생부교과 20%(+출결감점),N,2026,588.7,41,9.11,15,"2026 어디가 공식 70%컷 (환산 588.7, 백분위 41, 경쟁률 9.11, 충원 15)",확정
 D4485,R0871,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,상지대학교,원주,수능일반,다,학과단위,경찰법학과,0,수시이월,학생부교과 20%(+출결감점),Y,,,,,,미확인,입결미확인
 D4486,R0871,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,상지대학교,원주,수능일반,다,학과단위,군사학과,0,수시이월,학생부교과 20%(+출결감점),Y,,,,,,미확인,입결미확인
 D4487,R0871,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,상지대학교,원주,수능일반,다,학과단위,사회복지학과,0,수시이월,학생부교과 20%(+출결감점),Y,,,,,,미확인,입결미확인
 D4488,R0871,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,상지대학교,원주,수능일반,다,학과단위,유아교육학과[교직],2,2,학생부교과 20%(+출결감점),N,,,,,,미확인,입결미확인
 D4489,R0871,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,상지대학교,원주,수능일반,다,학과단위,문화콘텐츠학과,0,수시이월,학생부교과 20%(+출결감점),Y,,,,,,미확인,입결미확인
 D4490,R0871,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,상지대학교,원주,수능일반,다,학과단위,미디어영상광고학과,0,수시이월,학생부교과 20%(+출결감점),Y,,,,,,미확인,입결미확인
-D4491,R0871,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,상지대학교,원주,수능일반,다,학과단위,지역혁신행정학과,1,1,학생부교과 20%(+출결감점),N,,,,,,미확인,입결미확인
-D4492,R0871,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,상지대학교,원주,수능일반,다,학과단위,건설환경공학과,0,수시이월,학생부교과 20%(+출결감점),Y,,,,,,미확인,입결미확인
+D4491,R0871,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,상지대학교,원주,수능일반,다,학과단위,지역혁신행정학과,1,1,학생부교과 20%(+출결감점),N,2026,,22,3.96,9,"2026 어디가 공식 70%컷 (백분위 22, 경쟁률 3.96, 충원 9) (2026 나군→2027 다군 이동, 2026 환산 549점 대신 백분위 70%컷 적용)",확정
+D4492,R0871,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,상지대학교,원주,수능일반,다,학과단위,건설환경공학과,0,수시이월,학생부교과 20%(+출결감점),Y,2026,,62,8.44,7,"2026 어디가 공식 70%컷 (백분위 62, 경쟁률 8.44, 충원 7) 2026 환산 548.1점(2027 환산척도 상이로 백분위 70%컷 기준 적용)",확정
 D4493,R0871,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,상지대학교,원주,수능일반,다,학과단위,소방공학과,1,1,학생부교과 20%(+출결감점),N,,,,,,미확인,입결미확인
-D4494,R0871,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,상지대학교,원주,수능일반,다,학과단위,전기전자공학과,0,수시이월,학생부교과 20%(+출결감점),Y,,,,,,미확인,입결미확인
-D4495,R0871,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,상지대학교,원주,수능일반,다,학과단위,컴퓨터공학과[교직],0,수시이월,학생부교과 20%(+출결감점),Y,,,,,,미확인,입결미확인
-D4496,R0871,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,상지대학교,원주,수능일반,다,학과단위,소프트웨어학과,0,수시이월,학생부교과 20%(+출결감점),Y,,,,,,미확인,입결미확인
+D4494,R0871,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,상지대학교,원주,수능일반,다,학과단위,전기전자공학과,0,수시이월,학생부교과 20%(+출결감점),Y,2026,,57,5.67,8,"2026 어디가 공식 70%컷 (백분위 57, 경쟁률 5.67, 충원 8) 2026 환산 580점(2027 환산척도 상이로 백분위 70%컷 기준 적용)",확정
+D4495,R0871,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,상지대학교,원주,수능일반,다,학과단위,컴퓨터공학과[교직],0,수시이월,학생부교과 20%(+출결감점),Y,2026,,58,8.79,17,"2026 어디가 공식 70%컷 (백분위 58, 경쟁률 8.79, 충원 17) 2026 환산 566.4점(2027 환산척도 상이로 백분위 70%컷 기준 적용)",확정
+D4496,R0871,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,상지대학교,원주,수능일반,다,학과단위,소프트웨어학과,0,수시이월,학생부교과 20%(+출결감점),Y,2026,,37,7,20,"2026 어디가 공식 70%컷 (백분위 37, 경쟁률 7, 충원 20) 2026 환산 564.7점(2027 환산척도 상이로 백분위 70%컷 기준 적용)",확정
 D4497,R0872,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,서원대학교,청주,일반전형,다,학과단위,국어교육과,0,수시이월,없음,Y,,,,,,미확인,입결미확인
 D4498,R0872,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,서원대학교,청주,일반전형,다,학과단위,영어교육과,0,수시이월,없음,Y,,,,,,미확인,입결미확인
 D4499,R0872,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,서원대학교,청주,일반전형,다,학과단위,교육학과,0,수시이월,없음,Y,,,,,,미확인,입결미확인
@@ -4517,29 +4517,29 @@ D4515,R0872,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,서원대�
 D4516,R0872,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,서원대학교,청주,일반전형,다,학과단위,식품공학과,0,수시이월,없음,Y,,,,,,미확인,입결미확인
 D4517,R0872,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,서원대학교,청주,일반전형,다,학과단위,환경안전학과[교직],0,수시이월,없음,Y,,,,,,미확인,입결미확인
 D4518,R0872,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,서원대학교,청주,일반전형,다,학과단위,바이오코스메틱학과,0,수시이월,없음,Y,,,,,,미확인,입결미확인
-D4519,R0872,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,서원대학교,청주,일반전형,다,학과단위,뷰티학과,0,수시이월,없음,Y,,,,,,미확인,입결미확인
+D4519,R0872,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,서원대학교,청주,일반전형,다,학과단위,뷰티학과,0,수시이월,없음,Y,2026,,61,6.1,5,"2026 어디가 공식 70%컷 (백분위 61, 경쟁률 6.1, 충원 5) 2026 환산 668점(2027 환산척도 상이로 백분위 70%컷 기준 적용)",확정
 D4520,R0872,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,서원대학교,청주,일반전형,다,학과단위,제약공학과,0,수시이월,없음,Y,,,,,,미확인,입결미확인
 D4521,R0872,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,서원대학교,청주,일반전형,다,학과단위,미디어콘텐츠학부(영상미디어/멀티미디어),0,수시이월,없음,Y,,,,,,미확인,입결미확인
 D4522,R0872,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,서원대학교,청주,일반전형,다,학과단위,"디자인학과(시각,산업)",0,수시이월,없음,Y,,,,,,미확인,입결미확인
 D4523,R0872,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,서원대학교,청주,일반전형,다,학과단위,건축학부(건축학/건축공학),0,수시이월,없음,Y,,,,,,미확인,입결미확인
 D4524,R0872,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,서원대학교,청주,일반전형,다,학과단위,광고홍보학과,0,수시이월,없음,Y,,,,,,미확인,입결미확인
 D4525,R0872,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,서원대학교,청주,일반전형,다,학과단위,패션의류학과[교직],0,수시이월,없음,Y,,,,,,미확인,입결미확인
-D4526,R0872,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,서원대학교,청주,일반전형,다,학과단위,컴퓨터공학과[교직],0,수시이월,없음,Y,,,,,,미확인,입결미확인
+D4526,R0872,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,서원대학교,청주,일반전형,다,학과단위,컴퓨터공학과[교직],0,수시이월,없음,Y,2026,712,67,13.3,13,"2026 어디가 공식 70%컷 (환산 712, 백분위 67, 경쟁률 13.3, 충원 13)",확정
 D4527,R0872,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,서원대학교,청주,일반전형,다,학과단위,AI소프트웨어학과,0,수시이월,없음,Y,,,,,,미확인,입결미확인
 D4528,R0872,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,서원대학교,청주,일반전형,다,학과단위,AI로봇학과,0,수시이월,없음,Y,,,,,,미확인,입결미확인
 D4529,R0872,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,서원대학교,청주,일반전형,다,학과단위,자유전공학부,0,수시이월,없음,Y,,,,,,미확인,입결미확인
-D4530,R0873,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,선문대학교,아산,수능위주 일반전형,나,학과단위,인문계열(디지털콘텐츠·사학·경찰행정법·상담심리·사회복지·미컴),1,1,없음,N,,,,,,미확인,입결미확인
-D4531,R0873,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,선문대학교,아산,수능위주 일반전형,나,학과단위,글로벌언어문화/자유전공계열(외국어·아시아문화·자유전공),5,5,없음,N,,,,,,미확인,입결미확인
+D4530,R0873,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,선문대학교,아산,수능위주 일반전형,나,학과단위,인문계열(디지털콘텐츠·사학·경찰행정법·상담심리·사회복지·미컴),1,1,없음,N,2026,790,74,4.36,51,"2026 어디가 공식 70%컷 (환산 790, 백분위 74, 경쟁률 4.36, 충원 51)",확정
+D4531,R0873,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,선문대학교,아산,수능위주 일반전형,나,학과단위,글로벌언어문화/자유전공계열(외국어·아시아문화·자유전공),5,5,없음,N,2026,,76,10.75,14,"2026 어디가 공식 70%컷 (백분위 76, 경쟁률 10.75, 충원 14) (2026 다군→2027 나군 이동, 2026 환산 790점 대신 백분위 70%컷 적용)",확정
 D4532,R0873,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,선문대학교,아산,수능위주 일반전형,나,학과단위,신학과,0,수시이월,없음,Y,,,,,,미확인,입결미확인
-D4533,R0873,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,선문대학교,아산,수능위주 일반전형,나,학과단위,생명과학계열(수산생명·식품영양·제약생명),3,3,없음,N,,,,,,미확인,입결미확인
-D4534,R0873,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,선문대학교,아산,수능위주 일반전형,나,학과단위,건축산업안전/전자·반도체 계열(건축·산경·소방·전자·반도체·디스플레이),6,6,없음,N,,,,,,미확인,입결미확인
-D4535,R0873,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,선문대학교,아산,수능위주 일반전형,다,학과단위,경상계열(경영·글로벌경제·IT경영·관광호텔·항공서비스),5,5,없음,N,,,,,,미확인,입결미확인
-D4536,R0873,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,선문대학교,아산,수능위주 일반전형,다,학과단위,기계·모빌리티/컴퓨터·소프트웨어 계열,6,6,없음,N,,,,,,미확인,입결미확인
-D4537,R0873,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,선문대학교,아산,수능위주 일반전형,다,학과단위,영화영상학과,0,수시이월,없음,Y,,,,,,미확인,입결미확인
-D4538,R0874,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,선문대학교,아산,수능위주 일반전형,나,학과단위,간호학과,10,10,없음,N,,,,,,미확인,입결미확인
-D4539,R0874,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,선문대학교,아산,수능위주 일반전형,나,학과단위,물리치료학과,7,7,없음,N,,,,,,미확인,입결미확인
+D4533,R0873,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,선문대학교,아산,수능위주 일반전형,나,학과단위,생명과학계열(수산생명·식품영양·제약생명),3,3,없음,N,2026,755,62,2.56,46,"2026 어디가 공식 70%컷 (환산 755, 백분위 62, 경쟁률 2.56, 충원 46)",확정
+D4534,R0873,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,선문대학교,아산,수능위주 일반전형,나,학과단위,건축산업안전/전자·반도체 계열(건축·산경·소방·전자·반도체·디스플레이),6,6,없음,N,2026,755,48,118,65,"2026 어디가 공식 70%컷 (환산 755, 백분위 48, 경쟁률 118, 충원 65)",확정
+D4535,R0873,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,선문대학교,아산,수능위주 일반전형,다,학과단위,경상계열(경영·글로벌경제·IT경영·관광호텔·항공서비스),5,5,없음,N,2026,790,60,3.31,93,"2026 어디가 공식 70%컷 (환산 790, 백분위 60, 경쟁률 3.31, 충원 93)",확정
+D4536,R0873,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,선문대학교,아산,수능위주 일반전형,다,학과단위,기계·모빌리티/컴퓨터·소프트웨어 계열,6,6,없음,N,2026,755,47,2.5,91,"2026 어디가 공식 70%컷 (환산 755, 백분위 47, 경쟁률 2.5, 충원 91)",확정
+D4537,R0873,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,선문대학교,아산,수능위주 일반전형,다,학과단위,영화영상학과,0,수시이월,없음,Y,2026,685,34,1.72,13,"2026 어디가 공식 70%컷 (환산 685, 백분위 34, 경쟁률 1.72, 충원 13)",확정
+D4538,R0874,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,선문대학교,아산,수능위주 일반전형,나,학과단위,간호학과,10,10,없음,N,2026,785.88,81,4.56,12,"2026 어디가 공식 70%컷 (환산 785.88, 백분위 81, 경쟁률 4.56, 충원 12)",확정
+D4539,R0874,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,선문대학교,아산,수능위주 일반전형,나,학과단위,물리치료학과,7,7,없음,N,2026,769.23,76,6.29,7,"2026 어디가 공식 70%컷 (환산 769.23, 백분위 76, 경쟁률 6.29, 충원 7)",확정
 D4540,R0874,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,선문대학교,아산,수능위주 일반전형,다,학과단위,치위생학과,7,7,없음,N,,,,,,미확인,입결미확인
-D4541,R0874,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,선문대학교,아산,수능위주 일반전형,다,학과단위,응급구조학과,7,7,없음,N,,,,,,미확인,입결미확인
+D4541,R0874,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,선문대학교,아산,수능위주 일반전형,다,학과단위,응급구조학과,7,7,없음,N,2026,712.62,70,4.67,12,"2026 어디가 공식 70%컷 (환산 712.62, 백분위 70, 경쟁률 4.67, 충원 12)",확정
 D4542,R0875,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,세한대학교,당진,수능(일반학생전형),가,학과단위,AI융합콘텐츠학부,0,수시이월,학생부교과 30%,Y,,,,,,미확인,입결미확인
 D4543,R0875,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,세한대학교,당진,수능(일반학생전형),가,학과단위,사회문화복지학부,0,수시이월,학생부교과 30%,Y,,,,,,미확인,입결미확인
 D4544,R0875,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,세한대학교,당진,수능(일반학생전형),가,학과단위,공공안전학부,0,수시이월,학생부교과 30%,Y,,,,,,미확인,입결미확인
@@ -4637,28 +4637,28 @@ D4635,R0884,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,중부대�
 D4636,R0884,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,중부대학교,충청국제,수능우수자,다,학과단위,응급구조학과,1,1,없음,N,,,,,,미확인,입결미확인
 D4637,R0884,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,중부대학교,충청국제,수능우수자,다,학과단위,작업치료학과,0,수시이월,없음,Y,2026,,84,10,4,"2026 어디가 공식 70%컷 (백분위 84, 경쟁률 10, 충원 4) 2026 환산 646점(2027 환산척도 상이로 백분위 70%컷 기준 적용)",확정
 D4638,R0884,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,중부대학교,충청국제,수능우수자,다,학과단위,반려동물사육학전공,1,1,없음,N,2026,,63,7,4,"2026 어디가 공식 70%컷 (백분위 63, 경쟁률 7, 충원 4) 2026 환산 665점(2027 환산척도 상이로 백분위 70%컷 기준 적용) (2026 반려동물사육+행동복지 통합)",확정
-D4639,R0885,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,청운대학교,홍성,일반전형(수능+학생부),가,학과단위,간호학과,5,5,학생부 400점(교과380+출결20),N,,,,,,미확인,입결미확인
-D4640,R0885,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,청운대학교,홍성,일반전형(수능+학생부),가,학과단위,공연기획경영학과,0,수시이월,학생부 400점(교과380+출결20),Y,,,,,,미확인,입결미확인
-D4641,R0885,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,청운대학교,홍성,일반전형(수능+학생부),가,학과단위,방송영화영상학과,0,수시이월,학생부 400점(교과380+출결20),Y,,,,,,미확인,입결미확인
-D4642,R0885,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,청운대학교,홍성,일반전형(수능+학생부),가,학과단위,미디어커뮤니케이션학과,0,수시이월,학생부 400점(교과380+출결20),Y,,,,,,미확인,입결미확인
+D4639,R0885,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,청운대학교,홍성,일반전형(수능+학생부),가,학과단위,간호학과,5,5,학생부 400점(교과380+출결20),N,2026,,82,12.6,27,"2026 어디가 공식 70%컷 (백분위 82, 경쟁률 12.6, 충원 27) 2026 환산 395점(2027 환산척도 상이로 백분위 70%컷 기준 적용)",확정
+D4640,R0885,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,청운대학교,홍성,일반전형(수능+학생부),가,학과단위,공연기획경영학과,0,수시이월,학생부 400점(교과380+출결20),Y,2026,,52,4.6,18,"2026 어디가 공식 70%컷 (백분위 52, 경쟁률 4.6, 충원 18) 2026 환산 298점(2027 환산척도 상이로 백분위 70%컷 기준 적용)",확정
+D4641,R0885,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,청운대학교,홍성,일반전형(수능+학생부),가,학과단위,방송영화영상학과,0,수시이월,학생부 400점(교과380+출결20),Y,2026,,60,6.6,7,"2026 어디가 공식 70%컷 (백분위 60, 경쟁률 6.6, 충원 7) 2026 환산 303점(2027 환산척도 상이로 백분위 70%컷 기준 적용)",확정
+D4642,R0885,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,청운대학교,홍성,일반전형(수능+학생부),가,학과단위,미디어커뮤니케이션학과,0,수시이월,학생부 400점(교과380+출결20),Y,2026,,71,5.3,25,"2026 어디가 공식 70%컷 (백분위 71, 경쟁률 5.3, 충원 25) 2026 환산 356점(2027 환산척도 상이로 백분위 70%컷 기준 적용)",확정
 D4643,R0885,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,청운대학교,홍성,일반전형(수능+학생부),가,학과단위,호텔조리베이커리경영학과,0,수시이월,학생부 400점(교과380+출결20),Y,,,,,,미확인,입결미확인
 D4644,R0885,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,청운대학교,홍성,일반전형(수능+학생부),가,학과단위,자율전공학부,0,수시이월,학생부 400점(교과380+출결20),Y,,,,,,미확인,입결미확인
-D4645,R0885,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,청운대학교,홍성,일반전형(수능+학생부),가,학과단위,식품영양학과,0,수시이월,학생부 400점(교과380+출결20),Y,,,,,,미확인,입결미확인
-D4646,R0885,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,청운대학교,홍성,일반전형(수능+학생부),가,학과단위,사회복지학과,0,수시이월,학생부 400점(교과380+출결20),Y,,,,,,미확인,입결미확인
-D4647,R0885,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,청운대학교,인천,일반전형(수능+학생부),가,학과단위,건축공학과,3,3,학생부 400점(교과380+출결20),N,,,,,,미확인,입결미확인
-D4648,R0885,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,청운대학교,인천,일반전형(수능+학생부),가,학과단위,설비소방학과,3,3,학생부 400점(교과380+출결20),N,,,,,,미확인,입결미확인
-D4649,R0885,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,청운대학교,인천,일반전형(수능+학생부),가,학과단위,토목환경공학과,3,3,학생부 400점(교과380+출결20),N,,,,,,미확인,입결미확인
-D4650,R0885,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,청운대학교,인천,일반전형(수능+학생부),가,학과단위,전자공학과,3,3,학생부 400점(교과380+출결20),N,,,,,,미확인,입결미확인
-D4651,R0885,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,청운대학교,인천,일반전형(수능+학생부),가,학과단위,컴퓨터공학과,4,4,학생부 400점(교과380+출결20),N,,,,,,미확인,입결미확인
-D4652,R0885,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,청운대학교,인천,일반전형(수능+학생부),가,학과단위,멀티미디어학과,3,3,학생부 400점(교과380+출결20),N,,,,,,미확인,입결미확인
-D4653,R0885,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,청운대학교,인천,일반전형(수능+학생부),가,학과단위,화학생명공학과,3,3,학생부 400점(교과380+출결20),N,,,,,,미확인,입결미확인
+D4645,R0885,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,청운대학교,홍성,일반전형(수능+학생부),가,학과단위,식품영양학과,0,수시이월,학생부 400점(교과380+출결20),Y,2026,355.4,57,7.7,7,"2026 어디가 공식 70%컷 (환산 355.4, 백분위 57, 경쟁률 7.7, 충원 7)",확정
+D4646,R0885,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,청운대학교,홍성,일반전형(수능+학생부),가,학과단위,사회복지학과,0,수시이월,학생부 400점(교과380+출결20),Y,2026,,61,6.6,15,"2026 어디가 공식 70%컷 (백분위 61, 경쟁률 6.6, 충원 15) 2026 환산 304점(2027 환산척도 상이로 백분위 70%컷 기준 적용)",확정
+D4647,R0885,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,청운대학교,인천,일반전형(수능+학생부),가,학과단위,건축공학과,3,3,학생부 400점(교과380+출결20),N,2026,,75,14.4,24,"2026 어디가 공식 70%컷 (백분위 75, 경쟁률 14.4, 충원 24) 2026 환산 381점(2027 환산척도 상이로 백분위 70%컷 기준 적용)",확정
+D4648,R0885,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,청운대학교,인천,일반전형(수능+학생부),가,학과단위,설비소방학과,3,3,학생부 400점(교과380+출결20),N,2026,395,78,14,8,"2026 어디가 공식 70%컷 (환산 395, 백분위 78, 경쟁률 14, 충원 8)",확정
+D4649,R0885,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,청운대학교,인천,일반전형(수능+학생부),가,학과단위,토목환경공학과,3,3,학생부 400점(교과380+출결20),N,2026,379.8,74,11,9,"2026 어디가 공식 70%컷 (환산 379.8, 백분위 74, 경쟁률 11, 충원 9)",확정
+D4650,R0885,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,청운대학교,인천,일반전형(수능+학생부),가,학과단위,전자공학과,3,3,학생부 400점(교과380+출결20),N,2026,422.4,76,15.7,16,"2026 어디가 공식 70%컷 (환산 422.4, 백분위 76, 경쟁률 15.7, 충원 16)",확정
+D4651,R0885,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,청운대학교,인천,일반전형(수능+학생부),가,학과단위,컴퓨터공학과,4,4,학생부 400점(교과380+출결20),N,2026,407,80,16,6,"2026 어디가 공식 70%컷 (환산 407, 백분위 80, 경쟁률 16, 충원 6)",확정
+D4652,R0885,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,청운대학교,인천,일반전형(수능+학생부),가,학과단위,멀티미디어학과,3,3,학생부 400점(교과380+출결20),N,2026,401,76,12.4,19,"2026 어디가 공식 70%컷 (환산 401, 백분위 76, 경쟁률 12.4, 충원 19)",확정
+D4653,R0885,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,청운대학교,인천,일반전형(수능+학생부),가,학과단위,화학생명공학과,3,3,학생부 400점(교과380+출결20),N,2026,392.6,78,12.2,19,"2026 어디가 공식 70%컷 (환산 392.6, 백분위 78, 경쟁률 12.2, 충원 19)",확정
 D4654,R0885,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,청운대학교,인천,일반전형(수능+학생부),가,학과단위,AI융합학과,3,3,학생부 400점(교과380+출결20),N,,,,,,미확인,입결미확인
-D4655,R0885,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,청운대학교,인천,일반전형(수능+학생부),가,학과단위,경영학과,3,3,학생부 400점(교과380+출결20),N,,,,,,미확인,입결미확인
-D4656,R0885,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,청운대학교,인천,일반전형(수능+학생부),가,학과단위,무역물류학과,3,3,학생부 400점(교과380+출결20),N,,,,,,미확인,입결미확인
-D4657,R0885,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,청운대학교,인천,일반전형(수능+학생부),가,학과단위,광고홍보학과,3,3,학생부 400점(교과380+출결20),N,,,,,,미확인,입결미확인
-D4658,R0885,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,청운대학교,인천,일반전형(수능+학생부),가,학과단위,미래융합자율전공학부,4,4,학생부 400점(교과380+출결20),N,,,,,,미확인,입결미확인
-D4659,R0886,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,초당대학교,무안,일반학생전형(수능위주),다,학과단위,간호학과,5,5,학생부교과 20%(400/250점),N,,,,,,미확인,입결미확인
-D4660,R0886,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,초당대학교,무안,일반학생전형(수능위주),나,학과단위,항공운항학과,0,수시이월,학생부교과 20%+항공신체검사 1종(P/F),Y,,,,,,미확인,입결미확인
+D4655,R0885,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,청운대학교,인천,일반전형(수능+학생부),가,학과단위,경영학과,3,3,학생부 400점(교과380+출결20),N,2026,,80,23,19,"2026 어디가 공식 70%컷 (백분위 80, 경쟁률 23, 충원 19) 2026 환산 382점(2027 환산척도 상이로 백분위 70%컷 기준 적용)",확정
+D4656,R0885,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,청운대학교,인천,일반전형(수능+학생부),가,학과단위,무역물류학과,3,3,학생부 400점(교과380+출결20),N,2026,401.6,78,17.5,6,"2026 어디가 공식 70%컷 (환산 401.6, 백분위 78, 경쟁률 17.5, 충원 6)",확정
+D4657,R0885,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,청운대학교,인천,일반전형(수능+학생부),가,학과단위,광고홍보학과,3,3,학생부 400점(교과380+출결20),N,2026,,77,18.3,10,"2026 어디가 공식 70%컷 (백분위 77, 경쟁률 18.3, 충원 10) 2026 환산 384점(2027 환산척도 상이로 백분위 70%컷 기준 적용)",확정
+D4658,R0885,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,청운대학교,인천,일반전형(수능+학생부),가,학과단위,미래융합자율전공학부,4,4,학생부 400점(교과380+출결20),N,2026,401.3,78,17.8,12,"2026 어디가 공식 70%컷 (환산 401.3, 백분위 78, 경쟁률 17.8, 충원 12)",확정
+D4659,R0886,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,초당대학교,무안,일반학생전형(수능위주),다,학과단위,간호학과,5,5,학생부교과 20%(400/250점),N,2026,,46,1.41,,"2026 어디가 공식 70%컷 (백분위 46, 경쟁률 1.41) 2026 환산 345.4점(2027 환산척도 상이로 백분위 70%컷 기준 적용)",확정
+D4660,R0886,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,초당대학교,무안,일반학생전형(수능위주),나,학과단위,항공운항학과,0,수시이월,학생부교과 20%+항공신체검사 1종(P/F),Y,2026,,69,3.6,,"2026 어디가 공식 70%컷 (백분위 69, 경쟁률 3.6) 2026 환산 396점(2027 환산척도 상이로 백분위 70%컷 기준 적용)",확정
 D4661,R0887,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,한국기술교육대학교,천안,일반전형(수능위주),가,학과단위,공학융합계열(기계·메카·디자인·건축·에너지신소재화학),50,50,없음,N,2026,83.1,83.1,7.08,,2026 요강 p.34 최종등록자 상위80%컷 83.1(100점만점),입결일부확보
 D4662,R0887,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,한국기술교육대학교,천안,일반전형(수능위주),나,학과단위,ICT융합계열(전기전자통신·컴퓨터공학),31,31,없음,N,2026,83.3,83.3,5.84,,2026 요강 p.34 최종등록자 상위80%컷 83.3(100점만점),입결일부확보
 D4663,R0888,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,한국기술교육대학교,천안,일반전형(수능위주),나,학과단위,사회융합계열(경영학부·고용서비스정책학과),25,25,없음,N,2026,79.7,79.7,3.76,,2026 요강 p.34 최종등록자 상위80%컷 79.7(100점만점),입결일부확보
@@ -4722,26 +4722,26 @@ D4720,R0890,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,한남대�
 D4721,R0890,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,한남대학교,대덕밸리,일반전형,다,학과단위,나노반도체소재공학과,2,2,없음,N,2026,241.00,,13.0,2,2026 요강 p.49 최종 70%컷 241.00(300점만점),입결확보
 D4722,R0890,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,한남대학교,대덕밸리,일반전형,다,학과단위,생명나노과학대학자유전공학부,0,수시이월,없음,Y,,,,,,미확인,입결미확인
 D4723,R0890,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,한남대학교,대덕밸리,일반전형,다,학과단위,화학과,2,2,없음,N,2026,234.00,,8.8,8,2026 요강 p.49 최종 70%컷 234.00(300점만점),입결확보
-D4724,R0891,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,한라대학교,원주,일반학생(수능중심),가,학과단위,컴퓨터공학과,0,수시이월,없음,Y,,,,,,미확인,입결미확인
+D4724,R0891,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,한라대학교,원주,일반학생(수능중심),가,학과단위,컴퓨터공학과,0,수시이월,없음,Y,2026,143,49,10.6,8,"2026 어디가 공식 70%컷 (환산 143, 백분위 49, 경쟁률 10.6, 충원 8)",확정
 D4725,R0891,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,한라대학교,원주,일반학생(수능중심),가,학과단위,전기전자공학과,0,수시이월,없음,Y,,,,,,미확인,입결미확인
-D4726,R0891,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,한라대학교,원주,일반학생(수능중심),가,학과단위,건축학과,2,2,없음,N,,,,,,미확인,입결미확인
-D4727,R0891,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,한라대학교,원주,일반학생(수능중심),가,학과단위,호텔항공외식경영학과,0,수시이월,없음,Y,,,,,,미확인,입결미확인
-D4728,R0891,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,한라대학교,원주,일반학생(수능중심),가,학과단위,스포츠학과,0,수시이월,없음,Y,,,,,,미확인,입결미확인
-D4729,R0891,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,한라대학교,원주,일반학생(수능중심),가,학과단위,자유전공학부,0,수시이월,없음,Y,,,,,,미확인,입결미확인
-D4730,R0891,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,한라대학교,원주,일반학생(수능중심),나,학과단위,기계자동차공학과,0,수시이월,없음,Y,,,,,,미확인,입결미확인
-D4731,R0891,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,한라대학교,원주,일반학생(수능중심),나,학과단위,IT소프트웨어학과,0,수시이월,없음,Y,,,,,,미확인,입결미확인
+D4726,R0891,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,한라대학교,원주,일반학생(수능중심),가,학과단위,건축학과,2,2,없음,N,2026,,41,10.3,5,"2026 어디가 공식 70%컷 (백분위 41, 경쟁률 10.3, 충원 5) 2026 환산 147점(2027 환산척도 상이로 백분위 70%컷 기준 적용)",확정
+D4727,R0891,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,한라대학교,원주,일반학생(수능중심),가,학과단위,호텔항공외식경영학과,0,수시이월,없음,Y,2026,131,30,5.8,12,"2026 어디가 공식 70%컷 (환산 131, 백분위 30, 경쟁률 5.8, 충원 12)",확정
+D4728,R0891,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,한라대학교,원주,일반학생(수능중심),가,학과단위,스포츠학과,0,수시이월,없음,Y,2026,,21,4,6,"2026 어디가 공식 70%컷 (백분위 21, 경쟁률 4, 충원 6) (2026 나군→2027 가군 이동, 2026 환산 112점 대신 백분위 70%컷 적용)",확정
+D4729,R0891,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,한라대학교,원주,일반학생(수능중심),가,학과단위,자유전공학부,0,수시이월,없음,Y,2026,151,56,16,1,"2026 어디가 공식 70%컷 (환산 151, 백분위 56, 경쟁률 16, 충원 1)",확정
+D4730,R0891,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,한라대학교,원주,일반학생(수능중심),나,학과단위,기계자동차공학과,0,수시이월,없음,Y,2026,144,57,6,4,"2026 어디가 공식 70%컷 (환산 144, 백분위 57, 경쟁률 6, 충원 4)",확정
+D4731,R0891,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,한라대학교,원주,일반학생(수능중심),나,학과단위,IT소프트웨어학과,0,수시이월,없음,Y,2026,138,56,4.8,10,"2026 어디가 공식 70%컷 (환산 138, 백분위 56, 경쟁률 4.8, 충원 10)",확정
 D4732,R0891,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,한라대학교,원주,일반학생(수능중심),나,학과단위,철도시스템학부(철도운전시스템전공),0,수시이월,없음,Y,,,,,,미확인,입결미확인
-D4733,R0891,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,한라대학교,원주,일반학생(수능중심),나,학과단위,미디어광고콘텐츠학과,0,수시이월,없음,Y,,,,,,미확인,입결미확인
-D4734,R0891,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,한라대학교,원주,일반학생(수능중심),나,학과단위,소방안전학과,0,수시이월,없음,Y,,,,,,미확인,입결미확인
-D4735,R0891,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,한라대학교,원주,일반학생(수능중심),나,학과단위,사회복지학과,0,수시이월,없음,Y,,,,,,미확인,입결미확인
-D4736,R0891,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,한라대학교,원주,일반학생(수능중심),나,학과단위,문화관광경영학과,0,수시이월,없음,Y,,,,,,미확인,입결미확인
-D4737,R0891,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,한라대학교,원주,일반학생(수능중심),다,학과단위,미래모빌리티공학과,4,4,없음,N,,,,,,미확인,입결미확인
-D4738,R0891,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,한라대학교,원주,일반학생(수능중심),다,학과단위,도시인프라공학과,0,수시이월,없음,Y,,,,,,미확인,입결미확인
-D4739,R0891,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,한라대학교,원주,일반학생(수능중심),다,학과단위,AI정보보안학과,0,수시이월,없음,Y,,,,,,미확인,입결미확인
-D4740,R0891,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,한라대학교,원주,일반학생(수능중심),다,학과단위,영상제작학과,0,수시이월,없음,Y,,,,,,미확인,입결미확인
-D4741,R0891,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,한라대학교,원주,일반학생(수능중심),다,학과단위,경찰행정학과,0,수시이월,없음,Y,,,,,,미확인,입결미확인
-D4742,R0891,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,한라대학교,원주,일반학생(수능중심),다,학과단위,경영학과,0,수시이월,없음,Y,,,,,,미확인,입결미확인
-D4743,R0891,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,한라대학교,원주,일반학생(수능중심),다,학과단위,뷰티디자인학과,0,수시이월,없음,Y,,,,,,미확인,입결미확인
+D4733,R0891,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,한라대학교,원주,일반학생(수능중심),나,학과단위,미디어광고콘텐츠학과,0,수시이월,없음,Y,2026,157,58,6.7,1,"2026 어디가 공식 70%컷 (환산 157, 백분위 58, 경쟁률 6.7, 충원 1)",확정
+D4734,R0891,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,한라대학교,원주,일반학생(수능중심),나,학과단위,소방안전학과,0,수시이월,없음,Y,2026,,53,10,5,"2026 어디가 공식 70%컷 (백분위 53, 경쟁률 10, 충원 5) (2026 가군→2027 나군 이동, 2026 환산 142점 대신 백분위 70%컷 적용)",확정
+D4735,R0891,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,한라대학교,원주,일반학생(수능중심),나,학과단위,사회복지학과,0,수시이월,없음,Y,2026,141,53,8.5,1,"2026 어디가 공식 70%컷 (환산 141, 백분위 53, 경쟁률 8.5, 충원 1)",확정
+D4736,R0891,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,한라대학교,원주,일반학생(수능중심),나,학과단위,문화관광경영학과,0,수시이월,없음,Y,2026,138,41,6.7,10,"2026 어디가 공식 70%컷 (환산 138, 백분위 41, 경쟁률 6.7, 충원 10)",확정
+D4737,R0891,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,한라대학교,원주,일반학생(수능중심),다,학과단위,미래모빌리티공학과,4,4,없음,N,2026,,34,5.4,10,"2026 어디가 공식 70%컷 (백분위 34, 경쟁률 5.4, 충원 10) (2026 나군→2027 다군 이동, 2026 환산 146점 대신 백분위 70%컷 적용)",확정
+D4738,R0891,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,한라대학교,원주,일반학생(수능중심),다,학과단위,도시인프라공학과,0,수시이월,없음,Y,2026,124,38,5.7,6,"2026 어디가 공식 70%컷 (환산 124, 백분위 38, 경쟁률 5.7, 충원 6)",확정
+D4739,R0891,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,한라대학교,원주,일반학생(수능중심),다,학과단위,AI정보보안학과,0,수시이월,없음,Y,2026,140,50,5.6,12,"2026 어디가 공식 70%컷 (환산 140, 백분위 50, 경쟁률 5.6, 충원 12)",확정
+D4740,R0891,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,한라대학교,원주,일반학생(수능중심),다,학과단위,영상제작학과,0,수시이월,없음,Y,2026,145,58,9,3,"2026 어디가 공식 70%컷 (환산 145, 백분위 58, 경쟁률 9, 충원 3)",확정
+D4741,R0891,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,한라대학교,원주,일반학생(수능중심),다,학과단위,경찰행정학과,0,수시이월,없음,Y,2026,153,67,8.3,5,"2026 어디가 공식 70%컷 (환산 153, 백분위 67, 경쟁률 8.3, 충원 5)",확정
+D4742,R0891,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,한라대학교,원주,일반학생(수능중심),다,학과단위,경영학과,0,수시이월,없음,Y,2026,142,57,7.5,14,"2026 어디가 공식 70%컷 (환산 142, 백분위 57, 경쟁률 7.5, 충원 14)",확정
+D4743,R0891,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,한라대학교,원주,일반학생(수능중심),다,학과단위,뷰티디자인학과,0,수시이월,없음,Y,2026,,10,4,9,"2026 어디가 공식 70%컷 (백분위 10, 경쟁률 4, 충원 9) 2026 환산 72점(2027 환산척도 상이로 백분위 70%컷 기준 적용)",확정
 D4744,R0892,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,한림대학교,춘천,일반전형,나,학과단위,의학과,25,25,2단계 면접 10%,N,2026,871.52,98,3.75,2,"2026 어디가 공식 70%컷 (환산 871.52, 백분위 98, 경쟁률 3.75, 충원 2)",확정
 D4745,R0892,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,한림대학교,춘천,지역의사전형,나,학과단위,의학과,0,수시이월,2단계 면접 10%,Y,,,,,,미확인,입결미확인
 D4746,R0892,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,한림대학교,춘천,농어촌학생전형,나,학과단위,의학과,0,수시이월,2단계 면접 10%,Y,,,,,,미확인,입결미확인
@@ -4776,17 +4776,17 @@ D4774,R0895,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,한림대�
 D4775,R0895,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,한림대학교,춘천,일반전형,다,학과단위,환경생명공학과,4,4,없음,N,2026,841,75,6.5,13,"2026 어디가 공식 70%컷 (환산 841, 백분위 75, 경쟁률 6.5, 충원 13)",확정
 D4776,R0895,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,한림대학교,춘천,일반전형,다,학과단위,데이터사이언스학부,11,11,없음,N,2026,880,88,7.5,16,"2026 어디가 공식 70%컷 (환산 880, 백분위 88, 경쟁률 7.5, 충원 16)",확정
 D4777,R0895,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,한림대학교,춘천,일반전형,다,학과단위,미래융합스쿨(디지털인문예술·융합관광경영),9,9,없음,N,2026,868,84,7.5,13,"2026 어디가 공식 70%컷 (환산 868, 백분위 84, 경쟁률 7.5, 충원 13)",확정
-D4778,R0896,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,호남대학교,광주,일반학생A전형(수능중심),나,학과단위,간호학과,7,7,학생부 30%,N,,,,,,미확인,입결미확인
+D4778,R0896,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,호남대학교,광주,일반학생A전형(수능중심),나,학과단위,간호학과,7,7,학생부 30%,N,2026,,63,5.7,33,"2026 어디가 공식 70%컷 (백분위 63, 경쟁률 5.7, 충원 33) 2026 환산 73.25점(2027 환산척도 상이로 백분위 70%컷 기준 적용)",확정
 D4779,R0896,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,호남대학교,광주,일반학생A전형(수능중심),나,학과단위,물리치료학과,2,2,학생부 30%,N,,,,,,미확인,입결미확인
 D4780,R0896,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,호남대학교,광주,일반학생A전형(수능중심),나,학과단위,작업치료학과,0,수시이월,학생부 30%,Y,,,,,,미확인,입결미확인
-D4781,R0896,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,호남대학교,광주,일반학생A전형(수능중심),나,학과단위,치위생학과,0,수시이월,학생부 30%,Y,,,,,,미확인,입결미확인
-D4782,R0896,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,호남대학교,광주,일반학생A전형(수능중심),나,학과단위,치기공학과,0,수시이월,학생부 30%,Y,,,,,,미확인,입결미확인
-D4783,R0896,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,호남대학교,광주,일반학생A전형(수능중심),나,학과단위,임상병리학과,0,수시이월,학생부 30%,Y,,,,,,미확인,입결미확인
+D4781,R0896,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,호남대학교,광주,일반학생A전형(수능중심),나,학과단위,치위생학과,0,수시이월,학생부 30%,Y,2026,,46,3.7,23,"2026 어디가 공식 70%컷 (백분위 46, 경쟁률 3.7, 충원 23) 2026 환산 54.25점(2027 환산척도 상이로 백분위 70%컷 기준 적용)",확정
+D4782,R0896,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,호남대학교,광주,일반학생A전형(수능중심),나,학과단위,치기공학과,0,수시이월,학생부 30%,Y,2026,,28,1.3,5,"2026 어디가 공식 70%컷 (백분위 28, 경쟁률 1.3, 충원 5) 2026 환산 46.75점(2027 환산척도 상이로 백분위 70%컷 기준 적용)",확정
+D4783,R0896,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,호남대학교,광주,일반학생A전형(수능중심),나,학과단위,임상병리학과,0,수시이월,학생부 30%,Y,2026,,49,4,7,"2026 어디가 공식 70%컷 (백분위 49, 경쟁률 4, 충원 7) 2026 환산 64.13점(2027 환산척도 상이로 백분위 70%컷 기준 적용)",확정
 D4784,R0896,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,호남대학교,광주,일반학생A전형(수능중심),나,학과단위,응급구조학과,0,수시이월,학생부 30%,Y,,,,,,미확인,입결미확인
 D4785,R0896,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,호남대학교,광주,일반학생A전형(수능중심),나,학과단위,반려동물보건산업학과,0,수시이월,학생부 30%,Y,,,,,,미확인,입결미확인
 D4786,R0896,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,호남대학교,광주,일반학생A전형(수능중심),나,학과단위,유아교육학과,0,수시이월,학생부 30%,Y,,,,,,미확인,입결미확인
-D4787,R0896,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,호남대학교,광주,일반학생A전형(수능중심),나,학과단위,사회혁신대학 통합선발(사회복지·상담·경찰·소방·행정·경영·관광·항공·조리·식영),0,수시이월,학생부 30%,Y,,,,,,미확인,입결미확인
-D4788,R0896,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,호남대학교,광주,일반학생A전형(수능중심),나,학과단위,AI융합대학 통합선발(건축·건설·전기·AI컴공·기계자동차·로봇·드론),0,수시이월,학생부 30%,Y,,,,,,미확인,입결미확인
+D4787,R0896,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,호남대학교,광주,일반학생A전형(수능중심),나,학과단위,사회혁신대학 통합선발(사회복지·상담·경찰·소방·행정·경영·관광·항공·조리·식영),0,수시이월,학생부 30%,Y,2026,,42,3.7,8,"2026 어디가 공식 70%컷 (백분위 42, 경쟁률 3.7, 충원 8) 2026 환산 50.75점(2027 환산척도 상이로 백분위 70%컷 기준 적용)",확정
+D4788,R0896,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,호남대학교,광주,일반학생A전형(수능중심),나,학과단위,AI융합대학 통합선발(건축·건설·전기·AI컴공·기계자동차·로봇·드론),0,수시이월,학생부 30%,Y,2026,32,24,1.9,43,"2026 어디가 공식 70%컷 (환산 32, 백분위 24, 경쟁률 1.9, 충원 43)",확정
 D4789,R0896,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,호남대학교,광주,일반학생A전형(수능중심),나,학과단위,창의문화스포츠대학 통합선발(스포츠·디자인·미디어·뷰티·연기·e스포츠),0,수시이월,학생부 30%,Y,,,,,,미확인,입결미확인
 D4790,R0898,group-M-regional-private-gyeongsang,경남대학교,창원,수능(군사학과전형),가,학과단위,군사학과,0,수시이월,2단계 면접20%+체력검정10%+인성·신검·신원(P/F),Y,2026,,31,3,1,"2026 어디가 공식 70%컷 (백분위 31, 경쟁률 3, 충원 1) 2026 환산 609.09점(2027 환산척도 상이로 백분위 70%컷 기준 적용)",확정
 D4791,R0897,group-M-regional-private-gyeongsang,경남대학교,창원,수능(일반전형),나,학과단위,간호학과,1,1,없음,N,2026,,67,11,3,"2026 어디가 공식 70%컷 (백분위 67, 경쟁률 11, 충원 3) 2026 환산 948.75점(2027 환산척도 상이로 백분위 70%컷 기준 적용)",확정
@@ -4828,49 +4828,49 @@ D4826,R0897,group-M-regional-private-gyeongsang,경남대학교,창원,수능(�
 D4827,R0897,group-M-regional-private-gyeongsang,경남대학교,창원,수능(일반전형),다,학과단위,소방안전공학과,0,수시이월,없음,Y,2026,,46,5,,"2026 어디가 공식 70%컷 (백분위 46, 경쟁률 5) 2026 환산 913.85점(2027 환산척도 상이로 백분위 70%컷 기준 적용)",확정
 D4828,R0897,group-M-regional-private-gyeongsang,경남대학교,창원,수능(일반전형),다,학과단위,컴퓨터공학부(컴퓨터·소프트웨어·보안),0,수시이월,없음,Y,2026,,31,2.72,53,"2026 어디가 공식 70%컷 (백분위 31, 경쟁률 2.72, 충원 53) 2026 환산 892.5점(2027 환산척도 상이로 백분위 70%컷 기준 적용)",확정
 D4829,R0897,group-M-regional-private-gyeongsang,경남대학교,창원,수능(일반전형),다,학과단위,자유전공학부,0,수시이월,없음,Y,2026,,53,7.29,10,"2026 어디가 공식 70%컷 (백분위 53, 경쟁률 7.29, 충원 10) 2026 환산 924점(2027 환산척도 상이로 백분위 70%컷 기준 적용)",확정
-D4830,R0899,group-M-regional-private-gyeongsang,경운대학교,구미,일반1전형,나,학과단위,간호학과,5,5,없음,N,,,,,,미확인,입결미확인
-D4831,R0899,group-M-regional-private-gyeongsang,경운대학교,구미,일반1전형,나,학과단위,물리치료학과,0,수시이월,없음,Y,,,,,,미확인,입결미확인
-D4832,R0899,group-M-regional-private-gyeongsang,경운대학교,구미,일반1전형,나,학과단위,임상병리학과,0,수시이월,없음,Y,,,,,,미확인,입결미확인
+D4830,R0899,group-M-regional-private-gyeongsang,경운대학교,구미,일반1전형,나,학과단위,간호학과,5,5,없음,N,2026,,42,4.1,,"2026 어디가 공식 70%컷 (백분위 42, 경쟁률 4.1) 2026 환산 467.32점(2027 환산척도 상이로 백분위 70%컷 기준 적용)",확정
+D4831,R0899,group-M-regional-private-gyeongsang,경운대학교,구미,일반1전형,나,학과단위,물리치료학과,0,수시이월,없음,Y,2026,,42,4.8,,"2026 어디가 공식 70%컷 (백분위 42, 경쟁률 4.8) (2026 다군→2027 나군 이동, 2026 환산 432.9점 대신 백분위 70%컷 적용)",확정
+D4832,R0899,group-M-regional-private-gyeongsang,경운대학교,구미,일반1전형,나,학과단위,임상병리학과,0,수시이월,없음,Y,2026,380.89,39,3.8,,"2026 어디가 공식 70%컷 (환산 380.89, 백분위 39, 경쟁률 3.8)",확정
 D4833,R0899,group-M-regional-private-gyeongsang,경운대학교,구미,일반1전형,다,학과단위,항공운항학과,2,2,항공신체검사 P/F,N,,,,,,미확인,입결미확인
-D4834,R0900,group-M-regional-private-gyeongsang,경운대학교,구미,일반2전형,가,학과단위,G커리어대학[주간](휴먼케어/서비스경영/탄소중립/제조ICT융합),0,수시이월,학생부 70%(교과90+출석10),Y,,,,,,미확인,입결미확인
+D4834,R0900,group-M-regional-private-gyeongsang,경운대학교,구미,일반2전형,가,학과단위,G커리어대학[주간](휴먼케어/서비스경영/탄소중립/제조ICT융합),0,수시이월,학생부 70%(교과90+출석10),Y,2026,157.59,,1,,"2026 어디가 공식 70%컷 (환산 157.59, 경쟁률 1) (어디가 백분위 란 '1' 제외)",확정
 D4835,R0900,group-M-regional-private-gyeongsang,경운대학교,구미,일반2전형,가,학과단위,G커리어대학[야간](항공엔지니어링/바이오메디컬),0,수시이월,학생부 70%(교과90+출석10),Y,,,,,,미확인,입결미확인
-D4836,R0900,group-M-regional-private-gyeongsang,경운대학교,구미,일반2전형,다,학과단위,항공서비스학과,0,수시이월,학생부 70%(교과90+출석10),Y,,,,,,미확인,입결미확인
-D4837,R0900,group-M-regional-private-gyeongsang,경운대학교,구미,일반2전형,다,학과단위,항공산업대학통합(항공정비·모빌리티·관제물류),0,수시이월,학생부 70%(교과90+출석10),Y,,,,,,미확인,입결미확인
+D4836,R0900,group-M-regional-private-gyeongsang,경운대학교,구미,일반2전형,다,학과단위,항공서비스학과,0,수시이월,학생부 70%(교과90+출석10),Y,2026,,31,4.5,,"2026 어디가 공식 70%컷 (백분위 31, 경쟁률 4.5) (2026 나군→2027 다군 이동, 2026 환산 443.3점 대신 백분위 70%컷 적용)",확정
+D4837,R0900,group-M-regional-private-gyeongsang,경운대학교,구미,일반2전형,다,학과단위,항공산업대학통합(항공정비·모빌리티·관제물류),0,수시이월,학생부 70%(교과90+출석10),Y,2026,,20,1.9,,"2026 어디가 공식 70%컷 (백분위 20, 경쟁률 1.9) 2026 환산 386.8점(2027 환산척도 상이로 백분위 70%컷 기준 적용)",확정
 D4838,R0900,group-M-regional-private-gyeongsang,경운대학교,구미,일반2전형,다,학과단위,항공산업자율전공,0,수시이월,학생부 70%(교과90+출석10),Y,,,,,,미확인,입결미확인
-D4839,R0900,group-M-regional-private-gyeongsang,경운대학교,구미,일반2전형,다,학과단위,AI소프트웨어학부,0,수시이월,학생부 70%(교과90+출석10),Y,,,,,,미확인,입결미확인
+D4839,R0900,group-M-regional-private-gyeongsang,경운대학교,구미,일반2전형,다,학과단위,AI소프트웨어학부,0,수시이월,학생부 70%(교과90+출석10),Y,2026,,14,1.3,,"2026 어디가 공식 70%컷 (백분위 14, 경쟁률 1.3) 2026 환산 378.02점(2027 환산척도 상이로 백분위 70%컷 기준 적용)",확정
 D4840,R0900,group-M-regional-private-gyeongsang,경운대학교,구미,일반2전형,다,학과단위,스마트식품학부,0,수시이월,학생부 70%(교과90+출석10),Y,,,,,,미확인,입결미확인
-D4841,R0900,group-M-regional-private-gyeongsang,경운대학교,구미,일반2전형,다,학과단위,반도체학과,0,수시이월,학생부 70%(교과90+출석10),Y,,,,,,미확인,입결미확인
-D4842,R0900,group-M-regional-private-gyeongsang,경운대학교,구미,일반2전형,다,학과단위,작업치료학과,0,수시이월,학생부 70%(교과90+출석10),Y,,,,,,미확인,입결미확인
-D4843,R0900,group-M-regional-private-gyeongsang,경운대학교,구미,일반2전형,다,학과단위,치위생학과,0,수시이월,학생부 70%(교과90+출석10),Y,,,,,,미확인,입결미확인
-D4844,R0900,group-M-regional-private-gyeongsang,경운대학교,구미,일반2전형,다,학과단위,군사학과,0,수시이월,학생부 70%(교과90+출석10),Y,,,,,,미확인,입결미확인
-D4845,R0900,group-M-regional-private-gyeongsang,경운대학교,구미,일반2전형,다,학과단위,경찰학과,0,수시이월,학생부 70%(교과90+출석10),Y,,,,,,미확인,입결미확인
-D4846,R0900,group-M-regional-private-gyeongsang,경운대학교,구미,일반2전형,다,학과단위,상담심리사회복지학부,0,수시이월,학생부 70%(교과90+출석10),Y,,,,,,미확인,입결미확인
-D4847,R0900,group-M-regional-private-gyeongsang,경운대학교,구미,일반2전형,다,학과단위,산업안전시스템학과,0,수시이월,학생부 70%(교과90+출석10),Y,,,,,,미확인,입결미확인
-D4848,R0900,group-M-regional-private-gyeongsang,경운대학교,구미,일반2전형,다,학과단위,웹툰애니메이션디자인학과,0,수시이월,학생부 70%(교과90+출석10),Y,,,,,,미확인,입결미확인
-D4849,R0900,group-M-regional-private-gyeongsang,경운대학교,구미,일반2전형,다,학과단위,스포츠지도재활학부,0,수시이월,학생부 70%(교과90+출석10),Y,,,,,,미확인,입결미확인
+D4841,R0900,group-M-regional-private-gyeongsang,경운대학교,구미,일반2전형,다,학과단위,반도체학과,0,수시이월,학생부 70%(교과90+출석10),Y,2026,230.88,,2,,"2026 어디가 공식 70%컷 (환산 230.88, 경쟁률 2) (어디가 백분위 란 '1' 제외)",확정
+D4842,R0900,group-M-regional-private-gyeongsang,경운대학교,구미,일반2전형,다,학과단위,작업치료학과,0,수시이월,학생부 70%(교과90+출석10),Y,2026,240.12,,2,,"2026 어디가 공식 70%컷 (환산 240.12, 경쟁률 2) (어디가 백분위 란 '4' 제외)",확정
+D4843,R0900,group-M-regional-private-gyeongsang,경운대학교,구미,일반2전형,다,학과단위,치위생학과,0,수시이월,학생부 70%(교과90+출석10),Y,2026,,14,3.3,,"2026 어디가 공식 70%컷 (백분위 14, 경쟁률 3.3) 2026 환산 368.68점(2027 환산척도 상이로 백분위 70%컷 기준 적용)",확정
+D4844,R0900,group-M-regional-private-gyeongsang,경운대학교,구미,일반2전형,다,학과단위,군사학과,0,수시이월,학생부 70%(교과90+출석10),Y,2026,,23,1.3,,"2026 어디가 공식 70%컷 (백분위 23, 경쟁률 1.3) 2026 환산 302.16점(2027 환산척도 상이로 백분위 70%컷 기준 적용)",확정
+D4845,R0900,group-M-regional-private-gyeongsang,경운대학교,구미,일반2전형,다,학과단위,경찰학과,0,수시이월,학생부 70%(교과90+출석10),Y,2026,,20,4,,"2026 어디가 공식 70%컷 (백분위 20, 경쟁률 4) 2026 환산 349.45점(2027 환산척도 상이로 백분위 70%컷 기준 적용)",확정
+D4846,R0900,group-M-regional-private-gyeongsang,경운대학교,구미,일반2전형,다,학과단위,상담심리사회복지학부,0,수시이월,학생부 70%(교과90+출석10),Y,2026,,10,5.5,,"2026 어디가 공식 70%컷 (백분위 10, 경쟁률 5.5) 2026 환산 323.6점(2027 환산척도 상이로 백분위 70%컷 기준 적용)",확정
+D4847,R0900,group-M-regional-private-gyeongsang,경운대학교,구미,일반2전형,다,학과단위,산업안전시스템학과,0,수시이월,학생부 70%(교과90+출석10),Y,2026,157.45,,1.3,,"2026 어디가 공식 70%컷 (환산 157.45, 경쟁률 1.3) (어디가 백분위 란 '3' 제외)",확정
+D4848,R0900,group-M-regional-private-gyeongsang,경운대학교,구미,일반2전형,다,학과단위,웹툰애니메이션디자인학과,0,수시이월,학생부 70%(교과90+출석10),Y,2026,,45,5,,"2026 어디가 공식 70%컷 (백분위 45, 경쟁률 5) 2026 환산 395.3점(2027 환산척도 상이로 백분위 70%컷 기준 적용)",확정
+D4849,R0900,group-M-regional-private-gyeongsang,경운대학교,구미,일반2전형,다,학과단위,스포츠지도재활학부,0,수시이월,학생부 70%(교과90+출석10),Y,2026,,14,2.3,,"2026 어디가 공식 70%컷 (백분위 14, 경쟁률 2.3) 2026 환산 181.76점(2027 환산척도 상이로 백분위 70%컷 기준 적용)",확정
 D4850,R0900,group-M-regional-private-gyeongsang,경운대학교,구미,일반2전형,다,학과단위,항공보안경호학부,0,수시이월,학생부 70%(교과90+출석10),Y,,,,,,미확인,입결미확인
-D4851,R0901,group-M-regional-private-gyeongsang,경일대학교,경산,수능위주(일반전형),가,학과단위,간호학과,15,15,학생부 10%(교과9%+출결1%),N,,,,,,미확인,입결미확인
-D4852,R0902,group-M-regional-private-gyeongsang,경일대학교,경산,수능위주(일반전형),가,학과단위,경찰행정학과,2,2,학생부 10%(교과9%+출결1%),N,,,,,,미확인,입결미확인
+D4851,R0901,group-M-regional-private-gyeongsang,경일대학교,경산,수능위주(일반전형),가,학과단위,간호학과,15,15,학생부 10%(교과9%+출결1%),N,2026,,62,4.58,,"2026 어디가 공식 70%컷 (백분위 62, 경쟁률 4.58) 2026 환산 302.49점(2027 환산척도 상이로 백분위 70%컷 기준 적용)",확정
+D4852,R0902,group-M-regional-private-gyeongsang,경일대학교,경산,수능위주(일반전형),가,학과단위,경찰행정학과,2,2,학생부 10%(교과9%+출결1%),N,2026,284.91,67,5.67,,"2026 어디가 공식 70%컷 (환산 284.91, 백분위 67, 경쟁률 5.67)",확정
 D4853,R0902,group-M-regional-private-gyeongsang,경일대학교,경산,수능위주(일반전형),가,학과단위,시각디자인학과,0,수시이월,학생부 10%(교과9%+출결1%),Y,,,,,,미확인,입결미확인
-D4854,R0902,group-M-regional-private-gyeongsang,경일대학교,경산,수능위주(일반전형),가,학과단위,건축학과(5년제),0,수시이월,학생부 10%(교과9%+출결1%),Y,,,,,,미확인,입결미확인
+D4854,R0902,group-M-regional-private-gyeongsang,경일대학교,경산,수능위주(일반전형),가,학과단위,건축학과(5년제),0,수시이월,학생부 10%(교과9%+출결1%),Y,2026,268.64,56,6,,"2026 어디가 공식 70%컷 (환산 268.64, 백분위 56, 경쟁률 6)",확정
 D4855,R0902,group-M-regional-private-gyeongsang,경일대학교,경산,수능위주(일반전형),가,학과단위,스포츠과학부(스포츠지도·스포츠융합),0,수시이월,학생부 10%(교과9%+출결1%),Y,,,,,,미확인,입결미확인
-D4856,R0902,group-M-regional-private-gyeongsang,경일대학교,경산,수능위주(일반전형),가,학과단위,부동산지적학과,0,수시이월,학생부 10%(교과9%+출결1%),Y,,,,,,미확인,입결미확인
-D4857,R0902,group-M-regional-private-gyeongsang,경일대학교,경산,수능위주(일반전형),가,학과단위,항공서비스학과,0,수시이월,학생부 10%(교과9%+출결1%),Y,,,,,,미확인,입결미확인
-D4858,R0902,group-M-regional-private-gyeongsang,경일대학교,경산,수능위주(일반전형),가,학과단위,기계전기공학과,0,수시이월,학생부 10%(교과9%+출결1%),Y,,,,,,미확인,입결미확인
-D4859,R0902,group-M-regional-private-gyeongsang,경일대학교,경산,수능위주(일반전형),가,학과단위,철도운전시스템학부,0,수시이월,학생부 10%(교과9%+출결1%),Y,,,,,,미확인,입결미확인
-D4860,R0902,group-M-regional-private-gyeongsang,경일대학교,경산,수능위주(일반전형),나,학과단위,응급구조학과,2,2,학생부 10%(교과9%+출결1%),N,,,,,,미확인,입결미확인
+D4856,R0902,group-M-regional-private-gyeongsang,경일대학교,경산,수능위주(일반전형),가,학과단위,부동산지적학과,0,수시이월,학생부 10%(교과9%+출결1%),Y,2026,,55,4.25,,"2026 어디가 공식 70%컷 (백분위 55, 경쟁률 4.25) 2026 환산 293.74점(2027 환산척도 상이로 백분위 70%컷 기준 적용)",확정
+D4857,R0902,group-M-regional-private-gyeongsang,경일대학교,경산,수능위주(일반전형),가,학과단위,항공서비스학과,0,수시이월,학생부 10%(교과9%+출결1%),Y,2026,319.3,71,8,,"2026 어디가 공식 70%컷 (환산 319.3, 백분위 71, 경쟁률 8)",확정
+D4858,R0902,group-M-regional-private-gyeongsang,경일대학교,경산,수능위주(일반전형),가,학과단위,기계전기공학과,0,수시이월,학생부 10%(교과9%+출결1%),Y,2026,281.57,54,6.65,,"2026 어디가 공식 70%컷 (환산 281.57, 백분위 54, 경쟁률 6.65)",확정
+D4859,R0902,group-M-regional-private-gyeongsang,경일대학교,경산,수능위주(일반전형),가,학과단위,철도운전시스템학부,0,수시이월,학생부 10%(교과9%+출결1%),Y,2026,307.3,67,8,,"2026 어디가 공식 70%컷 (환산 307.3, 백분위 67, 경쟁률 8)",확정
+D4860,R0902,group-M-regional-private-gyeongsang,경일대학교,경산,수능위주(일반전형),나,학과단위,응급구조학과,2,2,학생부 10%(교과9%+출결1%),N,2026,255.82,54,9,,"2026 어디가 공식 70%컷 (환산 255.82, 백분위 54, 경쟁률 9)",확정
 D4861,R0902,group-M-regional-private-gyeongsang,경일대학교,경산,수능위주(일반전형),나,학과단위,자율전공학부,0,수시이월,학생부 10%(교과9%+출결1%),Y,,,,,,미확인,입결미확인
-D4862,R0902,group-M-regional-private-gyeongsang,경일대학교,경산,수능위주(일반전형),나,학과단위,사진영상학부,0,수시이월,학생부 10%(교과9%+출결1%),Y,,,,,,미확인,입결미확인
-D4863,R0902,group-M-regional-private-gyeongsang,경일대학교,경산,수능위주(일반전형),나,학과단위,게임콘텐츠학과,0,수시이월,학생부 10%(교과9%+출결1%),Y,,,,,,미확인,입결미확인
+D4862,R0902,group-M-regional-private-gyeongsang,경일대학교,경산,수능위주(일반전형),나,학과단위,사진영상학부,0,수시이월,학생부 10%(교과9%+출결1%),Y,2026,308.07,69,5,,"2026 어디가 공식 70%컷 (환산 308.07, 백분위 69, 경쟁률 5)",확정
+D4863,R0902,group-M-regional-private-gyeongsang,경일대학교,경산,수능위주(일반전형),나,학과단위,게임콘텐츠학과,0,수시이월,학생부 10%(교과9%+출결1%),Y,2026,230.91,42,5,,"2026 어디가 공식 70%컷 (환산 230.91, 백분위 42, 경쟁률 5)",확정
 D4864,R0902,group-M-regional-private-gyeongsang,경일대학교,경산,수능위주(일반전형),나,학과단위,축구학과,0,수시이월,학생부 10%(교과9%+출결1%),Y,,,,,,미확인,입결미확인
-D4865,R0902,group-M-regional-private-gyeongsang,경일대학교,경산,수능위주(일반전형),나,학과단위,태권도학과,0,수시이월,학생부 10%(교과9%+출결1%),Y,,,,,,미확인,입결미확인
+D4865,R0902,group-M-regional-private-gyeongsang,경일대학교,경산,수능위주(일반전형),나,학과단위,태권도학과,0,수시이월,학생부 10%(교과9%+출결1%),Y,2026,164.99,20,2.6,,"2026 어디가 공식 70%컷 (환산 164.99, 백분위 20, 경쟁률 2.6)",확정
 D4866,R0902,group-M-regional-private-gyeongsang,경일대학교,경산,수능위주(일반전형),나,학과단위,스포츠산업학과,0,수시이월,학생부 10%(교과9%+출결1%),Y,,,,,,미확인,입결미확인
 D4867,R0902,group-M-regional-private-gyeongsang,경일대학교,경산,수능위주(일반전형),나,학과단위,사회복지학과,0,수시이월,학생부 10%(교과9%+출결1%),Y,,,,,,미확인,입결미확인
-D4868,R0902,group-M-regional-private-gyeongsang,경일대학교,경산,수능위주(일반전형),나,학과단위,뷰티스타일학과,0,수시이월,학생부 10%(교과9%+출결1%),Y,,,,,,미확인,입결미확인
-D4869,R0902,group-M-regional-private-gyeongsang,경일대학교,경산,수능위주(일반전형),다,학과단위,소방방재학부,3,3,학생부 10%(교과9%+출결1%),N,,,,,,미확인,입결미확인
+D4868,R0902,group-M-regional-private-gyeongsang,경일대학교,경산,수능위주(일반전형),나,학과단위,뷰티스타일학과,0,수시이월,학생부 10%(교과9%+출결1%),Y,2026,258.64,53,8,,"2026 어디가 공식 70%컷 (환산 258.64, 백분위 53, 경쟁률 8)",확정
+D4869,R0902,group-M-regional-private-gyeongsang,경일대학교,경산,수능위주(일반전형),다,학과단위,소방방재학부,3,3,학생부 10%(교과9%+출결1%),N,2026,265.99,55,5.75,,"2026 어디가 공식 70%컷 (환산 265.99, 백분위 55, 경쟁률 5.75)",확정
 D4870,R0902,group-M-regional-private-gyeongsang,경일대학교,경산,수능위주(일반전형),다,학과단위,미디어커뮤니케이션학과,0,수시이월,학생부 10%(교과9%+출결1%),Y,,,,,,미확인,입결미확인
 D4871,R0902,group-M-regional-private-gyeongsang,경일대학교,경산,수능위주(일반전형),다,학과단위,스포츠재활의학과,0,수시이월,학생부 10%(교과9%+출결1%),Y,,,,,,미확인,입결미확인
-D4872,R0902,group-M-regional-private-gyeongsang,경일대학교,경산,수능위주(일반전형),다,학과단위,건축토목공학과,0,수시이월,학생부 10%(교과9%+출결1%),Y,,,,,,미확인,입결미확인
+D4872,R0902,group-M-regional-private-gyeongsang,경일대학교,경산,수능위주(일반전형),다,학과단위,건축토목공학과,0,수시이월,학생부 10%(교과9%+출결1%),Y,2026,271.04,56,9,,"2026 어디가 공식 70%컷 (환산 271.04, 백분위 56, 경쟁률 9)",확정
 D4873,R0903,group-M-regional-private-gyeongsang,고신대학교,송도,일반전형,다,학과단위,의예과,10,10,없음,N,2026,674.5,98,28.25,106,"2026 어디가 공식 70%컷 (환산 674.5, 백분위 98, 경쟁률 28.25, 충원 106)",확정
 D4874,R0903,group-M-regional-private-gyeongsang,고신대학교,송도,지역인재,다,학과단위,의예과,8,8,없음,N,2026,,96,19.25,52,"2026 어디가 공식 70%컷 (백분위 96, 경쟁률 19.25, 충원 52) 2026 환산 666.5점(2027 환산척도 상이로 백분위 70%컷 기준 적용)",확정
 D4875,R0903,group-M-regional-private-gyeongsang,고신대학교,송도,지역의사선발(광역권),다,학과단위,의예과,0,수시이월,없음,Y,,,,,,미확인,입결미확인
@@ -5114,41 +5114,41 @@ D5112,R0924,group-M-regional-private-gyeongsang,부산가톨릭대학교,부산,
 D5113,R0924,group-M-regional-private-gyeongsang,부산가톨릭대학교,부산,일반전형,나,학과단위,상담심리학과,1,1,없음,N,2026,309.9,,,,2026 요강 p.14 국수탐2 표점합 평균 309.9(영어 미포함 합계 기준),입결일부확보
 D5114,R0924,group-M-regional-private-gyeongsang,부산가톨릭대학교,부산,일반전형,다,학과단위,유통마케팅학과,1,1,없음,N,2026,288.4,,,,2026 요강 p.14 국수탐2 표점합 평균 288.4(영어 미포함 합계 기준),입결일부확보
 D5115,R0924,group-M-regional-private-gyeongsang,부산가톨릭대학교,부산,일반전형,다,학과단위,자율전공학부,1,1,없음,N,2026,333.0,,,,2026 요강 p.14 국수탐2 표점합 평균 333.0(영어 미포함 합계 기준),입결일부확보
-D5116,R0925,group-M-regional-private-gyeongsang,신라대학교,부산,일반학생(수능위주),가,학과단위,항공정비학과,3,3,없음,N,,,,,,미확인,입결미확인
-D5117,R0925,group-M-regional-private-gyeongsang,신라대학교,부산,일반학생(수능위주),가,학과단위,항공서비스학과,0,수시이월,없음,Y,,,,,,미확인,입결미확인
-D5118,R0925,group-M-regional-private-gyeongsang,신라대학교,부산,일반학생(수능위주),가,학과단위,일어교육과,1,1,없음,N,,,,,,미확인,입결미확인
-D5119,R0925,group-M-regional-private-gyeongsang,신라대학교,부산,일반학생(수능위주),가,학과단위,역사교육과,1,1,없음,N,,,,,,미확인,입결미확인
-D5120,R0925,group-M-regional-private-gyeongsang,신라대학교,부산,일반학생(수능위주),가,학과단위,치위생학과,1,1,없음,N,,,,,,미확인,입결미확인
+D5116,R0925,group-M-regional-private-gyeongsang,신라대학교,부산,일반학생(수능위주),가,학과단위,항공정비학과,3,3,없음,N,2026,663.75,58,10.5,1,"2026 어디가 공식 70%컷 (환산 663.75, 백분위 58, 경쟁률 10.5, 충원 1)",확정
+D5117,R0925,group-M-regional-private-gyeongsang,신라대학교,부산,일반학생(수능위주),가,학과단위,항공서비스학과,0,수시이월,없음,Y,2026,613,48,9.5,4,"2026 어디가 공식 70%컷 (환산 613, 백분위 48, 경쟁률 9.5, 충원 4)",확정
+D5118,R0925,group-M-regional-private-gyeongsang,신라대학교,부산,일반학생(수능위주),가,학과단위,일어교육과,1,1,없음,N,2026,,55,11,,"2026 어디가 공식 70%컷 (백분위 55, 경쟁률 11) (2026 다군→2027 가군 이동, 2026 환산 656.25점 대신 백분위 70%컷 적용)",확정
+D5119,R0925,group-M-regional-private-gyeongsang,신라대학교,부산,일반학생(수능위주),가,학과단위,역사교육과,1,1,없음,N,2026,,54,10,3,"2026 어디가 공식 70%컷 (백분위 54, 경쟁률 10, 충원 3) (2026 다군→2027 가군 이동, 2026 환산 690점 대신 백분위 70%컷 적용)",확정
+D5120,R0925,group-M-regional-private-gyeongsang,신라대학교,부산,일반학생(수능위주),가,학과단위,치위생학과,1,1,없음,N,2026,,59,6,13,"2026 어디가 공식 70%컷 (백분위 59, 경쟁률 6, 충원 13) (2026 다군→2027 가군 이동, 2026 환산 631점 대신 백분위 70%컷 적용)",확정
 D5121,R0925,group-M-regional-private-gyeongsang,신라대학교,부산,일반학생(수능위주),가,학과단위,자율전공학부(신설),1,1,없음,N,,,,,,미확인,입결미확인
-D5122,R0925,group-M-regional-private-gyeongsang,신라대학교,부산,일반학생(수능위주),나,학과단위,항공교통물류학부,0,수시이월,없음,Y,,,,,,미확인,입결미확인
-D5123,R0925,group-M-regional-private-gyeongsang,신라대학교,부산,일반학생(수능위주),나,학과단위,교육학과,1,1,없음,N,,,,,,미확인,입결미확인
-D5124,R0925,group-M-regional-private-gyeongsang,신라대학교,부산,일반학생(수능위주),나,학과단위,컴퓨터교육과,1,1,없음,N,,,,,,미확인,입결미확인
-D5125,R0925,group-M-regional-private-gyeongsang,신라대학교,부산,일반학생(수능위주),나,학과단위,상담치료학과,1,1,없음,N,,,,,,미확인,입결미확인
-D5126,R0925,group-M-regional-private-gyeongsang,신라대학교,부산,일반학생(수능위주),나,학과단위,응급구조학과,1,1,없음,N,,,,,,미확인,입결미확인
-D5127,R0925,group-M-regional-private-gyeongsang,신라대학교,부산,일반학생(수능위주),나,학과단위,물리치료학과,5,5,없음,N,,,,,,미확인,입결미확인
-D5128,R0925,group-M-regional-private-gyeongsang,신라대학교,부산,일반학생(수능위주),나,학과단위,반려동물학부,1,1,없음,N,,,,,,미확인,입결미확인
-D5129,R0925,group-M-regional-private-gyeongsang,신라대학교,부산,일반학생(수능위주),나,학과단위,외식조리학부,1,1,없음,N,,,,,,미확인,입결미확인
+D5122,R0925,group-M-regional-private-gyeongsang,신라대학교,부산,일반학생(수능위주),나,학과단위,항공교통물류학부,0,수시이월,없음,Y,2026,,51,8.33,7,"2026 어디가 공식 70%컷 (백분위 51, 경쟁률 8.33, 충원 7) (2026 가군→2027 나군 이동, 2026 환산 605점 대신 백분위 70%컷 적용)",확정
+D5123,R0925,group-M-regional-private-gyeongsang,신라대학교,부산,일반학생(수능위주),나,학과단위,교육학과,1,1,없음,N,2026,,67,11,,"2026 어디가 공식 70%컷 (백분위 67, 경쟁률 11) (2026 다군→2027 나군 이동, 2026 환산 663.75점 대신 백분위 70%컷 적용)",확정
+D5124,R0925,group-M-regional-private-gyeongsang,신라대학교,부산,일반학생(수능위주),나,학과단위,컴퓨터교육과,1,1,없음,N,2026,,67,9,2,"2026 어디가 공식 70%컷 (백분위 67, 경쟁률 9, 충원 2) (2026 다군→2027 나군 이동, 2026 환산 680점 대신 백분위 70%컷 적용)",확정
+D5125,R0925,group-M-regional-private-gyeongsang,신라대학교,부산,일반학생(수능위주),나,학과단위,상담치료학과,1,1,없음,N,2026,523.75,29,5,8,"2026 어디가 공식 70%컷 (환산 523.75, 백분위 29, 경쟁률 5, 충원 8)",확정
+D5126,R0925,group-M-regional-private-gyeongsang,신라대학교,부산,일반학생(수능위주),나,학과단위,응급구조학과,1,1,없음,N,2026,576,44,7.13,8,"2026 어디가 공식 70%컷 (환산 576, 백분위 44, 경쟁률 7.13, 충원 8)",확정
+D5127,R0925,group-M-regional-private-gyeongsang,신라대학교,부산,일반학생(수능위주),나,학과단위,물리치료학과,5,5,없음,N,2026,,64,10,7,"2026 어디가 공식 70%컷 (백분위 64, 경쟁률 10, 충원 7) (2026 다군→2027 나군 이동, 2026 환산 653점 대신 백분위 70%컷 적용)",확정
+D5128,R0925,group-M-regional-private-gyeongsang,신라대학교,부산,일반학생(수능위주),나,학과단위,반려동물학부,1,1,없음,N,2026,608.75,52,5.25,7,"2026 어디가 공식 70%컷 (환산 608.75, 백분위 52, 경쟁률 5.25, 충원 7)",확정
+D5129,R0925,group-M-regional-private-gyeongsang,신라대학교,부산,일반학생(수능위주),나,학과단위,외식조리학부,1,1,없음,N,2026,548.75,14,8,2,"2026 어디가 공식 70%컷 (환산 548.75, 백분위 14, 경쟁률 8, 충원 2)",확정
 D5130,R0925,group-M-regional-private-gyeongsang,신라대학교,부산,일반학생(수능위주),나,학과단위,경찰행정학과,0,수시이월,없음,Y,,,,,,미확인,입결미확인
-D5131,R0925,group-M-regional-private-gyeongsang,신라대학교,부산,일반학생(수능위주),나,학과단위,미디어문예창작학과,0,수시이월,없음,Y,,,,,,미확인,입결미확인
-D5132,R0925,group-M-regional-private-gyeongsang,신라대학교,부산,일반학생(수능위주),나,학과단위,일본어일본학과,0,수시이월,없음,Y,,,,,,미확인,입결미확인
-D5133,R0925,group-M-regional-private-gyeongsang,신라대학교,부산,일반학생(수능위주),나,학과단위,경영학과,0,수시이월,없음,Y,,,,,,미확인,입결미확인
-D5134,R0925,group-M-regional-private-gyeongsang,신라대학교,부산,일반학생(수능위주),나,학과단위,패션디자인학과,0,수시이월,없음,Y,,,,,,미확인,입결미확인
-D5135,R0925,group-M-regional-private-gyeongsang,신라대학교,부산,일반학생(수능위주),나,학과단위,실내건축디자인학과,0,수시이월,없음,Y,,,,,,미확인,입결미확인
-D5136,R0925,group-M-regional-private-gyeongsang,신라대학교,부산,일반학생(수능위주),다,학과단위,항공운항학과,3,3,없음,N,,,,,,미확인,입결미확인
-D5137,R0925,group-M-regional-private-gyeongsang,신라대학교,부산,일반학생(수능위주),다,학과단위,유아교육과,1,1,없음,N,,,,,,미확인,입결미확인
-D5138,R0925,group-M-regional-private-gyeongsang,신라대학교,부산,일반학생(수능위주),다,학과단위,국어교육과,1,1,없음,N,,,,,,미확인,입결미확인
-D5139,R0925,group-M-regional-private-gyeongsang,신라대학교,부산,일반학생(수능위주),다,학과단위,영어교육과,1,1,없음,N,,,,,,미확인,입결미확인
-D5140,R0925,group-M-regional-private-gyeongsang,신라대학교,부산,일반학생(수능위주),다,학과단위,수학교육과,1,1,없음,N,,,,,,미확인,입결미확인
-D5141,R0925,group-M-regional-private-gyeongsang,신라대학교,부산,일반학생(수능위주),다,학과단위,사회복지학과,1,1,없음,N,,,,,,미확인,입결미확인
-D5142,R0925,group-M-regional-private-gyeongsang,신라대학교,부산,일반학생(수능위주),다,학과단위,간호학과(교직),15,15,없음,N,,,,,,미확인,입결미확인
-D5143,R0925,group-M-regional-private-gyeongsang,신라대학교,부산,일반학생(수능위주),다,학과단위,소방안전학과,1,1,없음,N,,,,,,미확인,입결미확인
+D5131,R0925,group-M-regional-private-gyeongsang,신라대학교,부산,일반학생(수능위주),나,학과단위,미디어문예창작학과,0,수시이월,없음,Y,2026,573.75,11,5.6,4,"2026 어디가 공식 70%컷 (환산 573.75, 백분위 11, 경쟁률 5.6, 충원 4)",확정
+D5132,R0925,group-M-regional-private-gyeongsang,신라대학교,부산,일반학생(수능위주),나,학과단위,일본어일본학과,0,수시이월,없음,Y,2026,648.75,61,5,,"2026 어디가 공식 70%컷 (환산 648.75, 백분위 61, 경쟁률 5)",확정
+D5133,R0925,group-M-regional-private-gyeongsang,신라대학교,부산,일반학생(수능위주),나,학과단위,경영학과,0,수시이월,없음,Y,2026,587.5,35,7,9,"2026 어디가 공식 70%컷 (환산 587.5, 백분위 35, 경쟁률 7, 충원 9)",확정
+D5134,R0925,group-M-regional-private-gyeongsang,신라대학교,부산,일반학생(수능위주),나,학과단위,패션디자인학과,0,수시이월,없음,Y,2026,568.75,30,8,5,"2026 어디가 공식 70%컷 (환산 568.75, 백분위 30, 경쟁률 8, 충원 5)",확정
+D5135,R0925,group-M-regional-private-gyeongsang,신라대학교,부산,일반학생(수능위주),나,학과단위,실내건축디자인학과,0,수시이월,없음,Y,2026,580,37,8,3,"2026 어디가 공식 70%컷 (환산 580, 백분위 37, 경쟁률 8, 충원 3)",확정
+D5136,R0925,group-M-regional-private-gyeongsang,신라대학교,부산,일반학생(수능위주),다,학과단위,항공운항학과,3,3,없음,N,2026,665,67,7.67,5,"2026 어디가 공식 70%컷 (환산 665, 백분위 67, 경쟁률 7.67, 충원 5)",확정
+D5137,R0925,group-M-regional-private-gyeongsang,신라대학교,부산,일반학생(수능위주),다,학과단위,유아교육과,1,1,없음,N,2026,650,61,7,,"2026 어디가 공식 70%컷 (환산 650, 백분위 61, 경쟁률 7)",확정
+D5138,R0925,group-M-regional-private-gyeongsang,신라대학교,부산,일반학생(수능위주),다,학과단위,국어교육과,1,1,없음,N,2026,671,52,12,6,"2026 어디가 공식 70%컷 (환산 671, 백분위 52, 경쟁률 12, 충원 6)",확정
+D5139,R0925,group-M-regional-private-gyeongsang,신라대학교,부산,일반학생(수능위주),다,학과단위,영어교육과,1,1,없음,N,2026,685,68,13,,"2026 어디가 공식 70%컷 (환산 685, 백분위 68, 경쟁률 13)",확정
+D5140,R0925,group-M-regional-private-gyeongsang,신라대학교,부산,일반학생(수능위주),다,학과단위,수학교육과,1,1,없음,N,2026,673.75,64,11,4,"2026 어디가 공식 70%컷 (환산 673.75, 백분위 64, 경쟁률 11, 충원 4)",확정
+D5141,R0925,group-M-regional-private-gyeongsang,신라대학교,부산,일반학생(수능위주),다,학과단위,사회복지학과,1,1,없음,N,2026,615,52,14,5,"2026 어디가 공식 70%컷 (환산 615, 백분위 52, 경쟁률 14, 충원 5)",확정
+D5142,R0925,group-M-regional-private-gyeongsang,신라대학교,부산,일반학생(수능위주),다,학과단위,간호학과(교직),15,15,없음,N,2026,672.5,66,7.47,21,"2026 어디가 공식 70%컷 (환산 672.5, 백분위 66, 경쟁률 7.47, 충원 21)",확정
+D5143,R0925,group-M-regional-private-gyeongsang,신라대학교,부산,일반학생(수능위주),다,학과단위,소방안전학과,1,1,없음,N,2026,,41,12,7,"2026 어디가 공식 70%컷 (백분위 41, 경쟁률 12, 충원 7) (2026 나군→2027 다군 이동, 2026 환산 573.75점 대신 백분위 70%컷 적용)",확정
 D5144,R0925,group-M-regional-private-gyeongsang,신라대학교,부산,일반학생(수능위주),다,학과단위,AI로봇학과,1,1,없음,N,,,,,,미확인,입결미확인
-D5145,R0925,group-M-regional-private-gyeongsang,신라대학교,부산,일반학생(수능위주),다,학과단위,문화콘텐츠학과,0,수시이월,없음,Y,,,,,,미확인,입결미확인
-D5146,R0925,group-M-regional-private-gyeongsang,신라대학교,부산,일반학생(수능위주),다,학과단위,문헌정보학과(교직),1,1,없음,N,,,,,,미확인,입결미확인
-D5147,R0925,group-M-regional-private-gyeongsang,신라대학교,부산,일반학생(수능위주),다,학과단위,호텔관광학과,1,1,없음,N,,,,,,미확인,입결미확인
-D5148,R0925,group-M-regional-private-gyeongsang,신라대학교,부산,일반학생(수능위주),다,학과단위,미디어커뮤니케이션학부,1,1,없음,N,,,,,,미확인,입결미확인
+D5145,R0925,group-M-regional-private-gyeongsang,신라대학교,부산,일반학생(수능위주),다,학과단위,문화콘텐츠학과,0,수시이월,없음,Y,2026,,23,5,6,"2026 어디가 공식 70%컷 (백분위 23, 경쟁률 5, 충원 6) (2026 나군→2027 다군 이동, 2026 환산 565점 대신 백분위 70%컷 적용)",확정
+D5146,R0925,group-M-regional-private-gyeongsang,신라대학교,부산,일반학생(수능위주),다,학과단위,문헌정보학과(교직),1,1,없음,N,2026,633.75,56,9,1,"2026 어디가 공식 70%컷 (환산 633.75, 백분위 56, 경쟁률 9, 충원 1)",확정
+D5147,R0925,group-M-regional-private-gyeongsang,신라대학교,부산,일반학생(수능위주),다,학과단위,호텔관광학과,1,1,없음,N,2026,,25,8.33,9,"2026 어디가 공식 70%컷 (백분위 25, 경쟁률 8.33, 충원 9) (2026 나군→2027 다군 이동, 2026 환산 555점 대신 백분위 70%컷 적용)",확정
+D5148,R0925,group-M-regional-private-gyeongsang,신라대학교,부산,일반학생(수능위주),다,학과단위,미디어커뮤니케이션학부,1,1,없음,N,2026,585,38,6.46,26,"2026 어디가 공식 70%컷 (환산 585, 백분위 38, 경쟁률 6.46, 충원 26)",확정
 D5149,R0925,group-M-regional-private-gyeongsang,신라대학교,부산,일반학생(수능위주),다,학과단위,뷰티케어학과,0,수시이월,없음,Y,,,,,,미확인,입결미확인
-D5150,R0925,group-M-regional-private-gyeongsang,신라대학교,부산,일반학생(수능위주),다,학과단위,"건축학과(4년제,5년제)",0,수시이월,없음,Y,,,,,,미확인,입결미확인
+D5150,R0925,group-M-regional-private-gyeongsang,신라대학교,부산,일반학생(수능위주),다,학과단위,"건축학과(4년제,5년제)",0,수시이월,없음,Y,2026,,34,6.38,5,"2026 어디가 공식 70%컷 (백분위 34, 경쟁률 6.38, 충원 5) (2026 나군→2027 다군 이동, 2026 환산 593.75점 대신 백분위 70%컷 적용)",확정
 D5151,R0927,group-M-regional-private-gyeongsang,영산대학교,해운대,수능(일반전형),가,학과단위,만화애니메이션학과,0,수시이월,학생부 30%,Y,,,,,,미확인,입결미확인
 D5152,R0926,group-M-regional-private-gyeongsang,영산대학교,해운대,수능(일반전형),다,학과단위,호텔관광학과,1,1,학생부 30%,N,,,,,,미확인,입결미확인
 D5153,R0926,group-M-regional-private-gyeongsang,영산대학교,해운대,수능(일반전형),다,학과단위,항공관광학과,0,수시이월,학생부 30%,Y,,,,,,미확인,입결미확인
@@ -5170,19 +5170,19 @@ D5168,R0926,group-M-regional-private-gyeongsang,영산대학교,양산,수능(�
 D5169,R0927,group-M-regional-private-gyeongsang,영산대학교,양산,수능(일반전형),다,학과단위,태권도학과,1,1,학생부 30%,N,,,,,,미확인,입결미확인
 D5170,R0927,group-M-regional-private-gyeongsang,영산대학교,양산,수능(일반전형),다,학과단위,동양무예학과,1,1,학생부 30%,N,,,,,,미확인,입결미확인
 D5171,R0926,group-M-regional-private-gyeongsang,영산대학교,양산,수능(일반전형),다,학과단위,자기설계전공학부,14,14,학생부 30%,N,,,,,,미확인,입결미확인
-D5172,R0928,group-M-regional-private-gyeongsang,위덕대학교,경주,일반학생전형,나,학과단위,유아교육과,1,1,학생부교과 40%,N,,,,,,미확인,입결미확인
+D5172,R0928,group-M-regional-private-gyeongsang,위덕대학교,경주,일반학생전형,나,학과단위,유아교육과,1,1,학생부교과 40%,N,2026,285.5,37,0,,"2026 어디가 공식 70%컷 (환산 285.5, 백분위 37, 경쟁률 0)",확정
 D5173,R0928,group-M-regional-private-gyeongsang,위덕대학교,경주,일반학생전형,나,학과단위,특수교육학부(중등특수교육전공),1,1,학생부교과 40%,N,,,,,,미확인,입결미확인
-D5174,R0928,group-M-regional-private-gyeongsang,위덕대학교,경주,일반학생전형,나,학과단위,간호학과,1,1,학생부교과 40%,N,,,,,,미확인,입결미확인
-D5175,R0928,group-M-regional-private-gyeongsang,위덕대학교,경주,일반학생전형,나,학과단위,반려동물산업학과,1,1,학생부교과 40%,N,,,,,,미확인,입결미확인
+D5174,R0928,group-M-regional-private-gyeongsang,위덕대학교,경주,일반학생전형,나,학과단위,간호학과,1,1,학생부교과 40%,N,2026,321.5,41,0,,"2026 어디가 공식 70%컷 (환산 321.5, 백분위 41, 경쟁률 0)",확정
+D5175,R0928,group-M-regional-private-gyeongsang,위덕대학교,경주,일반학생전형,나,학과단위,반려동물산업학과,1,1,학생부교과 40%,N,2026,161.5,13,0,,"2026 어디가 공식 70%컷 (환산 161.5, 백분위 13, 경쟁률 0)",확정
 D5176,R0928,group-M-regional-private-gyeongsang,위덕대학교,경주,일반학생전형,나,학과단위,체육학부(레저스포츠·전문스포츠지도),1,1,학생부교과 40%,N,,,,,,미확인,입결미확인
-D5177,R0928,group-M-regional-private-gyeongsang,위덕대학교,경주,일반학생전형,나,학과단위,불교문화학과,1,1,학생부교과 40%,N,,,,,,미확인,입결미확인
+D5177,R0928,group-M-regional-private-gyeongsang,위덕대학교,경주,일반학생전형,나,학과단위,불교문화학과,1,1,학생부교과 40%,N,2026,412.5,55,0,,"2026 어디가 공식 70%컷 (환산 412.5, 백분위 55, 경쟁률 0)",확정
 D5178,R0928,group-M-regional-private-gyeongsang,위덕대학교,경주,일반학생전형,나,학과단위,경영학과,1,1,학생부교과 40%,N,,,,,,미확인,입결미확인
 D5179,R0928,group-M-regional-private-gyeongsang,위덕대학교,경주,일반학생전형,다,학과단위,사회복지학과,1,1,학생부교과 40%,N,,,,,,미확인,입결미확인
 D5180,R0928,group-M-regional-private-gyeongsang,위덕대학교,경주,일반학생전형,다,학과단위,특수교육학부(초등특수교육전공),1,1,학생부교과 40%,N,,,,,,미확인,입결미확인
-D5181,R0928,group-M-regional-private-gyeongsang,위덕대학교,경주,일반학생전형,다,학과단위,외식제과제빵창업학과,1,1,학생부교과 40%,N,,,,,,미확인,입결미확인
-D5182,R0928,group-M-regional-private-gyeongsang,위덕대학교,경주,일반학생전형,다,학과단위,물리치료학과,1,1,학생부교과 40%,N,,,,,,미확인,입결미확인
+D5181,R0928,group-M-regional-private-gyeongsang,위덕대학교,경주,일반학생전형,다,학과단위,외식제과제빵창업학과,1,1,학생부교과 40%,N,2026,412.5,62,0,,"2026 어디가 공식 70%컷 (환산 412.5, 백분위 62, 경쟁률 0)",확정
+D5182,R0928,group-M-regional-private-gyeongsang,위덕대학교,경주,일반학생전형,다,학과단위,물리치료학과,1,1,학생부교과 40%,N,2026,360,43,0,,"2026 어디가 공식 70%컷 (환산 360, 백분위 43, 경쟁률 0)",확정
 D5183,R0928,group-M-regional-private-gyeongsang,위덕대학교,경주,일반학생전형,다,학과단위,체육학부(야)(레저스포츠전공(야)),1,1,학생부교과 40%,N,,,,,,미확인,입결미확인
-D5184,R0928,group-M-regional-private-gyeongsang,위덕대학교,경주,일반학생전형,다,학과단위,전력시스템공학과,1,1,학생부교과 40%,N,,,,,,미확인,입결미확인
+D5184,R0928,group-M-regional-private-gyeongsang,위덕대학교,경주,일반학생전형,다,학과단위,전력시스템공학과,1,1,학생부교과 40%,N,2026,266.6,29,0,,"2026 어디가 공식 70%컷 (환산 266.6, 백분위 29, 경쟁률 0)",확정
 D5185,R0929,group-M-regional-private-gyeongsang,인제대학교,김해(부산의대),수능,가,학과단위,의예과,12,12,면접 P/F,N,2026,544,,6.25,25,2026 요강 p.31-32 4개영역 70% CUT 544(표점합),입결확보
 D5186,R0929,group-M-regional-private-gyeongsang,인제대학교,김해(부산의대),지역인재,가,학과단위,의예과,22,22,면접 P/F,N,2026,533,,2.72,24,2026 요강 p.31-32 4개영역 70% CUT 533(표점합),입결확보
 D5187,R0929,group-M-regional-private-gyeongsang,인제대학교,김해(부산의대),지역의사,가,학과단위,의예과,0,수시이월,면접 P/F,Y,,,,,,미확인,입결미확인
@@ -5210,8 +5210,8 @@ D5208,R0932,group-M-regional-private-gyeongsang,인제대학교,김해,수능,�
 D5209,R0932,group-M-regional-private-gyeongsang,인제대학교,김해,수능,가,학과단위,미디어·콘텐츠계열,5,5,없음,N,2026,412,,6.09,10,2026 요강 p.31-32 4개영역 70% CUT 412(표점합),입결확보
 D5210,R0932,group-M-regional-private-gyeongsang,인제대학교,김해,수능,가,학과단위,공학·건축계열,10,10,없음,N,2026,399,,2.94,43,2026 요강 p.31-32 4개영역 70% CUT 399(표점합),입결확보
 D5211,R0932,group-M-regional-private-gyeongsang,인제대학교,김해,수능,가,학과단위,컴퓨터·AI·게임·스마트물류계열,6,6,없음,N,2026,379,,2.36,32,2026 요강 p.31-32 4개영역 70% CUT 379(표점합),입결확보
-D5212,R0933,group-M-regional-private-gyeongsang,창신대학교,창원,일반학생,가,학과단위,간호학과,10,10,학생부교과 36% + 출결 4%,N,,,,,,미확인,입결미확인
-D5213,R0933,group-M-regional-private-gyeongsang,창신대학교,창원,일반학생,가,학과단위,AI융합경영학과,1,1,학생부교과 36% + 출결 4%,N,,,,,,미확인,입결미확인
+D5212,R0933,group-M-regional-private-gyeongsang,창신대학교,창원,일반학생,가,학과단위,간호학과,10,10,학생부교과 36% + 출결 4%,N,2026,,52,5.45,18,"2026 어디가 공식 70%컷 (백분위 52, 경쟁률 5.45, 충원 18) 2026 환산 515.34점(2027 환산척도 상이로 백분위 70%컷 기준 적용)",확정
+D5213,R0933,group-M-regional-private-gyeongsang,창신대학교,창원,일반학생,가,학과단위,AI융합경영학과,1,1,학생부교과 36% + 출결 4%,N,2026,,17,1.43,2,"2026 어디가 공식 70%컷 (백분위 17, 경쟁률 1.43, 충원 2) 2026 환산 431.12점(2027 환산척도 상이로 백분위 70%컷 기준 적용)",확정
 D5214,R0933,group-M-regional-private-gyeongsang,창신대학교,창원,일반학생,가,학과단위,미용예술학과(헤어메이크업·메디컬AI뷰티케어),1,1,학생부교과 36% + 출결 4%,N,,,,,,미확인,입결미확인
 D5215,R0933,group-M-regional-private-gyeongsang,창신대학교,창원,일반학생,가,학과단위,AI로봇산업학과,1,1,학생부교과 36% + 출결 4%,N,,,,,,미확인,입결미확인
 D5216,R0933,group-M-regional-private-gyeongsang,창신대학교,창원,농어촌학생(정원외),가,학과단위,간호학과,0,수시이월,학생부교과 36% + 출결 4%,Y,,,,,,미확인,입결미확인
@@ -5226,17 +5226,17 @@ D5224,R0935,group-O-remaining-4year,극동대학교,,일반학생,나,학과단�
 D5225,R0935,group-O-remaining-4year,극동대학교,,일반학생,나,학과단위,사회복지학부,0,수시이월,없음,Y,,,,,,미확인,입결미확인
 D5226,R0935,group-O-remaining-4year,극동대학교,,일반학생,나,학과단위,군사학과,0,수시이월,없음,Y,,,,,,미확인,입결미확인
 D5227,R0935,group-O-remaining-4year,극동대학교,,일반학생,나,학과단위,항공안전관리학과,0,수시이월,없음,Y,,,,,,미확인,입결미확인
-D5228,R0935,group-O-remaining-4year,극동대학교,,일반학생,나,학과단위,해킹보안학과,0,수시이월,없음,Y,,,,,,미확인,입결미확인
-D5229,R0935,group-O-remaining-4year,극동대학교,,일반학생,나,학과단위,임상병리학과,0,수시이월,없음,Y,,,,,,미확인,입결미확인
-D5230,R0935,group-O-remaining-4year,극동대학교,,일반학생,나,학과단위,작업치료학과,0,수시이월,없음,Y,,,,,,미확인,입결미확인
+D5228,R0935,group-O-remaining-4year,극동대학교,,일반학생,나,학과단위,해킹보안학과,0,수시이월,없음,Y,2026,152,,2.5,26,"2026 어디가 공식 70%컷 (환산 152, 경쟁률 2.5, 충원 26) (어디가 백분위 란 '9' 제외)",확정
+D5229,R0935,group-O-remaining-4year,극동대학교,,일반학생,나,학과단위,임상병리학과,0,수시이월,없음,Y,2026,638,52,4.14,14,"2026 어디가 공식 70%컷 (환산 638, 백분위 52, 경쟁률 4.14, 충원 14)",확정
+D5230,R0935,group-O-remaining-4year,극동대학교,,일반학생,나,학과단위,작업치료학과,0,수시이월,없음,Y,2026,12.4,,1.8,28,"2026 어디가 공식 70%컷 (환산 12.4, 경쟁률 1.8, 충원 28) (어디가 백분위 란 '1' 제외)",확정
 D5231,R0936,group-O-remaining-4year,극동대학교,,일반학생,나,학과단위,항공운항서비스학과,0,수시이월,면접 40%,Y,,,,,,미확인,입결미확인
 D5232,R0936,group-O-remaining-4year,극동대학교,,일반학생,나,학과단위,항공운항학과,0,수시이월,면접 40%+제1종 신체검사 P/F,Y,,,,,,미확인,입결미확인
 D5233,R0936,group-O-remaining-4year,극동대학교,,일반학생,나,학과단위,항공정비학과,0,수시이월,면접 40%,Y,,,,,,미확인,입결미확인
-D5234,R0936,group-O-remaining-4year,극동대학교,,일반학생,나,학과단위,간호학과,0,수시이월,면접 40%,Y,,,,,,미확인,입결미확인
+D5234,R0936,group-O-remaining-4year,극동대학교,,일반학생,나,학과단위,간호학과,0,수시이월,면접 40%,Y,2026,404.7,51,4.8,7,"2026 어디가 공식 70%컷 (환산 404.7, 백분위 51, 경쟁률 4.8, 충원 7)",확정
 D5235,R0936,group-O-remaining-4year,극동대학교,,일반학생,나,학과단위,방사선학과,0,수시이월,면접 40%,Y,,,,,,미확인,입결미확인
-D5236,R0937,group-O-remaining-4year,꽃동네대학교,,일반학생전형,나,학과단위,간호학과,15,15,없음,N,,,,,,미확인,입결미확인
+D5236,R0937,group-O-remaining-4year,꽃동네대학교,,일반학생전형,나,학과단위,간호학과,15,15,없음,N,2026,,65,3.8,25,"2026 어디가 공식 70%컷 (백분위 65, 경쟁률 3.8, 충원 25) 2026 환산 314.75점(2027 환산척도 상이로 백분위 70%컷 기준 적용)",확정
 D5237,R0937,group-O-remaining-4year,꽃동네대학교,,지역인재-경제배려대상자전형,나,학과단위,간호학과,0,수시이월,없음,Y,,,,,,미확인,입결미확인
-D5238,R0937,group-O-remaining-4year,꽃동네대학교,,일반학생전형,나,학과단위,자율전공학부,0,수시이월,없음,Y,,,,,,미확인,입결미확인
+D5238,R0937,group-O-remaining-4year,꽃동네대학교,,일반학생전형,나,학과단위,자율전공학부,0,수시이월,없음,Y,2026,,36,1.3,3,"2026 어디가 공식 70%컷 (백분위 36, 경쟁률 1.3, 충원 3) 2026 환산 209.75점(2027 환산척도 상이로 백분위 70%컷 기준 적용)",확정
 D5239,R0938,group-O-remaining-4year,세명대학교,,일반전형,나,학과단위,아트&산업디자인학과,1,1,없음,N,2026,510.0,,5.38,,2026 전체합격 70%컷(100점기준 51.00→1000환산 510.0),입결일부확보
 D5240,R0938,group-O-remaining-4year,세명대학교,,일반전형,나,학과단위,소방방재학과,2,2,없음,N,2026,590.0,,5.71,,2026 전체합격 70%컷(100점기준 59.00→1000환산 590.0),입결일부확보
 D5241,R0938,group-O-remaining-4year,세명대학교,,일반전형,나,학과단위,경영학과,1,1,없음,N,2026,660.0,,10.40,,2026 전체합격 70%컷(100점기준 66.00→1000환산 660.0),입결일부확보
@@ -5272,17 +5272,17 @@ D5270,R0938,group-O-remaining-4year,세명대학교,,일반전형,다,학과단�
 D5271,R0938,group-O-remaining-4year,세명대학교,,일반전형,다,학과단위,작업치료학과,0,수시이월,없음,Y,2026,710.0,,10.00,,2026 전체합격 70%컷(100점기준 71.00→1000환산 710.0),입결일부확보
 D5272,R0938,group-O-remaining-4year,세명대학교,,일반전형,다,학과단위,뷰티케어학과,0,수시이월,없음,Y,2026,365.0,,4.50,,2026 전체합격 70%컷(100점기준 36.50→1000환산 365.0),입결일부확보
 D5273,R0941,group-O-remaining-4year,송원대학교,,일반,가,학과단위,철도운전·관제시스템학과,1,1,학생부(국어상위2) 10%,N,,,,,,미확인,입결미확인
-D5274,R0941,group-O-remaining-4year,송원대학교,,일반,가,학과단위,철도운전경영학과,1,1,학생부(국어상위2) 10%,N,,,,,,미확인,입결미확인
+D5274,R0941,group-O-remaining-4year,송원대학교,,일반,가,학과단위,철도운전경영학과,1,1,학생부(국어상위2) 10%,N,2026,887,,2.83,3,"2026 어디가 공식 70%컷 (환산 887, 경쟁률 2.83, 충원 3) (어디가 백분위 란 '5' 제외)",확정
 D5275,R0941,group-O-remaining-4year,송원대학교,,일반,가,학과단위,미용예술학과,2,2,학생부(국어상위2) 10%,N,,,,,,미확인,입결미확인
 D5276,R0941,group-O-remaining-4year,송원대학교,,일반,가,학과단위,철도운전시스템학과,0,수시이월,학생부(국어상위2) 10%,Y,,,,,,미확인,입결미확인
-D5277,R0941,group-O-remaining-4year,송원대학교,,일반,가,학과단위,철도차량시스템학과,0,수시이월,학생부(국어상위2) 10%,Y,,,,,,미확인,입결미확인
+D5277,R0941,group-O-remaining-4year,송원대학교,,일반,가,학과단위,철도차량시스템학과,0,수시이월,학생부(국어상위2) 10%,Y,2026,880,,1.91,7,"2026 어디가 공식 70%컷 (환산 880, 경쟁률 1.91, 충원 7) (어디가 백분위 란 '7' 제외)",확정
 D5278,R0941,group-O-remaining-4year,송원대학교,,일반,가,학과단위,모빌리티자율전공학과,0,수시이월,학생부(국어상위2) 10%,Y,,,,,,미확인,입결미확인
-D5279,R0941,group-O-remaining-4year,송원대학교,,일반,가,학과단위,경찰행정학과,0,수시이월,학생부(국어상위2) 10%,Y,,,,,,미확인,입결미확인
-D5280,R0941,group-O-remaining-4year,송원대학교,,일반,가,학과단위,유아교육과,0,수시이월,학생부(국어상위2) 10%,Y,,,,,,미확인,입결미확인
+D5279,R0941,group-O-remaining-4year,송원대학교,,일반,가,학과단위,경찰행정학과,0,수시이월,학생부(국어상위2) 10%,Y,2026,884,,1,,"2026 어디가 공식 70%컷 (환산 884, 경쟁률 1) (어디가 백분위 란 '5' 제외)",확정
+D5280,R0941,group-O-remaining-4year,송원대학교,,일반,가,학과단위,유아교육과,0,수시이월,학생부(국어상위2) 10%,Y,2026,875,,0.64,,"2026 어디가 공식 70%컷 (환산 875, 경쟁률 0.64) (어디가 백분위 란 '8' 제외)",확정
 D5281,R0941,group-O-remaining-4year,송원대학교,,일반,가,학과단위,국제자율학부(한국어교육과),0,수시이월,학생부(국어상위2) 10%,Y,,,,,,미확인,입결미확인
-D5282,R0941,group-O-remaining-4year,송원대학교,,일반,가,학과단위,치위생학과,0,수시이월,학생부(국어상위2) 10%,Y,,,,,,미확인,입결미확인
-D5283,R0941,group-O-remaining-4year,송원대학교,,일반,가,학과단위,보건안전관리학과,0,수시이월,학생부(국어상위2) 10%,Y,,,,,,미확인,입결미확인
-D5284,R0941,group-O-remaining-4year,송원대학교,,일반,가,학과단위,사회복지학과,0,수시이월,학생부(국어상위2) 10%,Y,,,,,,미확인,입결미확인
+D5282,R0941,group-O-remaining-4year,송원대학교,,일반,가,학과단위,치위생학과,0,수시이월,학생부(국어상위2) 10%,Y,2026,875,,0.32,,"2026 어디가 공식 70%컷 (환산 875, 경쟁률 0.32) (어디가 백분위 란 '8' 제외)",확정
+D5283,R0941,group-O-remaining-4year,송원대학교,,일반,가,학과단위,보건안전관리학과,0,수시이월,학생부(국어상위2) 10%,Y,2026,874,,1.14,1,"2026 어디가 공식 70%컷 (환산 874, 경쟁률 1.14, 충원 1) (어디가 백분위 란 '7' 제외)",확정
+D5284,R0941,group-O-remaining-4year,송원대학교,,일반,가,학과단위,사회복지학과,0,수시이월,학생부(국어상위2) 10%,Y,2026,614,,1.75,8,"2026 어디가 공식 70%컷 (환산 614, 경쟁률 1.75, 충원 8) (어디가 백분위 란 '7' 제외)",확정
 D5285,R0941,group-O-remaining-4year,송원대학교,,일반,가,학과단위,건축공학과,0,수시이월,학생부(국어상위2) 10%,Y,,,,,,미확인,입결미확인
 D5286,R0941,group-O-remaining-4year,송원대학교,,일반,가,학과단위,토목환경공학과(야간),0,수시이월,학생부(국어상위2) 10%,Y,,,,,,미확인,입결미확인
 D5287,R0941,group-O-remaining-4year,송원대학교,,일반,가,학과단위,공연예술학과,0,수시이월,학생부(국어상위2) 10%,Y,,,,,,미확인,입결미확인
@@ -5291,7 +5291,7 @@ D5289,R0941,group-O-remaining-4year,송원대학교,,일반,가,학과단위,스
 D5290,R0941,group-O-remaining-4year,송원대학교,,일반,가,학과단위,스포츠AI자율전공학과,0,수시이월,학생부(국어상위2) 10%,Y,,,,,,미확인,입결미확인
 D5291,R0941,group-O-remaining-4year,송원대학교,,만학도,가,학과단위,사회서비스융합학과,1,1,학생부(국어상위2) 10%,N,,,,,,미확인,입결미확인
 D5292,R0942,group-O-remaining-4year,송원대학교,,일반,나,학과단위,간호학과,0,수시이월,없음,Y,,,,,,미확인,입결미확인
-D5293,R0943,group-O-remaining-4year,예수대학교,,일반전형,다,학과단위,간호학부,15,15,없음,N,,,,,,미확인,입결미확인
+D5293,R0943,group-O-remaining-4year,예수대학교,,일반전형,다,학과단위,간호학부,15,15,없음,N,2026,922.67,70,3.67,11,"2026 어디가 공식 70%컷 (환산 922.67, 백분위 70, 경쟁률 3.67, 충원 11)",확정
 D5294,R0943,group-O-remaining-4year,예수대학교,,기회균형,다,학과단위,간호학부,0,수시이월,없음,Y,,,,,,미확인,입결미확인
 D5295,R0944,group-O-remaining-4year,우석대학교,전주,일반학생,나,학과단위,한의예과,6,6,없음,N,2026,404.26,96.67,,,2026 최종등록자 평균 환산404.26(국95.0/수97.71/영1.0/탐96.86),입결일부확보
 D5296,R0944,group-O-remaining-4year,우석대학교,전주,지역인재1,나,학과단위,한의예과,0,수시이월,없음,Y,,,,,,수시이월 포함 지역인재1 모집,입결미확인
@@ -5303,61 +5303,201 @@ D5301,R0946,group-O-remaining-4year,우석대학교,전주,일반학생,나,학�
 D5302,R0946,group-O-remaining-4year,우석대학교,전주,지역인재2,나,학과단위,한약학과,0,수시이월,없음,Y,,,,,,수시이월 포함 지역인재2 모집,입결미확인
 D5303,R0947,group-O-remaining-4year,우석대학교,전주,일반학생,나,학과단위,간호학과,15,15,없음,N,2026,328.58,66.66,,,2026 최종등록자 평균 환산328.58(국62.0/수61.27/영3.47/탐71.72),입결일부확보
 D5304,R0947,group-O-remaining-4year,우석대학교,전주,지역인재2,나,학과단위,간호학과,0,수시이월,없음,Y,,,,,,수시이월 포함 지역인재2 모집,입결미확인
-D5305,R0948,group-O-remaining-4year,유원대학교,영동,일반학생,가,학과단위,사회복지학부,1,1,없음,N,,,,,,미확인,입결미확인
-D5306,R0948,group-O-remaining-4year,유원대학교,영동,일반학생,가,학과단위,스포츠학부,1,1,없음,N,,,,,,미확인,입결미확인
-D5307,R0948,group-O-remaining-4year,유원대학교,영동,일반학생,가,학과단위,호텔조리베이커리학과,1,1,없음,N,,,,,,미확인,입결미확인
-D5308,R0948,group-O-remaining-4year,유원대학교,영동,일반학생,가,학과단위,와인사이언스학과,1,1,없음,N,,,,,,미확인,입결미확인
-D5309,R0948,group-O-remaining-4year,유원대학교,영동,일반학생,가,학과단위,스마트팜학과,1,1,없음,N,,,,,,미확인,입결미확인
-D5310,R0949,group-O-remaining-4year,유원대학교,영동,일반학생,가,학과단위,간호학과,15,15,없음,N,,,,,,미확인,입결미확인
-D5311,R0948,group-O-remaining-4year,유원대학교,영동,일반학생,가,학과단위,치위생학과,1,1,없음,N,,,,,,미확인,입결미확인
-D5312,R0949,group-O-remaining-4year,유원대학교,영동,일반학생,가,학과단위,물리치료학과,1,1,없음,N,,,,,,미확인,입결미확인
-D5313,R0948,group-O-remaining-4year,유원대학교,영동,일반학생,가,학과단위,응급구조학과,1,1,없음,N,,,,,,미확인,입결미확인
-D5314,R0948,group-O-remaining-4year,유원대학교,영동,일반학생,가,학과단위,산업안전보건학과,1,1,없음,N,,,,,,미확인,입결미확인
-D5315,R0948,group-O-remaining-4year,유원대학교,영동,일반학생,가,학과단위,자율설계학부,1,1,없음,N,,,,,,미확인,입결미확인
-D5316,R0948,group-O-remaining-4year,유원대학교,아산,일반학생,다,학과단위,미래자동차학과,1,1,없음,N,,,,,,미확인,입결미확인
-D5317,R0948,group-O-remaining-4year,유원대학교,아산,일반학생,다,학과단위,드론로봇응용학과,1,1,없음,N,,,,,,미확인,입결미확인
-D5318,R0948,group-O-remaining-4year,유원대학교,아산,일반학생,다,학과단위,AI소프트웨어학과,1,1,없음,N,,,,,,미확인,입결미확인
-D5319,R0948,group-O-remaining-4year,유원대학교,아산,일반학생,다,학과단위,미디어콘텐츠학과,1,1,없음,N,,,,,,미확인,입결미확인
-D5320,R0948,group-O-remaining-4year,유원대학교,아산,일반학생,다,학과단위,뷰티케어학과,1,1,없음,N,,,,,,미확인,입결미확인
-D5321,R0948,group-O-remaining-4year,유원대학교,아산,일반학생,다,학과단위,경찰·소방행정학부,1,1,없음,N,,,,,,미확인,입결미확인
-D5322,R0948,group-O-remaining-4year,유원대학교,아산,일반학생,다,학과단위,국방인재개발학과,1,1,없음,N,,,,,,미확인,입결미확인
-D5323,R0948,group-O-remaining-4year,유원대학교,아산,일반학생,다,학과단위,유아교육과,1,1,없음,N,,,,,,미확인,입결미확인
-D5324,R0948,group-O-remaining-4year,유원대학교,아산,일반학생,다,학과단위,초등특수교육과,1,1,없음,N,,,,,,미확인,입결미확인
-D5325,R0948,group-O-remaining-4year,유원대학교,아산,일반학생,다,학과단위,중등특수교육과,1,1,없음,N,,,,,,미확인,입결미확인
-D5326,R0948,group-O-remaining-4year,유원대학교,아산,일반학생,다,학과단위,작업치료학과,1,1,없음,N,,,,,,미확인,입결미확인
-D5327,R0948,group-O-remaining-4year,유원대학교,아산,일반학생,다,학과단위,문화복지융합학부,1,1,없음,N,,,,,,미확인,입결미확인
-D5328,R0948,group-O-remaining-4year,유원대학교,아산,일반학생,다,학과단위,창의설계학부,1,1,없음,N,,,,,,미확인,입결미확인
-D5329,R0948,group-O-remaining-4year,유원대학교,아산,계약형학과_재교육형,다,학과단위,문화복지학과,0,수시이월,면접 40%,Y,,,,,,미확인,입결미확인
-D5330,R0951,group-O-remaining-4year,중원대학교,,일반1,가,학과단위,임상병리학과,1,1,없음,N,,,,,,미확인,입결미확인
-D5331,R0951,group-O-remaining-4year,중원대학교,,일반1,가,학과단위,보건복지학과,2,2,없음,N,,,,,,미확인,입결미확인
+D5305,R0948,group-O-remaining-4year,유원대학교,영동,일반학생,가,학과단위,사회복지학부,1,1,없음,N,2026,62,34,3.47,62,"2026 어디가 공식 70%컷 (환산 62, 백분위 34, 경쟁률 3.47, 충원 62)",확정
+D5306,R0948,group-O-remaining-4year,유원대학교,영동,일반학생,가,학과단위,스포츠학부,1,1,없음,N,2026,57.5,25,2.17,25,"2026 어디가 공식 70%컷 (환산 57.5, 백분위 25, 경쟁률 2.17, 충원 25)",확정
+D5307,R0948,group-O-remaining-4year,유원대학교,영동,일반학생,가,학과단위,호텔조리베이커리학과,1,1,없음,N,2026,61,10,1.17,27,"2026 어디가 공식 70%컷 (환산 61, 백분위 10, 경쟁률 1.17, 충원 27)",확정
+D5308,R0948,group-O-remaining-4year,유원대학교,영동,일반학생,가,학과단위,와인사이언스학과,1,1,없음,N,2026,56.5,20,1.17,7,"2026 어디가 공식 70%컷 (환산 56.5, 백분위 20, 경쟁률 1.17, 충원 7)",확정
+D5309,R0948,group-O-remaining-4year,유원대학교,영동,일반학생,가,학과단위,스마트팜학과,1,1,없음,N,2026,56.5,21,1.26,24,"2026 어디가 공식 70%컷 (환산 56.5, 백분위 21, 경쟁률 1.26, 충원 24)",확정
+D5310,R0949,group-O-remaining-4year,유원대학교,영동,일반학생,가,학과단위,간호학과,15,15,없음,N,2026,73.8,65,5.48,80,"2026 어디가 공식 70%컷 (환산 73.8, 백분위 65, 경쟁률 5.48, 충원 80)",확정
+D5311,R0948,group-O-remaining-4year,유원대학교,영동,일반학생,가,학과단위,치위생학과,1,1,없음,N,2026,64,46,1.88,30,"2026 어디가 공식 70%컷 (환산 64, 백분위 46, 경쟁률 1.88, 충원 30)",확정
+D5312,R0949,group-O-remaining-4year,유원대학교,영동,일반학생,가,학과단위,물리치료학과,1,1,없음,N,2026,72.6,53,6,7,"2026 어디가 공식 70%컷 (환산 72.6, 백분위 53, 경쟁률 6, 충원 7)",확정
+D5313,R0948,group-O-remaining-4year,유원대학교,영동,일반학생,가,학과단위,응급구조학과,1,1,없음,N,2026,59.5,28,1.64,36,"2026 어디가 공식 70%컷 (환산 59.5, 백분위 28, 경쟁률 1.64, 충원 36)",확정
+D5314,R0948,group-O-remaining-4year,유원대학교,영동,일반학생,가,학과단위,산업안전보건학과,1,1,없음,N,2026,62,16,1.27,28,"2026 어디가 공식 70%컷 (환산 62, 백분위 16, 경쟁률 1.27, 충원 28)",확정
+D5315,R0948,group-O-remaining-4year,유원대학교,영동,일반학생,가,학과단위,자율설계학부,1,1,없음,N,2026,,10,1.53,94,"2026 어디가 공식 70%컷 (백분위 10, 경쟁률 1.53, 충원 94) 2026 환산 62.5점(2027 환산척도 상이로 백분위 70%컷 기준 적용)",확정
+D5316,R0948,group-O-remaining-4year,유원대학교,아산,일반학생,다,학과단위,미래자동차학과,1,1,없음,N,2026,70.5,45,1.44,26,"2026 어디가 공식 70%컷 (환산 70.5, 백분위 45, 경쟁률 1.44, 충원 26)",확정
+D5317,R0948,group-O-remaining-4year,유원대학교,아산,일반학생,다,학과단위,드론로봇응용학과,1,1,없음,N,2026,61.5,27,1.44,23,"2026 어디가 공식 70%컷 (환산 61.5, 백분위 27, 경쟁률 1.44, 충원 23)",확정
+D5318,R0948,group-O-remaining-4year,유원대학교,아산,일반학생,다,학과단위,AI소프트웨어학과,1,1,없음,N,2026,64.5,45,1.89,34,"2026 어디가 공식 70%컷 (환산 64.5, 백분위 45, 경쟁률 1.89, 충원 34)",확정
+D5319,R0948,group-O-remaining-4year,유원대학교,아산,일반학생,다,학과단위,미디어콘텐츠학과,1,1,없음,N,2026,65.5,28,2.24,38,"2026 어디가 공식 70%컷 (환산 65.5, 백분위 28, 경쟁률 2.24, 충원 38)",확정
+D5320,R0948,group-O-remaining-4year,유원대학교,아산,일반학생,다,학과단위,뷰티케어학과,1,1,없음,N,2026,62.5,21,2.83,17,"2026 어디가 공식 70%컷 (환산 62.5, 백분위 21, 경쟁률 2.83, 충원 17)",확정
+D5321,R0948,group-O-remaining-4year,유원대학교,아산,일반학생,다,학과단위,경찰·소방행정학부,1,1,없음,N,2026,,25,6.83,26,"2026 어디가 공식 70%컷 (백분위 25, 경쟁률 6.83, 충원 26) 2026 환산 73.5점(2027 환산척도 상이로 백분위 70%컷 기준 적용)",확정
+D5322,R0948,group-O-remaining-4year,유원대학교,아산,일반학생,다,학과단위,국방인재개발학과,1,1,없음,N,2026,59.5,30,2,18,"2026 어디가 공식 70%컷 (환산 59.5, 백분위 30, 경쟁률 2, 충원 18)",확정
+D5323,R0948,group-O-remaining-4year,유원대학교,아산,일반학생,다,학과단위,유아교육과,1,1,없음,N,2026,65,37,2.2,33,"2026 어디가 공식 70%컷 (환산 65, 백분위 37, 경쟁률 2.2, 충원 33)",확정
+D5324,R0948,group-O-remaining-4year,유원대학교,아산,일반학생,다,학과단위,초등특수교육과,1,1,없음,N,2026,59.5,30,1.42,34,"2026 어디가 공식 70%컷 (환산 59.5, 백분위 30, 경쟁률 1.42, 충원 34)",확정
+D5325,R0948,group-O-remaining-4year,유원대학교,아산,일반학생,다,학과단위,중등특수교육과,1,1,없음,N,2026,61.5,,1.24,26,"2026 어디가 공식 70%컷 (환산 61.5, 경쟁률 1.24, 충원 26) (어디가 백분위 란 '8' 제외)",확정
+D5326,R0948,group-O-remaining-4year,유원대학교,아산,일반학생,다,학과단위,작업치료학과,1,1,없음,N,2026,68,26,1.36,57,"2026 어디가 공식 70%컷 (환산 68, 백분위 26, 경쟁률 1.36, 충원 57)",확정
+D5327,R0948,group-O-remaining-4year,유원대학교,아산,일반학생,다,학과단위,문화복지융합학부,1,1,없음,N,2026,60,29,4.14,25,"2026 어디가 공식 70%컷 (환산 60, 백분위 29, 경쟁률 4.14, 충원 25)",확정
+D5328,R0948,group-O-remaining-4year,유원대학교,아산,일반학생,다,학과단위,창의설계학부,1,1,없음,N,2026,60,14,1.61,76,"2026 어디가 공식 70%컷 (환산 60, 백분위 14, 경쟁률 1.61, 충원 76)",확정
+D5329,R0948,group-O-remaining-4year,유원대학교,아산,계약형학과_재교육형,다,학과단위,문화복지학과,0,수시이월,면접 40%,Y,2026,36,,1,,"2026 어디가 공식 70%컷 (환산 36, 경쟁률 1) (어디가 백분위 란 '1' 제외)",확정
+D5330,R0951,group-O-remaining-4year,중원대학교,,일반1,가,학과단위,임상병리학과,1,1,없음,N,2026,578.42,35,2.32,,"2026 어디가 공식 70%컷 (환산 578.42, 백분위 35, 경쟁률 2.32)",확정
+D5331,R0951,group-O-remaining-4year,중원대학교,,일반1,가,학과단위,보건복지학과,2,2,없음,N,2026,445.89,27,3.21,,"2026 어디가 공식 70%컷 (환산 445.89, 백분위 27, 경쟁률 3.21)",확정
 D5332,R0951,group-O-remaining-4year,중원대학교,,일반1,가,학과단위,뷰티메디컬학과,2,2,없음,N,,,,,,미확인,입결미확인
-D5333,R0950,group-O-remaining-4year,중원대학교,,일반1,가,학과단위,드론봇군사학과,1,1,없음,N,,,,,,미확인,입결미확인
-D5334,R0951,group-O-remaining-4year,중원대학교,,일반1,가,학과단위,기계공학과,1,1,없음,N,,,,,,미확인,입결미확인
-D5335,R0951,group-O-remaining-4year,중원대학교,,일반1,가,학과단위,전기반도체컴퓨터공학과,5,5,없음,N,,,,,,미확인,입결미확인
-D5336,R0951,group-O-remaining-4year,중원대학교,,일반1,가,학과단위,스마트농산림학과,3,3,없음,N,,,,,,미확인,입결미확인
-D5337,R0950,group-O-remaining-4year,중원대학교,,일반1,가,학과단위,경찰행정학과,1,1,없음,N,,,,,,미확인,입결미확인
+D5333,R0950,group-O-remaining-4year,중원대학교,,일반1,가,학과단위,드론봇군사학과,1,1,없음,N,2026,407.59,15,1.9,,"2026 어디가 공식 70%컷 (환산 407.59, 백분위 15, 경쟁률 1.9)",확정
+D5334,R0951,group-O-remaining-4year,중원대학교,,일반1,가,학과단위,기계공학과,1,1,없음,N,2026,,40,2,,"2026 어디가 공식 70%컷 (백분위 40, 경쟁률 2) 2026 환산 482.19점(2027 환산척도 상이로 백분위 70%컷 기준 적용)",확정
+D5335,R0951,group-O-remaining-4year,중원대학교,,일반1,가,학과단위,전기반도체컴퓨터공학과,5,5,없음,N,2026,,31,1.81,,"2026 어디가 공식 70%컷 (백분위 31, 경쟁률 1.81) 2026 환산 415.92점(2027 환산척도 상이로 백분위 70%컷 기준 적용)",확정
+D5336,R0951,group-O-remaining-4year,중원대학교,,일반1,가,학과단위,스마트농산림학과,3,3,없음,N,2026,,19,0.83,,"2026 어디가 공식 70%컷 (백분위 19, 경쟁률 0.83) 2026 환산 222.78점(2027 환산척도 상이로 백분위 70%컷 기준 적용)",확정
+D5337,R0950,group-O-remaining-4year,중원대학교,,일반1,가,학과단위,경찰행정학과,1,1,없음,N,2026,,41,4.18,,"2026 어디가 공식 70%컷 (백분위 41, 경쟁률 4.18) 2026 환산 460.54점(2027 환산척도 상이로 백분위 70%컷 기준 적용)",확정
 D5338,R0950,group-O-remaining-4year,중원대학교,,일반1,가,학과단위,AI드라마제작학과,2,2,없음,N,,,,,,미확인,입결미확인
 D5339,R0950,group-O-remaining-4year,중원대학교,,일반1,가,학과단위,AI융합디자인학부(일반1),1,1,없음,N,,,,,,미확인,입결미확인
-D5340,R0950,group-O-remaining-4year,중원대학교,,일반1,가,학과단위,자율전공학부,2,2,없음,N,,,,,,미확인,입결미확인
-D5341,R0951,group-O-remaining-4year,중원대학교,,일반1,가,학과단위,간호학과,0,수시이월,없음,Y,,,,,,미확인,입결미확인
-D5342,R0951,group-O-remaining-4year,중원대학교,,일반1,가,학과단위,작업치료학과,0,수시이월,없음,Y,,,,,,미확인,입결미확인
-D5343,R0951,group-O-remaining-4year,중원대학교,,일반1,가,학과단위,항공운항학과,0,수시이월,제1종 항공신체검사 필수,Y,,,,,,미확인,입결미확인
-D5344,R0950,group-O-remaining-4year,중원대학교,,일반1,가,학과단위,글로벌항공서비스학과,0,수시이월,없음,Y,,,,,,미확인,입결미확인
-D5345,R0951,group-O-remaining-4year,중원대학교,,일반1,가,학과단위,항공정비학과,0,수시이월,없음,Y,,,,,,미확인,입결미확인
-D5346,R0951,group-O-remaining-4year,중원대학교,,일반1,가,학과단위,바이오융합학과,0,수시이월,없음,Y,,,,,,미확인,입결미확인
+D5340,R0950,group-O-remaining-4year,중원대학교,,일반1,가,학과단위,자율전공학부,2,2,없음,N,2026,444.56,29,2.58,,"2026 어디가 공식 70%컷 (환산 444.56, 백분위 29, 경쟁률 2.58)",확정
+D5341,R0951,group-O-remaining-4year,중원대학교,,일반1,가,학과단위,간호학과,0,수시이월,없음,Y,2026,671.66,62,4,,"2026 어디가 공식 70%컷 (환산 671.66, 백분위 62, 경쟁률 4)",확정
+D5342,R0951,group-O-remaining-4year,중원대학교,,일반1,가,학과단위,작업치료학과,0,수시이월,없음,Y,2026,413.59,16,1.5,,"2026 어디가 공식 70%컷 (환산 413.59, 백분위 16, 경쟁률 1.5)",확정
+D5343,R0951,group-O-remaining-4year,중원대학교,,일반1,가,학과단위,항공운항학과,0,수시이월,제1종 항공신체검사 필수,Y,2026,618.72,44,3.75,,"2026 어디가 공식 70%컷 (환산 618.72, 백분위 44, 경쟁률 3.75)",확정
+D5344,R0950,group-O-remaining-4year,중원대학교,,일반1,가,학과단위,글로벌항공서비스학과,0,수시이월,없음,Y,2026,,28,1.2,,"2026 어디가 공식 70%컷 (백분위 28, 경쟁률 1.2) 2026 환산 261.67점(2027 환산척도 상이로 백분위 70%컷 기준 적용)",확정
+D5345,R0951,group-O-remaining-4year,중원대학교,,일반1,가,학과단위,항공정비학과,0,수시이월,없음,Y,2026,527.14,39,5.46,,"2026 어디가 공식 70%컷 (환산 527.14, 백분위 39, 경쟁률 5.46)",확정
+D5346,R0951,group-O-remaining-4year,중원대학교,,일반1,가,학과단위,바이오융합학과,0,수시이월,없음,Y,2026,643.69,58,2.36,,"2026 어디가 공식 70%컷 (환산 643.69, 백분위 58, 경쟁률 2.36)",확정
 D5347,R0950,group-O-remaining-4year,중원대학교,,일반1,가,학과단위,종교문화학부,0,수시이월,없음,Y,,,,,,미확인,입결미확인
 D5348,R0950,group-O-remaining-4year,중원대학교,,일반1,가,학과단위,스포츠산업학부,0,수시이월,없음,Y,,,,,,미확인,입결미확인
 D5349,R0950,group-O-remaining-4year,중원대학교,,일반1,가,학과단위,스포츠과학부,0,수시이월,없음,Y,,,,,,미확인,입결미확인
 D5350,R0952,group-O-remaining-4year,대전신학대학교,,수능위주 대학독자적전형(목회자추천자),다,학과단위,신학과,2,2,면접 40%+담임목사추천,N,,,,,,미확인,입결미확인
-D5351,R0953,group-O-remaining-4year,화성의과학대학교,,일반전형,다,학과단위,의료경영학과,3,3,학생부(교과) 20%,N,,,,,,미확인,입결미확인
-D5352,R0953,group-O-remaining-4year,화성의과학대학교,,일반전형,다,학과단위,경찰과학수사학과,3,3,학생부(교과) 20%,N,,,,,,미확인,입결미확인
-D5353,R0953,group-O-remaining-4year,화성의과학대학교,,일반전형,다,학과단위,의료사회복지학과,3,3,학생부(교과) 20%,N,,,,,,미확인,입결미확인
-D5354,R0953,group-O-remaining-4year,화성의과학대학교,,일반전형,다,학과단위,의료심리학과,3,3,학생부(교과) 20%,N,,,,,,미확인,입결미확인
-D5355,R0953,group-O-remaining-4year,화성의과학대학교,,일반전형,다,학과단위,서비스디자인학과,3,3,학생부(교과) 20%,N,,,,,,미확인,입결미확인
-D5356,R0953,group-O-remaining-4year,화성의과학대학교,,일반전형,다,학과단위,데이터사이언스학과,3,3,학생부(교과) 20%,N,,,,,,미확인,입결미확인
-D5357,R0953,group-O-remaining-4year,화성의과학대학교,,일반전형,다,학과단위,간호학과,10,10,학생부(교과) 20%(최저 국수영 2합10),N,,,,,,미확인,입결미확인
-D5358,R0953,group-O-remaining-4year,화성의과학대학교,,일반전형,다,학과단위,의생명과학과,3,3,학생부(교과) 20%,N,,,,,,미확인,입결미확인
-D5359,R0953,group-O-remaining-4year,화성의과학대학교,,일반전형,다,학과단위,바이오헬스케어학과,3,3,학생부(교과) 20%,N,,,,,,미확인,입결미확인
-D5360,R0953,group-O-remaining-4year,화성의과학대학교,,일반전형,다,학과단위,스포츠과학과,3,3,학생부(교과) 20%,N,,,,,,미확인,입결미확인
+D5351,R0953,group-O-remaining-4year,화성의과학대학교,,일반전형,다,학과단위,의료경영학과,3,3,학생부(교과) 20%,N,2026,,28,18.33,38,"2026 어디가 공식 70%컷 (백분위 28, 경쟁률 18.33, 충원 38) 2026 환산 578.84점(2027 환산척도 상이로 백분위 70%컷 기준 적용)",확정
+D5352,R0953,group-O-remaining-4year,화성의과학대학교,,일반전형,다,학과단위,경찰과학수사학과,3,3,학생부(교과) 20%,N,2026,,37,20,42,"2026 어디가 공식 70%컷 (백분위 37, 경쟁률 20, 충원 42) 2026 환산 577.45점(2027 환산척도 상이로 백분위 70%컷 기준 적용)",확정
+D5353,R0953,group-O-remaining-4year,화성의과학대학교,,일반전형,다,학과단위,의료사회복지학과,3,3,학생부(교과) 20%,N,2026,,42,9,15,"2026 어디가 공식 70%컷 (백분위 42, 경쟁률 9, 충원 15) 2026 환산 565.48점(2027 환산척도 상이로 백분위 70%컷 기준 적용)",확정
+D5354,R0953,group-O-remaining-4year,화성의과학대학교,,일반전형,다,학과단위,의료심리학과,3,3,학생부(교과) 20%,N,2026,,58,10.33,23,"2026 어디가 공식 70%컷 (백분위 58, 경쟁률 10.33, 충원 23) 2026 환산 585.68점(2027 환산척도 상이로 백분위 70%컷 기준 적용)",확정
+D5355,R0953,group-O-remaining-4year,화성의과학대학교,,일반전형,다,학과단위,서비스디자인학과,3,3,학생부(교과) 20%,N,2026,,47,11,15,"2026 어디가 공식 70%컷 (백분위 47, 경쟁률 11, 충원 15) 2026 환산 552.2점(2027 환산척도 상이로 백분위 70%컷 기준 적용)",확정
+D5356,R0953,group-O-remaining-4year,화성의과학대학교,,일반전형,다,학과단위,데이터사이언스학과,3,3,학생부(교과) 20%,N,2026,,60,17.67,37,"2026 어디가 공식 70%컷 (백분위 60, 경쟁률 17.67, 충원 37) 2026 환산 578.08점(2027 환산척도 상이로 백분위 70%컷 기준 적용)",확정
+D5357,R0953,group-O-remaining-4year,화성의과학대학교,,일반전형,다,학과단위,간호학과,10,10,학생부(교과) 20%(최저 국수영 2합10),N,2026,,62,11.8,21,"2026 어디가 공식 70%컷 (백분위 62, 경쟁률 11.8, 충원 21) 2026 환산 632.05점(2027 환산척도 상이로 백분위 70%컷 기준 적용)",확정
+D5358,R0953,group-O-remaining-4year,화성의과학대학교,,일반전형,다,학과단위,의생명과학과,3,3,학생부(교과) 20%,N,2026,,39,25.67,49,"2026 어디가 공식 70%컷 (백분위 39, 경쟁률 25.67, 충원 49) 2026 환산 576.99점(2027 환산척도 상이로 백분위 70%컷 기준 적용)",확정
+D5359,R0953,group-O-remaining-4year,화성의과학대학교,,일반전형,다,학과단위,바이오헬스케어학과,3,3,학생부(교과) 20%,N,2026,,49,38,55,"2026 어디가 공식 70%컷 (백분위 49, 경쟁률 38, 충원 55) 2026 환산 556.14점(2027 환산척도 상이로 백분위 70%컷 기준 적용)",확정
+D5360,R0953,group-O-remaining-4year,화성의과학대학교,,일반전형,다,학과단위,스포츠과학과,3,3,학생부(교과) 20%,N,2026,,25,8.67,15,"2026 어디가 공식 70%컷 (백분위 25, 경쟁률 8.67, 충원 15) 2026 환산 568.41점(2027 환산척도 상이로 백분위 70%컷 기준 적용)",확정
 D5361,R0953,group-O-remaining-4year,화성의과학대학교,,일반전형,다,학과단위,태권도학과(일반·비실기),1,1,학생부(교과) 20%,N,,,,,,미확인,입결미확인
-D5362,R0953,group-O-remaining-4year,화성의과학대학교,,일반전형,다,학과단위,라이프스타일테크학과,3,3,학생부(교과) 20%,N,,,,,,미확인,입결미확인
+D5362,R0953,group-O-remaining-4year,화성의과학대학교,,일반전형,다,학과단위,라이프스타일테크학과,3,3,학생부(교과) 20%,N,2026,,36,9.67,12,"2026 어디가 공식 70%컷 (백분위 36, 경쟁률 9.67, 충원 12) 2026 환산 542.27점(2027 환산척도 상이로 백분위 70%컷 기준 적용)",확정
+D5363,R0956,group-D-chungcheong,고려대학교 (세종캠퍼스),,수능(일반전형),가,학과단위,경제통계학부,18,18,없음,N,2026,823.97,76,5.5,26,"2026 어디가 공식 70%컷 (환산 823.97, 백분위 76, 경쟁률 5.5, 충원 26)",확정
+D5364,R0956,group-D-chungcheong,고려대학교 (세종캠퍼스),,수능(일반전형),가,학과단위,융합경영학부,54,54,없음,N,2026,828.05,71,5.02,29,"2026 어디가 공식 70%컷 (환산 828.05, 백분위 71, 경쟁률 5.02, 충원 29)",확정
+D5365,R0956,group-D-chungcheong,고려대학교 (세종캠퍼스),,수능(일반전형),가,학과단위,표준·지식학과,11,11,없음,N,2026,822.18,70,6.95,8,"2026 어디가 공식 70%컷 (환산 822.18, 백분위 70, 경쟁률 6.95, 충원 8)",확정
+D5366,R0959,group-D-chungcheong,고려대학교 (세종캠퍼스),,수능(일반전형),가,학과단위,약학과,6,6,없음,N,2026,948.48,95,9.6,6,"2026 어디가 공식 70%컷 (환산 948.48, 백분위 95, 경쟁률 9.6, 충원 6)",확정
+D5367,R0957,group-D-chungcheong,고려대학교 (세종캠퍼스),,수능(일반전형),가,학과단위,미래모빌리티학과,12,12,없음,N,2026,793.92,60,3.5,16,"2026 어디가 공식 70%컷 (환산 793.92, 백분위 60, 경쟁률 3.5, 충원 16)",확정
+D5368,R0957,group-D-chungcheong,고려대학교 (세종캠퍼스),,수능(일반전형),가,학과단위,스마트도시학부,12,12,없음,N,2026,789.87,61,2.63,28,"2026 어디가 공식 70%컷 (환산 789.87, 백분위 61, 경쟁률 2.63, 충원 28)",확정
+D5369,R0957,group-D-chungcheong,고려대학교 (세종캠퍼스),,수능(일반전형),가,학과단위,지능형반도체공학과,22,22,없음,N,2026,801.47,63,3.14,50,"2026 어디가 공식 70%컷 (환산 801.47, 백분위 63, 경쟁률 3.14, 충원 50)",확정
+D5370,R0957,group-D-chungcheong,고려대학교 (세종캠퍼스),,수능(일반전형),가,학과단위,자유전공학부(과학기술),9,9,없음,N,2026,851.47,76,11.6,3,"2026 어디가 공식 70%컷 (환산 851.47, 백분위 76, 경쟁률 11.6, 충원 3)",확정
+D5371,R0955,group-D-chungcheong,고려대학교 (세종캠퍼스),,수능(일반전형),가,학과단위,국제스포츠학부,16,16,실기 40%,N,2026,455.01,60,5.58,5,"2026 어디가 공식 70%컷 (환산 455.01, 백분위 60, 경쟁률 5.58, 충원 5)",확정
+D5372,R0954,group-D-chungcheong,고려대학교 (세종캠퍼스),,수능(일반전형),나,학과단위,글로벌학부,45,45,없음,N,2026,820.69,71,4.9,43,"2026 어디가 공식 70%컷 (환산 820.69, 백분위 71, 경쟁률 4.9, 충원 43)",확정
+D5373,R0957,group-D-chungcheong,고려대학교 (세종캠퍼스),,수능(일반전형),나,학과단위,반도체물리학부,14,14,없음,N,2026,778.8,63,2.78,34,"2026 어디가 공식 70%컷 (환산 778.8, 백분위 63, 경쟁률 2.78, 충원 34)",확정
+D5374,R0957,group-D-chungcheong,고려대학교 (세종캠퍼스),,수능(일반전형),나,학과단위,신소재화학과,12,12,없음,N,2026,798.45,68,3.24,36,"2026 어디가 공식 70%컷 (환산 798.45, 백분위 68, 경쟁률 3.24, 충원 36)",확정
+D5375,R0957,group-D-chungcheong,고려대학교 (세종캠퍼스),,수능(일반전형),나,학과단위,응용수리과학부,9,9,없음,N,2026,798.84,66,3.56,25,"2026 어디가 공식 70%컷 (환산 798.84, 백분위 66, 경쟁률 3.56, 충원 25)",확정
+D5376,R0957,group-D-chungcheong,고려대학교 (세종캠퍼스),,수능(일반전형),나,학과단위,첨단융합신약학과,13,13,없음,N,2026,851.35,77,4.18,19,"2026 어디가 공식 70%컷 (환산 851.35, 백분위 77, 경쟁률 4.18, 충원 19)",확정
+D5377,R0957,group-D-chungcheong,고려대학교 (세종캠퍼스),,수능(일반전형),나,학과단위,디지털헬스케어공학과,13,13,없음,N,2026,835.74,72,6.71,10,"2026 어디가 공식 70%컷 (환산 835.74, 백분위 72, 경쟁률 6.71, 충원 10)",확정
+D5378,R0957,group-D-chungcheong,고려대학교 (세종캠퍼스),,수능(일반전형),나,학과단위,인공지능사이버보안학과,17,17,없음,N,2026,778.63,61,2.71,19,"2026 어디가 공식 70%컷 (환산 778.63, 백분위 61, 경쟁률 2.71, 충원 19)",확정
+D5379,R0956,group-D-chungcheong,고려대학교 (세종캠퍼스),,수능(일반전형),나,학과단위,자유전공학부(공공정책),12,12,없음,N,2026,828.86,74,7.15,19,"2026 어디가 공식 70%컷 (환산 828.86, 백분위 74, 경쟁률 7.15, 충원 19)",확정
+D5380,R0954,group-D-chungcheong,고려대학교 (세종캠퍼스),,수능(일반전형),나,학과단위,자유전공학부(문화스포츠),8,8,없음,N,2026,812.83,66,5.9,8,"2026 어디가 공식 70%컷 (환산 812.83, 백분위 66, 경쟁률 5.9, 충원 8)",확정
+D5381,R0956,group-D-chungcheong,고려대학교 (세종캠퍼스),,수능(일반전형),다,학과단위,공공사회·통일외교학부,22,22,없음,N,2026,826.44,72,8.62,47,"2026 어디가 공식 70%컷 (환산 826.44, 백분위 72, 경쟁률 8.62, 충원 47)",확정
+D5382,R0954,group-D-chungcheong,고려대학교 (세종캠퍼스),,수능(일반전형),다,학과단위,문화유산융합학부,15,15,없음,N,2026,824.13,68,8.37,21,"2026 어디가 공식 70%컷 (환산 824.13, 백분위 68, 경쟁률 8.37, 충원 21)",확정
+D5383,R0954,group-D-chungcheong,고려대학교 (세종캠퍼스),,수능(일반전형),다,학과단위,문화창의학부,16,16,없음,N,2026,832.38,68,7,15,"2026 어디가 공식 70%컷 (환산 832.38, 백분위 68, 경쟁률 7, 충원 15)",확정
+D5384,R0956,group-D-chungcheong,고려대학교 (세종캠퍼스),,수능(일반전형),다,학과단위,정부행정학부,16,16,없음,N,2026,830.21,74,9.63,49,"2026 어디가 공식 70%컷 (환산 830.21, 백분위 74, 경쟁률 9.63, 충원 49)",확정
+D5385,R0958,group-D-chungcheong,고려대학교 (세종캠퍼스),,수능(일반전형),다,학과단위,빅데이터사이언스학부,15,15,없음,N,2026,840.56,71,7.83,54,"2026 어디가 공식 70%컷 (환산 840.56, 백분위 71, 경쟁률 7.83, 충원 54)",확정
+D5386,R0957,group-D-chungcheong,고려대학교 (세종캠퍼스),,수능(일반전형),다,학과단위,생명정보공학과,16,16,없음,N,2026,788.51,59,2.87,47,"2026 어디가 공식 70%컷 (환산 788.51, 백분위 59, 경쟁률 2.87, 충원 47)",확정
+D5387,R0957,group-D-chungcheong,고려대학교 (세종캠퍼스),,수능(일반전형),다,학과단위,식품생명공학과,18,18,없음,N,2026,801.47,66,4.53,50,"2026 어디가 공식 70%컷 (환산 801.47, 백분위 66, 경쟁률 4.53, 충원 50)",확정
+D5388,R0957,group-D-chungcheong,고려대학교 (세종캠퍼스),,수능(일반전형),다,학과단위,전자·기계융합공학과,21,21,없음,N,2026,806.49,66,3.43,53,"2026 어디가 공식 70%컷 (환산 806.49, 백분위 66, 경쟁률 3.43, 충원 53)",확정
+D5389,R0957,group-D-chungcheong,고려대학교 (세종캠퍼스),,수능(일반전형),다,학과단위,전자및정보공학과,36,36,없음,N,2026,803.84,72,3.6,132,"2026 어디가 공식 70%컷 (환산 803.84, 백분위 72, 경쟁률 3.6, 충원 132)",확정
+D5390,R0957,group-D-chungcheong,고려대학교 (세종캠퍼스),,수능(일반전형),다,학과단위,컴퓨터소프트웨어학과,21,21,없음,N,2026,794.97,63,3.31,63,"2026 어디가 공식 70%컷 (환산 794.97, 백분위 63, 경쟁률 3.31, 충원 63)",확정
+D5391,R0957,group-D-chungcheong,고려대학교 (세종캠퍼스),,수능(일반전형),다,학과단위,환경시스템공학과,14,14,없음,N,2026,783.35,62,3.18,47,"2026 어디가 공식 70%컷 (환산 783.35, 백분위 62, 경쟁률 3.18, 충원 47)",확정
+D5392,R0956,group-D-chungcheong,고려대학교 (세종캠퍼스),,수능(일반전형),다,학과단위,자유전공학부(글로벌비즈니스),12,12,없음,N,2026,829.59,71,9.72,62,"2026 어디가 공식 70%컷 (환산 829.59, 백분위 71, 경쟁률 9.72, 충원 62)",확정
+D5393,R0959,group-D-chungcheong,고려대학교 (세종캠퍼스),,수능(지역인재전형),가,학과단위,약학과(지역인재),6,6,없음,N,2026,941.1,95,7,4,"2026 어디가 공식 70%컷 (환산 941.1, 백분위 95, 경쟁률 7, 충원 4)",확정
+D5394,R0957,group-D-chungcheong,고려대학교 (세종캠퍼스),,수능(지역인재전형),가,학과단위,자유전공학부(과학기술)(지역인재),1,1,없음,N,,,,,,미확인,입결미확인
+D5395,R0956,group-D-chungcheong,고려대학교 (세종캠퍼스),,수능(지역인재전형),나,학과단위,자유전공학부(공공정책)(지역인재),1,1,없음,N,,,,,,미확인,입결미확인
+D5396,R0954,group-D-chungcheong,고려대학교 (세종캠퍼스),,수능(지역인재전형),나,학과단위,자유전공학부(문화스포츠)(지역인재),1,1,없음,N,,,,,,미확인,입결미확인
+D5397,R0956,group-D-chungcheong,고려대학교 (세종캠퍼스),,수능(지역인재전형),다,학과단위,자유전공학부(글로벌비즈니스)(지역인재),1,1,없음,N,,,,,,미확인,입결미확인
+D5398,R0960,group-D-chungcheong,홍익대학교 (세종캠퍼스),,수능(수능우수자전형),다,학과단위,광고홍보학부,27,27,없음,N,2026,126.6,65,6.5,62,"2026 어디가 공식 70%컷 (환산 126.6, 백분위 65, 경쟁률 6.5, 충원 62)",확정
+D5399,R0960,group-D-chungcheong,홍익대학교 (세종캠퍼스),,수능(수능우수자전형),다,학과단위,상경학부,51,51,없음,N,2026,123.2,65,6.6,71,"2026 어디가 공식 70%컷 (환산 123.2, 백분위 65, 경쟁률 6.6, 충원 71)",확정
+D5400,R0960,group-D-chungcheong,홍익대학교 (세종캠퍼스),,수능(수능우수자전형),다,학과단위,세종캠퍼스자율전공(인문·예능),53,53,없음,N,2026,130.6,69,7.5,111,"2026 어디가 공식 70%컷 (환산 130.6, 백분위 69, 경쟁률 7.5, 충원 111)",확정
+D5401,R0961,group-D-chungcheong,홍익대학교 (세종캠퍼스),,수능(수능우수자전형),다,학과단위,세종캠퍼스자율전공(자연·예능),53,53,없음,N,2026,122.6,73,9.2,58,"2026 어디가 공식 70%컷 (환산 122.6, 백분위 73, 경쟁률 9.2, 충원 58)",확정
+D5402,R0961,group-D-chungcheong,홍익대학교 (세종캠퍼스),,수능(수능우수자전형),다,학과단위,AID융합과학기술대학 자율전공,15,15,없음,N,2026,121.1,69,9.3,29,"2026 어디가 공식 70%컷 (환산 121.1, 백분위 69, 경쟁률 9.3, 충원 29)",확정
+D5403,R0961,group-D-chungcheong,홍익대학교 (세종캠퍼스),,수능(수능우수자전형),다,학과단위,AI기계융합공학과,15,15,없음,N,2026,121.3,67,9.9,25,"2026 어디가 공식 70%컷 (환산 121.3, 백분위 67, 경쟁률 9.9, 충원 25)",확정
+D5404,R0961,group-D-chungcheong,홍익대학교 (세종캠퍼스),,수능(수능우수자전형),다,학과단위,건축공학부,17,17,없음,N,2026,123,71,8,27,"2026 어디가 공식 70%컷 (환산 123, 백분위 71, 경쟁률 8, 충원 27)",확정
+D5405,R0961,group-D-chungcheong,홍익대학교 (세종캠퍼스),,수능(수능우수자전형),다,학과단위,게임학부 게임소프트웨어전공(공학계),11,11,없음,N,2026,121.4,66,12.1,18,"2026 어디가 공식 70%컷 (환산 121.4, 백분위 66, 경쟁률 12.1, 충원 18)",확정
+D5406,R0961,group-D-chungcheong,홍익대학교 (세종캠퍼스),,수능(수능우수자전형),다,학과단위,나노반도체공학과,14,14,없음,N,2026,121.5,69,8.5,25,"2026 어디가 공식 70%컷 (환산 121.5, 백분위 69, 경쟁률 8.5, 충원 25)",확정
+D5407,R0961,group-D-chungcheong,홍익대학교 (세종캠퍼스),,수능(수능우수자전형),다,학과단위,바이오화학융합공학과,14,14,없음,N,2026,121.2,71,13.2,35,"2026 어디가 공식 70%컷 (환산 121.2, 백분위 71, 경쟁률 13.2, 충원 35)",확정
+D5408,R0961,group-D-chungcheong,홍익대학교 (세종캠퍼스),,수능(수능우수자전형),다,학과단위,소프트웨어융합학과,20,20,없음,N,2026,121.2,70,7.7,30,"2026 어디가 공식 70%컷 (환산 121.2, 백분위 70, 경쟁률 7.7, 충원 30)",확정
+D5409,R0961,group-D-chungcheong,홍익대학교 (세종캠퍼스),,수능(수능우수자전형),다,학과단위,전자전기융합공학과,17,17,없음,N,2026,121.2,73,7.5,41,"2026 어디가 공식 70%컷 (환산 121.2, 백분위 73, 경쟁률 7.5, 충원 41)",확정
+D5410,R0961,group-D-chungcheong,홍익대학교 (세종캠퍼스),,수능(수능우수자전형),다,학과단위,조선해양모빌리티공학과,11,11,없음,N,2026,120.3,75,9.6,24,"2026 어디가 공식 70%컷 (환산 120.3, 백분위 75, 경쟁률 9.6, 충원 24)",확정
+D5411,R0962,group-D-chungcheong,홍익대학교 (세종캠퍼스),,수능(수능우수자전형),가,학과단위,게임학부 게임그래픽디자인전공(미술계),13,13,2단계 수능60%+서류40%,N,2026,108.6,35,2.9,,"2026 어디가 공식 70%컷 (환산 108.6, 백분위 35, 경쟁률 2.9)",확정
+D5412,R0962,group-D-chungcheong,홍익대학교 (세종캠퍼스),,수능(수능우수자전형),가,학과단위,디자인컨버전스학부,44,44,2단계 수능60%+서류40%,N,2026,126.2,57,4,20,"2026 어디가 공식 70%컷 (환산 126.2, 백분위 57, 경쟁률 4, 충원 20)",확정
+D5413,R0962,group-D-chungcheong,홍익대학교 (세종캠퍼스),,수능(수능우수자전형),가,학과단위,영상ㆍ애니메이션학부,24,24,2단계 수능60%+서류40%,N,2026,114,61,2.8,3,"2026 어디가 공식 70%컷 (환산 114, 백분위 61, 경쟁률 2.8, 충원 3)",확정
+D5414,R0963,group-D-chungcheong,한국교원대학교,,수능위주(수능성적우수자 일반전형),가,학과단위,교육학과,2,2,없음,N,2026,,,9,1,미확인,입결미확인
+D5415,R0963,group-D-chungcheong,한국교원대학교,,수능위주(수능성적우수자 일반전형),가,학과단위,유아교육과,5,5,없음,N,2026,343.15,85,5.2,4,"2026 어디가 공식 70%컷 (환산 343.15, 백분위 85, 경쟁률 5.2, 충원 4)",확정
+D5416,R0964,group-D-chungcheong,한국교원대학교,,수능위주(수능성적우수자 일반전형),가,학과단위,초등교육과,33,33,없음,N,2026,365.55,87,6.51,33,"2026 어디가 공식 70%컷 (환산 365.55, 백분위 87, 경쟁률 6.51, 충원 33)",확정
+D5417,R0963,group-D-chungcheong,한국교원대학교,,수능위주(수능성적우수자 일반전형),가,학과단위,특수교육과,2,2,없음,N,2026,341.85,81,9,3,"2026 어디가 공식 70%컷 (환산 341.85, 백분위 81, 경쟁률 9, 충원 3)",확정
+D5418,R0965,group-D-chungcheong,한국교원대학교,,수능위주(수능성적우수자 일반전형),가,학과단위,국어교육과,10,10,없음,N,2026,359.9,86,4.2,,"2026 어디가 공식 70%컷 (환산 359.9, 백분위 86, 경쟁률 4.2)",확정
+D5419,R0965,group-D-chungcheong,한국교원대학교,,수능위주(수능성적우수자 일반전형),가,학과단위,독어교육과,2,2,없음,N,2026,,,7,1,미확인,입결미확인
+D5420,R0965,group-D-chungcheong,한국교원대학교,,수능위주(수능성적우수자 일반전형),가,학과단위,불어교육과,2,2,없음,N,2026,,,10,3,미확인,입결미확인
+D5421,R0966,group-D-chungcheong,한국교원대학교,,수능위주(수능성적우수자 일반전형),가,학과단위,영어교육과,6,6,없음,N,2026,353.9,85,5,3,"2026 어디가 공식 70%컷 (환산 353.9, 백분위 85, 경쟁률 5, 충원 3)",확정
+D5422,R0965,group-D-chungcheong,한국교원대학교,,수능위주(수능성적우수자 일반전형),가,학과단위,윤리교육과,6,6,없음,N,2026,354.6,90,4,6,"2026 어디가 공식 70%컷 (환산 354.6, 백분위 90, 경쟁률 4, 충원 6)",확정
+D5423,R0965,group-D-chungcheong,한국교원대학교,,수능위주(수능성적우수자 일반전형),가,학과단위,역사교육과,6,6,없음,N,2026,348.4,84,4.33,9,"2026 어디가 공식 70%컷 (환산 348.4, 백분위 84, 경쟁률 4.33, 충원 9)",확정
+D5424,R0965,group-D-chungcheong,한국교원대학교,,수능위주(수능성적우수자 일반전형),가,학과단위,일반사회교육과,6,6,없음,N,2026,358.2,88,4.71,,"2026 어디가 공식 70%컷 (환산 358.2, 백분위 88, 경쟁률 4.71)",확정
+D5425,R0965,group-D-chungcheong,한국교원대학교,,수능위주(수능성적우수자 일반전형),가,학과단위,지리교육과,5,5,없음,N,2026,350.6,83,5.8,6,"2026 어디가 공식 70%컷 (환산 350.6, 백분위 83, 경쟁률 5.8, 충원 6)",확정
+D5426,R0965,group-D-chungcheong,한국교원대학교,,수능위주(수능성적우수자 일반전형),가,학과단위,중국어교육과,2,2,없음,N,2026,352.8,85,6,,"2026 어디가 공식 70%컷 (환산 352.8, 백분위 85, 경쟁률 6)",확정
+D5427,R0967,group-D-chungcheong,한국교원대학교,,수능위주(수능성적우수자 일반전형),가,학과단위,가정교육과,5,5,없음,N,2026,345.1,85,3.82,7,"2026 어디가 공식 70%컷 (환산 345.1, 백분위 85, 경쟁률 3.82, 충원 7)",확정
+D5428,R0968,group-D-chungcheong,한국교원대학교,,수능위주(수능성적우수자 일반전형),가,학과단위,기술교육과,6,6,없음,N,2026,366.11,85,3.83,1,"2026 어디가 공식 70%컷 (환산 366.11, 백분위 85, 경쟁률 3.83, 충원 1)",확정
+D5429,R0969,group-D-chungcheong,한국교원대학교,,수능위주(수능성적우수자 일반전형),가,학과단위,물리교육과,6,6,없음,N,2026,360.13,84,3.67,3,"2026 어디가 공식 70%컷 (환산 360.13, 백분위 84, 경쟁률 3.67, 충원 3)",확정
+D5430,R0969,group-D-chungcheong,한국교원대학교,,수능위주(수능성적우수자 일반전형),가,학과단위,생물교육과,6,6,없음,N,2026,367.3,88,3.71,4,"2026 어디가 공식 70%컷 (환산 367.3, 백분위 88, 경쟁률 3.71, 충원 4)",확정
+D5431,R0968,group-D-chungcheong,한국교원대학교,,수능위주(수능성적우수자 일반전형),가,학과단위,수학교육과,6,6,없음,N,2026,382.98,89,4.33,4,"2026 어디가 공식 70%컷 (환산 382.98, 백분위 89, 경쟁률 4.33, 충원 4)",확정
+D5432,R0969,group-D-chungcheong,한국교원대학교,,수능위주(수능성적우수자 일반전형),가,학과단위,지구과학교육과,5,5,없음,N,2026,369.31,86,3.83,3,"2026 어디가 공식 70%컷 (환산 369.31, 백분위 86, 경쟁률 3.83, 충원 3)",확정
+D5433,R0968,group-D-chungcheong,한국교원대학교,,수능위주(수능성적우수자 일반전형),가,학과단위,컴퓨터교육과,6,6,없음,N,2026,373.66,90,4.8,,"2026 어디가 공식 70%컷 (환산 373.66, 백분위 90, 경쟁률 4.8)",확정
+D5434,R0969,group-D-chungcheong,한국교원대학교,,수능위주(수능성적우수자 일반전형),가,학과단위,화학교육과,6,6,없음,N,2026,354.9,84,4.14,6,"2026 어디가 공식 70%컷 (환산 354.9, 백분위 84, 경쟁률 4.14, 충원 6)",확정
+D5435,R0968,group-D-chungcheong,한국교원대학교,,수능위주(수능성적우수자 일반전형),가,학과단위,환경교육과,5,5,없음,N,2026,361.37,84,5,2,"2026 어디가 공식 70%컷 (환산 361.37, 백분위 84, 경쟁률 5, 충원 2)",확정
+D5436,R0973,group-E-jeolla-gangwon-jeju,국립군산대학교,,수능(일반전형),가,학과단위,미술학과,0,0,없음,Y,2026,,,5.5,3,미확인,입결미확인
+D5437,R0973,group-E-jeolla-gangwon-jeju,국립군산대학교,,수능(일반전형),가,학과단위,산업디자인학과,0,0,없음,Y,2026,,,11,3,미확인,입결미확인
+D5438,R0970,group-E-jeolla-gangwon-jeju,국립군산대학교,,수능(일반전형),다,학과단위,경영학과,1,1,없음,N,2026,646.5,53,6,5,"2026 어디가 공식 70%컷 (환산 646.5, 백분위 53, 경쟁률 6, 충원 5)",확정
+D5439,R0970,group-E-jeolla-gangwon-jeju,국립군산대학교,,수능(일반전형),다,학과단위,국어국문학과,1,1,없음,N,2026,657,58,8,2,"2026 어디가 공식 70%컷 (환산 657, 백분위 58, 경쟁률 8, 충원 2)",확정
+D5440,R0970,group-E-jeolla-gangwon-jeju,국립군산대학교,,수능(일반전형),다,학과단위,국제물류학과,1,1,없음,N,2026,640,53,8.17,,"2026 어디가 공식 70%컷 (환산 640, 백분위 53, 경쟁률 8.17)",확정
+D5441,R0970,group-E-jeolla-gangwon-jeju,국립군산대학교,,수능(일반전형),다,학과단위,금융부동산경제학과,1,1,없음,N,2026,639.5,50,6.4,6,"2026 어디가 공식 70%컷 (환산 639.5, 백분위 50, 경쟁률 6.4, 충원 6)",확정
+D5442,R0970,group-E-jeolla-gangwon-jeju,국립군산대학교,,수능(일반전형),다,학과단위,무역학과,1,1,없음,N,2026,633.5,49,4.25,4,"2026 어디가 공식 70%컷 (환산 633.5, 백분위 49, 경쟁률 4.25, 충원 4)",확정
+D5443,R0970,group-E-jeolla-gangwon-jeju,국립군산대학교,,수능(일반전형),다,학과단위,미디어문화학과,1,1,없음,N,2026,696.5,64,7.75,2,"2026 어디가 공식 70%컷 (환산 696.5, 백분위 64, 경쟁률 7.75, 충원 2)",확정
+D5444,R0970,group-E-jeolla-gangwon-jeju,국립군산대학교,,수능(일반전형),다,학과단위,법경찰학과,1,1,없음,N,2026,690,59,4.3,9,"2026 어디가 공식 70%컷 (환산 690, 백분위 59, 경쟁률 4.3, 충원 9)",확정
+D5445,R0970,group-E-jeolla-gangwon-jeju,국립군산대학교,,수능(일반전형),다,학과단위,사회복지학과,1,1,없음,N,2026,,,9,,미확인,입결미확인
+D5446,R0970,group-E-jeolla-gangwon-jeju,국립군산대학교,,수능(일반전형),다,학과단위,상담심리학과,1,1,없음,N,,,,,,미확인,입결미확인
+D5447,R0970,group-E-jeolla-gangwon-jeju,국립군산대학교,,수능(일반전형),다,학과단위,아동학과,1,1,없음,N,2026,625,47,9.8,3,"2026 어디가 공식 70%컷 (환산 625, 백분위 47, 경쟁률 9.8, 충원 3)",확정
+D5448,R0970,group-E-jeolla-gangwon-jeju,국립군산대학교,,수능(일반전형),다,학과단위,역사학과,1,1,없음,N,2026,,,10.5,2,미확인,입결미확인
+D5449,R0970,group-E-jeolla-gangwon-jeju,국립군산대학교,,수능(일반전형),다,학과단위,영어영문학과,1,1,없음,N,2026,549,44,3.33,7,"2026 어디가 공식 70%컷 (환산 549, 백분위 44, 경쟁률 3.33, 충원 7)",확정
+D5450,R0970,group-E-jeolla-gangwon-jeju,국립군산대학교,,수능(일반전형),다,학과단위,일어일문학과,1,1,없음,N,2026,,,13,,미확인,입결미확인
+D5451,R0970,group-E-jeolla-gangwon-jeju,국립군산대학교,,수능(일반전형),다,학과단위,중어중문학과,1,1,없음,N,2026,626,46,10.43,3,"2026 어디가 공식 70%컷 (환산 626, 백분위 46, 경쟁률 10.43, 충원 3)",확정
+D5452,R0970,group-E-jeolla-gangwon-jeju,국립군산대학교,,수능(일반전형),다,학과단위,철학과,1,1,없음,N,2026,,71,4,4,"2026 어디가 공식 70%컷 (백분위 71, 경쟁률 4, 충원 4) 2026 환산 698점(2027 환산척도 상이로 백분위 70%컷 기준 적용)",확정
+D5453,R0970,group-E-jeolla-gangwon-jeju,국립군산대학교,,수능(일반전형),다,학과단위,행정학과,1,1,없음,N,2026,690,59,4.3,9,"2026 어디가 공식 70%컷 (환산 690, 백분위 59, 경쟁률 4.3, 충원 9)",확정
+D5454,R0970,group-E-jeolla-gangwon-jeju,국립군산대학교,,수능(일반전형),다,학과단위,회계학부,1,1,없음,N,2026,678.5,54,5.88,8,"2026 어디가 공식 70%컷 (환산 678.5, 백분위 54, 경쟁률 5.88, 충원 8)",확정
+D5455,R0971,group-E-jeolla-gangwon-jeju,국립군산대학교,,수능(일반전형),다,학과단위,간호학과,1,1,없음,N,2026,799.5,73,11.25,3,"2026 어디가 공식 70%컷 (환산 799.5, 백분위 73, 경쟁률 11.25, 충원 3)",확정
+D5456,R0971,group-E-jeolla-gangwon-jeju,국립군산대학교,,수능(일반전형),다,학과단위,바이오헬스학과,1,1,없음,N,2026,617.45,45,3.63,15,"2026 어디가 공식 70%컷 (환산 617.45, 백분위 45, 경쟁률 3.63, 충원 15)",확정
+D5457,R0971,group-E-jeolla-gangwon-jeju,국립군산대학교,,수능(일반전형),다,학과단위,생명과학과,1,1,없음,N,2026,635.2,54,6.33,4,"2026 어디가 공식 70%컷 (환산 635.2, 백분위 54, 경쟁률 6.33, 충원 4)",확정
+D5458,R0971,group-E-jeolla-gangwon-jeju,국립군산대학교,,수능(일반전형),다,학과단위,수산생명의학과,1,1,없음,N,2026,641,51,4.5,3,"2026 어디가 공식 70%컷 (환산 641, 백분위 51, 경쟁률 4.5, 충원 3)",확정
+D5459,R0971,group-E-jeolla-gangwon-jeju,국립군산대학교,,수능(일반전형),다,학과단위,수학과,1,1,없음,N,2026,652.05,53,6.63,2,"2026 어디가 공식 70%컷 (환산 652.05, 백분위 53, 경쟁률 6.63, 충원 2)",확정
+D5460,R0971,group-E-jeolla-gangwon-jeju,국립군산대학교,,수능(일반전형),다,학과단위,식품영양학과,1,1,없음,N,2026,651.5,61,5,6,"2026 어디가 공식 70%컷 (환산 651.5, 백분위 61, 경쟁률 5, 충원 6)",확정
+D5461,R0971,group-E-jeolla-gangwon-jeju,국립군산대학교,,수능(일반전형),다,학과단위,의류학과,1,1,없음,N,2026,670,58,7.33,2,"2026 어디가 공식 70%컷 (환산 670, 백분위 58, 경쟁률 7.33, 충원 2)",확정
+D5462,R0972,group-E-jeolla-gangwon-jeju,국립군산대학교,,수능(일반전형),다,학과단위,자율전공학부,1,1,없음,N,2026,667.5,56,5.16,18,"2026 어디가 공식 70%컷 (환산 667.5, 백분위 56, 경쟁률 5.16, 충원 18)",확정
+D5463,R0971,group-E-jeolla-gangwon-jeju,국립군산대학교,,수능(일반전형),다,학과단위,첨단과학기술학부,1,1,없음,N,2026,623.75,46,4.8,6,"2026 어디가 공식 70%컷 (환산 623.75, 백분위 46, 경쟁률 4.8, 충원 6)",확정
+D5464,R0970,group-E-jeolla-gangwon-jeju,국립군산대학교,,수능(일반전형),다,학과단위,해양경찰학과,1,1,없음,N,2026,,,6,,미확인,입결미확인
+D5465,R0971,group-E-jeolla-gangwon-jeju,국립군산대학교,,수능(일반전형),다,학과단위,해양생명과학과,1,1,없음,N,2026,601.5,43,3.25,4,"2026 어디가 공식 70%컷 (환산 601.5, 백분위 43, 경쟁률 3.25, 충원 4)",확정
+D5466,R0971,group-E-jeolla-gangwon-jeju,국립군산대학교,,수능(일반전형),다,학과단위,해양생물자원학과,1,1,없음,N,2026,603.03,43,4.75,2,"2026 어디가 공식 70%컷 (환산 603.03, 백분위 43, 경쟁률 4.75, 충원 2)",확정
+D5467,R0971,group-E-jeolla-gangwon-jeju,국립군산대학교,,수능(일반전형),다,학과단위,해양수산공공인재학과,1,1,없음,N,2026,657.1,53,4.33,3,"2026 어디가 공식 70%컷 (환산 657.1, 백분위 53, 경쟁률 4.33, 충원 3)",확정
+D5468,R0971,group-E-jeolla-gangwon-jeju,국립군산대학교,,수능(일반전형),다,학과단위,AI융합계열,1,1,없음,N,2026,603.58,45,3.11,44,"2026 어디가 공식 70%컷 (환산 603.58, 백분위 45, 경쟁률 3.11, 충원 44)",확정
+D5469,R0971,group-E-jeolla-gangwon-jeju,국립군산대학교,,수능(일반전형),다,학과단위,건축공학과,1,1,없음,N,2026,676.08,60,4.25,3,"2026 어디가 공식 70%컷 (환산 676.08, 백분위 60, 경쟁률 4.25, 충원 3)",확정
+D5470,R0971,group-E-jeolla-gangwon-jeju,국립군산대학교,,수능(일반전형),다,학과단위,공간디자인융합기술학과,1,1,없음,N,2026,667.5,60,6.5,2,"2026 어디가 공식 70%컷 (환산 667.5, 백분위 60, 경쟁률 6.5, 충원 2)",확정
+D5471,R0971,group-E-jeolla-gangwon-jeju,국립군산대학교,,수능(일반전형),다,학과단위,기계공학부,1,1,없음,N,2026,661.75,54,4.17,12,"2026 어디가 공식 70%컷 (환산 661.75, 백분위 54, 경쟁률 4.17, 충원 12)",확정
+D5472,R0971,group-E-jeolla-gangwon-jeju,국립군산대학교,,수능(일반전형),다,학과단위,기관공학과,1,1,없음,N,2026,,,4,,미확인,입결미확인
+D5473,R0971,group-E-jeolla-gangwon-jeju,국립군산대학교,,수능(일반전형),다,학과단위,스마트시티학과,1,1,없음,N,2026,617.45,45,3.63,15,"2026 어디가 공식 70%컷 (환산 617.45, 백분위 45, 경쟁률 3.63, 충원 15)",확정
+D5474,R0971,group-E-jeolla-gangwon-jeju,국립군산대학교,,수능(일반전형),다,학과단위,스마트오션모빌리티공학과,1,1,없음,N,2026,617.45,45,3.63,15,"2026 어디가 공식 70%컷 (환산 617.45, 백분위 45, 경쟁률 3.63, 충원 15)",확정
+D5475,R0971,group-E-jeolla-gangwon-jeju,국립군산대학교,,수능(일반전형),다,학과단위,식품생명공학과,1,1,없음,N,2026,625,46,5.5,5,"2026 어디가 공식 70%컷 (환산 625, 백분위 46, 경쟁률 5.5, 충원 5)",확정
+D5476,R0971,group-E-jeolla-gangwon-jeju,국립군산대학교,,수능(일반전형),다,학과단위,신소재공학과,1,1,없음,N,2026,643.88,50,3.5,4,"2026 어디가 공식 70%컷 (환산 643.88, 백분위 50, 경쟁률 3.5, 충원 4)",확정
+D5477,R0971,group-E-jeolla-gangwon-jeju,국립군산대학교,,수능(일반전형),다,학과단위,이차전지·에너지학과,1,1,없음,N,2026,617.45,45,3.63,15,"2026 어디가 공식 70%컷 (환산 617.45, 백분위 45, 경쟁률 3.63, 충원 15)",확정
+D5478,R0971,group-E-jeolla-gangwon-jeju,국립군산대학교,,수능(일반전형),다,학과단위,전기공학과,1,1,없음,N,2026,713.78,58,6.33,7,"2026 어디가 공식 70%컷 (환산 713.78, 백분위 58, 경쟁률 6.33, 충원 7)",확정
+D5479,R0971,group-E-jeolla-gangwon-jeju,국립군산대학교,,수능(일반전형),다,학과단위,전자공학과,1,1,없음,N,2026,704,59,7.25,3,"2026 어디가 공식 70%컷 (환산 704, 백분위 59, 경쟁률 7.25, 충원 3)",확정
+D5480,R0971,group-E-jeolla-gangwon-jeju,국립군산대학교,,수능(일반전형),다,학과단위,토목공학과,1,1,없음,N,2026,648,52,5.57,4,"2026 어디가 공식 70%컷 (환산 648, 백분위 52, 경쟁률 5.57, 충원 4)",확정
+D5481,R0971,group-E-jeolla-gangwon-jeju,국립군산대학교,,수능(일반전형),다,학과단위,해양건설공학과,1,1,없음,N,2026,620,46,5,1,"2026 어디가 공식 70%컷 (환산 620, 백분위 46, 경쟁률 5, 충원 1)",확정
+D5482,R0971,group-E-jeolla-gangwon-jeju,국립군산대학교,,수능(일반전형),다,학과단위,화학공학과,1,1,없음,N,2026,654.35,53,6.5,8,"2026 어디가 공식 70%컷 (환산 654.35, 백분위 53, 경쟁률 6.5, 충원 8)",확정
+D5483,R0971,group-E-jeolla-gangwon-jeju,국립군산대학교,,수능(일반전형),다,학과단위,환경공학과,1,1,없음,N,2026,620.5,53,6,1,"2026 어디가 공식 70%컷 (환산 620.5, 백분위 53, 경쟁률 6, 충원 1)",확정
+D5484,R0974,group-G-seoul-remaining,서울교육대학교,,수능위주(일반전형),나,학과단위,초등교육학과,108,108,"1단계 수능100%(1.5배수), 2단계 80%+면접20%",N,2026,,,3.05,42,미확인,입결미확인
+D5485,R0975,group-C-capital,경인교육대학교,,수능(일반학생전형),나,학과단위,초등교육과,172,172,없음,N,2026,880,84,3,48,"2026 어디가 공식 70%컷 (환산 880, 백분위 84, 경쟁률 3, 충원 48)",확정
+D5486,R0976,group-C-capital,경인교육대학교,,수능(저소득층학생전형),나,학과단위,초등교육과(저소득층),7,7,없음,N,2026,798.75,78,5.7,1,"2026 어디가 공식 70%컷 (환산 798.75, 백분위 78, 경쟁률 5.7, 충원 1)",확정
+D5487,R0977,group-E-jeolla-gangwon-jeju,춘천교육대학교,,수능(일반학생),나,학과단위,초등교육학과,120,120,없음,N,2026,,,4.74,36,미확인,입결미확인
+D5488,R0978,group-D-chungcheong,청주교육대학교,,수능(일반전형),나,학과단위,초등교육학과,68,68,없음,N,2026,,70,3.78,4,"2026 어디가 공식 70%컷 (백분위 70, 경쟁률 3.78, 충원 4) 2026 환산 544점(2027 환산척도 상이로 백분위 70%컷 기준 적용)",확정
+D5489,R0979,group-D-chungcheong,청주교육대학교,,수능(농어촌학생전형),나,학과단위,초등교육학과(농어촌),0,0,일괄 수능90.9%+면접9.1%,Y,2026,528,76,5.5,1,"2026 어디가 공식 70%컷 (환산 528, 백분위 76, 경쟁률 5.5, 충원 1)",확정
+D5490,R0980,group-D-chungcheong,공주교육대학교,,수능(일반학생),나,학과단위,초등교육과,159,159,"1단계 2배수 수능100%, 2단계 90.9%+면접9.1%",N,2026,338.88,75,5.16,23,"2026 어디가 공식 70%컷 (환산 338.88, 백분위 75, 경쟁률 5.16, 충원 23)",확정
+D5491,R0980,group-D-chungcheong,공주교육대학교,,수능(만학도),나,학과단위,초등교육과(만학도),5,5,"1단계 2배수 수능100%, 2단계 90.9%+면접9.1%",N,,,,,,미확인,입결미확인
+D5492,R0981,group-E-jeolla-gangwon-jeju,전주교육대학교,,수능(일반학생),나,학과단위,초등교육과,79,79,"1단계 2배수 수능100%, 2단계 90%+면접10%",N,2026,,,3.74,,미확인,입결미확인
+D5493,R0982,group-E-jeolla-gangwon-jeju,광주교육대학교,,수능위주(일반전형),나,학과단위,초등교육과,53,53,없음,N,2026,,,4.96,,미확인,입결미확인
+D5494,R0982,group-E-jeolla-gangwon-jeju,광주교육대학교,,수능위주(만학도전형),나,학과단위,초등교육과(만학도),10,10,없음,N,,,,,,미확인,입결미확인
+D5495,R0983,group-F-gyeongsang,대구교육대학교,,수능위주(일반전형),나,학과단위,초등교육과,56,56,일괄 수능80%+면접20%·출결감점,N,2026,,,4.23,,미확인,입결미확인
+D5496,R0983,group-F-gyeongsang,대구교육대학교,,수능위주(사회배려자 특별전형),나,학과단위,초등교육과(사회배려자),6,6,일괄 수능80%+면접20%·출결감점,N,2026,,,5,,미확인,입결미확인
+D5497,R0984,group-F-gyeongsang,진주교육대학교,,수능(일반학생),나,학과단위,초등교육과,102,102,없음,N,2026,653,78,4.07,27,"2026 어디가 공식 70%컷 (환산 653, 백분위 78, 경쟁률 4.07, 충원 27)",확정
+D5498,R0985,group-F-gyeongsang,울산과학기술원,UNIST,수능우수자전형,군외,학과단위,미래인재학부,10,10,없음,N,,,,,,미확인,입결미확인
+D5499,R0985,group-F-gyeongsang,울산과학기술원,UNIST,수능우수자전형,군외,학과단위,반도체공학과,5,5,없음,N,,,,,,미확인,입결미확인
+D5500,R0986,group-F-gyeongsang,대구경북과학기술원,DGIST,수능우수자전형,군외,학과단위,기초학부,5,5,없음,N,2026,,,139.4,,미확인,입결미확인
+D5501,R0986,group-F-gyeongsang,대구경북과학기술원,DGIST,수능우수자전형,군외,학과단위,반도체공학과,3,3,없음,N,2026,,,89,,미확인,입결미확인
+D5502,R0987,group-E-jeolla-gangwon-jeju,한국에너지공과대학교,KENTECH,수능우수자전형,군외,학과단위,에너지공학부,10,10,없음,N,2026,393.13,,46.8,,"2026 KENTECH 공식 입결 (환산 393.13, 경쟁률 46.8)",확정

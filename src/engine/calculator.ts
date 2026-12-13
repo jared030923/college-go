@@ -469,7 +469,32 @@ export function evaluateSingleFormula(
       );
     }
 
-    if (spec.selectionMode === 'topN' && spec.topNCount && spec.topNWeights) {
+    if (spec.avgGradeTable && Object.keys(spec.avgGradeTable).length > 0) {
+      const inqGradeVal =
+        spec.inquiryCount === 1
+          ? Math.min(score.inquiry1.grade, score.inquiry2.grade)
+          : (score.inquiry1.grade + score.inquiry2.grade) / 2;
+      const avgGrade = clamp(
+        (score.korean.grade + score.math.grade + score.english.grade + inqGradeVal) / 4,
+        1,
+        9
+      );
+      const lo = Math.floor(avgGrade);
+      const hi = Math.ceil(avgGrade);
+      const ptsLo = spec.avgGradeTable[lo] ?? 0;
+      const ptsHi = spec.avgGradeTable[hi] ?? ptsLo;
+      const pts = round2(ptsLo + (ptsHi - ptsLo) * (avgGrade - lo));
+      breakdown.push({
+        area: '4영역 평균등급 환산',
+        rawInput: `국${score.korean.grade}·수${score.math.grade}·영${score.english.grade}·탐${inqGradeVal} (평균 ${round2(avgGrade)}등급)`,
+        convertedValue: round2(avgGrade),
+        weightLabel: '평균등급 득점표',
+        contribution: pts,
+      });
+      appliedRulesSummary.push(
+        `4개 영역 평균등급(${round2(avgGrade)}등급) 득점표 환산 (${spec.scale}점 만점)`
+      );
+    } else if (spec.selectionMode === 'topN' && spec.topNCount && spec.topNWeights) {
       if (spec.topNPool === 'kme') {
         const engPts =
           spec.englishScoring.pointsByGrade[clamp(score.english.grade, 1, 9)] ?? 0;
@@ -618,10 +643,11 @@ export function evaluateSingleFormula(
     }
   }
 
-  // English scoring (if not already applied inside topN)
+  // English scoring (if not already applied inside topN or avgGradeTable)
   const engAlreadyHandled =
-    spec.selectionMode === 'topN' &&
-    (spec.topNPool === 'kme' || spec.englishScoring.mode === 'ratio');
+    Boolean(spec.avgGradeTable && Object.keys(spec.avgGradeTable).length > 0) ||
+    (spec.selectionMode === 'topN' &&
+      (spec.topNPool === 'kme' || spec.englishScoring.mode === 'ratio'));
   if (!engAlreadyHandled) {
     const engRaw = getGradeTableDelta(spec.englishScoring, score.english.grade);
     if (spec.englishScoring.mode === 'ratio') {

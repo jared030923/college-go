@@ -125,6 +125,8 @@ export interface SingleFormulaSpec {
   selectionMode?: 'fixed' | 'topN';
   /** topN 후보 풀: 'all'(전체), 'kme'(국·수·영 중 상위 N + 탐구 고정 비중) */
   topNPool?: 'all' | 'kme';
+  /** 4개 영역 평균등급 득점표 (예: 경동대 R0557) */
+  avgGradeTable?: Record<number, number>;
   topNCount?: number;
   topNWeights?: number[]; // 상위 N개에 순서대로 부여할 가중치 (예: [40, 35, 25])
   koreanMetric: AreaMetric;

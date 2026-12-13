@@ -774,4 +774,58 @@ describe('csvAdapter and nationwide dataset validation', () => {
     expect(cwnPred.mode).toBe('precise');
     expect(cwnPred.cutShift2026To2027).toBeNull();
   });
+
+  it('supports KD R0557 avgGradeTable, Hongik 200-scale rawWeighted, Batch 1-G, and all 168 4-year universities', () => {
+    const formulaMap = new Map(DEFAULT_DATASET.formulas.map((f) => [f.id, f]));
+    const univMap = new Map(DEFAULT_DATASET.universities.map((u) => [u.id, u]));
+    const report = validateDataset(DEFAULT_DATASET);
+
+    expect(report.valid).toBe(true);
+    expect(report.stats.universities).toBe(168);
+    expect(report.stats.departments).toBeGreaterThanOrEqual(5500);
+    expect(report.stats.preciseReadyCount).toBeGreaterThanOrEqual(3200);
+    expect(report.stats.preciseReadyCount + report.stats.percentileApproxCount).toBeGreaterThanOrEqual(4000);
+
+    // 1. 경동대 양주 (R0557) avgGradeTable + restored precise cutlines
+    const kdFormula = formulaMap.get('R0557')!;
+    expect(kdFormula.kind).toBe('single');
+    if (kdFormula.kind === 'single') {
+      expect(kdFormula.spec.avgGradeTable?.[1]).toBe(700);
+      expect(kdFormula.spec.avgGradeTable?.[9]).toBe(630);
+    }
+    const kdDept = DEFAULT_DATASET.departments.find((d) => d.formulaId === 'R0557' && d.prevYear?.cut70Score !== undefined)!;
+    const kdPred = predictDepartment(midBal, kdDept, univMap.get(kdDept.universityId)!, kdFormula, DEFAULT_EXAM_STATS, DEFAULT_DATASET.conversionTables);
+    expect(kdPred.mode).toBe('precise');
+    expect(kdPred.breakdown.some((b) => b.area === '4영역 평균등급 환산')).toBe(true);
+
+    // 2. 홍익대(서울·세종) 200-scale: English contributes 15% of 100 (<=15pt), not 30pt
+    const hiSejongArt = formulaMap.get('R0962')!;
+    expect(hiSejongArt.kind).toBe('bestOf');
+    if (hiSejongArt.kind === 'bestOf') {
+      expect(hiSejongArt.variants.length).toBe(3);
+    }
+    const hiSejongNatOut = calculateUniversityScore(topNat, formulaMap.get('R0961')!, undefined, DEFAULT_EXAM_STATS, DEFAULT_DATASET.conversionTables);
+    expect(hiSejongNatOut.totalScore).toBeGreaterThan(130);
+    expect(hiSejongNatOut.totalScore).toBeLessThan(150);
+
+    // 3. 16 newly added universities present & scoring cleanly (Sejong campuses, KNUE, Kunsan, 9 Edu univs, UNIST/DGIST/KENTECH)
+    const newIds = [
+      'korea-sejong', 'hongik-sejong', 'knue', 'kunsan',
+      'snue', 'ginue', 'cnue', 'cjue', 'gnue', 'jnue', 'gjue', 'dnue', 'jinjue',
+      'unist', 'dgist', 'kentech',
+    ];
+    for (const uid of newIds) {
+      expect(univMap.has(uid)).toBe(true);
+      expect(DEFAULT_DATASET.departments.some((d) => d.universityId === uid)).toBe(true);
+    }
+
+    // KENTECH (에너지공학부, 2026 cut 393.13) precise prediction & eligibility guard
+    const kentechDept = DEFAULT_DATASET.departments.find((d) => d.universityId === 'kentech')!;
+    const kentechPred = predictDepartment(topNat, kentechDept, univMap.get('kentech')!, formulaMap.get(kentechDept.formulaId!)!, DEFAULT_EXAM_STATS, DEFAULT_DATASET.conversionTables);
+    expect(kentechPred.mode).toBe('precise');
+    expect(kentechPred.cut70Score).toBe(393.13);
+    const unistDept = DEFAULT_DATASET.departments.find((d) => d.universityId === 'unist')!;
+    const unistHumOut = calculateUniversityScore(upperHum, formulaMap.get(unistDept.formulaId!)!, undefined, DEFAULT_EXAM_STATS, DEFAULT_DATASET.conversionTables);
+    expect(unistHumOut.eligible).toBe(false);
+  });
 });

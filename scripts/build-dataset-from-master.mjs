@@ -92,6 +92,8 @@ const UNIV_REGION_MAP = {
   '충남대학교': '충청',
   '충북대학교': '충청',
   '한국교원대학교': '충청',
+  '청주교육대학교': '충청',
+  '공주교육대학교': '충청',
   '한국교통대학교': '충청',
   '한국과학기술원': '충청',
   '한국기술교육대학교': '충청',
@@ -113,7 +115,9 @@ const UNIV_REGION_MAP = {
   '광주여자대학교': '호남',
   '국립목포해양대학교': '호남',
   '국립순천대학교': '호남',
+  '국립군산대학교': '호남',
   '군산대학교': '호남',
+  '한국에너지공과대학교': '호남',
   '남부대학교': '호남',
   '동신대학교': '호남',
   '목포가톨릭대학교': '호남',
@@ -185,6 +189,7 @@ const UNIV_REGION_MAP = {
   '대구교육대학교': '영남',
   '부산교육대학교': '영남',
   '울산과학기술원': '영남',
+  '대구경북과학기술원': '영남',
 };
 
 function inferRegionFromGroup(groupCode, displayName) {
@@ -220,6 +225,9 @@ function resolveUniversityKey(rawName, campus, groupCode) {
   if (rawName === '고려대학교' && c.includes('세종')) {
     return { id: 'korea-sejong', name: '고려대학교 (세종캠퍼스)', region: '충청', shortName: '고려대(세종)' };
   }
+  if (rawName === '고려대학교 (세종캠퍼스)' || rawName === '고려대학교(세종)') {
+    return { id: 'korea-sejong', name: '고려대학교 (세종캠퍼스)', region: '충청', shortName: '고려대(세종)' };
+  }
   if (rawName === '건국대학교' && (c.includes('글로컬') || groupCode === 'group-D-chungcheong')) {
     return { id: 'konkuk-glocal', name: '건국대학교 (글로컬캠퍼스)', region: '충청', shortName: '건국대(글로컬)' };
   }
@@ -232,9 +240,25 @@ function resolveUniversityKey(rawName, campus, groupCode) {
   if (rawName === '동국대학교' && (c.includes('고양') || groupCode === 'group-K-capital-remaining-campuses')) {
     return { id: 'dongguk-goyang', name: '동국대학교 (고양캠퍼스)', region: '경기·인천', shortName: '동국대(고양)' };
   }
-  if (rawName === '홍익대학교' && (c.includes('세종') || groupCode === 'group-D-chungcheong')) {
+  if ((rawName === '홍익대학교' && (c.includes('세종') || groupCode === 'group-D-chungcheong')) || rawName === '홍익대학교 (세종캠퍼스)') {
     return { id: 'hongik-sejong', name: '홍익대학교 (세종캠퍼스)', region: '충청', shortName: '홍익대(세종)' };
   }
+  const EXTRA_SLUGS = {
+    '경인교육대학교': { id: 'ginue', name: '경인교육대학교', region: '경기·인천', shortName: '경인교대' },
+    '춘천교육대학교': { id: 'cnue', name: '춘천교육대학교', region: '강원·제주', shortName: '춘천교대' },
+    '청주교육대학교': { id: 'cjue', name: '청주교육대학교', region: '충청', shortName: '청주교대' },
+    '공주교육대학교': { id: 'gnue', name: '공주교육대학교', region: '충청', shortName: '공주교대' },
+    '전주교육대학교': { id: 'jnue', name: '전주교육대학교', region: '호남', shortName: '전주교대' },
+    '광주교육대학교': { id: 'gjue', name: '광주교육대학교', region: '호남', shortName: '광주교대' },
+    '대구교육대학교': { id: 'dnue', name: '대구교육대학교', region: '영남', shortName: '대구교대' },
+    '진주교육대학교': { id: 'jinjue', name: '진주교육대학교', region: '영남', shortName: '진주교대' },
+    '한국교원대학교': { id: 'knue', name: '한국교원대학교', region: '충청', shortName: '한국교원대' },
+    '국립군산대학교': { id: 'kunsan', name: '국립군산대학교', region: '호남', shortName: '국립군산대' },
+    '울산과학기술원': { id: 'unist', name: '울산과학기술원', region: '영남', shortName: 'UNIST' },
+    '대구경북과학기술원': { id: 'dgist', name: '대구경북과학기술원', region: '영남', shortName: 'DGIST' },
+    '한국에너지공과대학교': { id: 'kentech', name: '한국에너지공과대학교', region: '호남', shortName: 'KENTECH' },
+  };
+  if (EXTRA_SLUGS[rawName]) return EXTRA_SLUGS[rawName];
   if (rawName === '단국대학교' && (c.includes('천안') || groupCode === 'group-D-chungcheong')) {
     return { id: 'dankook-cheonan', name: '단국대학교 (천안캠퍼스)', region: '충청', shortName: '단국대(천안)' };
   }
@@ -311,8 +335,8 @@ function parseGradeTable(rawStr, fallbackMode) {
       }
     }
   }
-  // Single patterns: 1:100, 2등급:95, 1=100, 1등급 100
-  const singleRe = /(?:^|[,;\s/·(])([1-9])\s*(?:등급\s*[:=]?\s*|[:=]\s*)([+-]?\d+(?:\.\d+)?)/g;
+  // Single patterns: 1:100, 2등급:95, 1=100, 1등급 100, 1등급대 700
+  const singleRe = /(?:^|[,;\s/·(])([1-9])\s*(?:등급대?\s*[:=]?\s*|[:=]\s*)([+-]?\d+(?:\.\d+)?)/g;
   while ((m = singleRe.exec(cleanedForRange)) !== null) {
     const g = Number(m[1]);
     const val = Number(m[2]);
@@ -770,6 +794,8 @@ function main() {
       '대구가톨릭대학교',
       '광주과학기술원',
       '한양대학교',
+      '고려대학교 (세종캠퍼스)',
+      '대구경북과학기술원',
     ]);
     const mentionsMaxStd = /최고점|최고표점|최고표준점수|표점만점/.test(`${r.raw_scale || ''} ${r.raw_metric || ''}`);
     const usesStd200 =
@@ -860,12 +886,25 @@ function main() {
       ? { ...(rawParsedBonuses ?? {}), scienceIIBonusFlat: 3, scienceIIDoubleFlat: 5 }
       : rawParsedBonuses;
 
+    const isAvgGradeRule =
+      r.calc_mode === 'grade_only' && /평균등급\s*득점표/.test(`${r.raw_metric || ''} ${r.raw_weights || ''}`);
+    let avgGradeTable;
+    if (isAvgGradeRule) {
+      const gt = parseGradeTable(r.raw_metric, 'ratio');
+      if (gt.parsedCount > 0) {
+        avgGradeTable = gt.rule.pointsByGrade;
+        we = 0;
+        englishScoring = { mode: 'bonus', pointsByGrade: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0, 8: 0, 9: 0 } };
+      }
+    }
+
     const spec = {
       id: r.rule_id,
       label: `${r.admission_type} · ${r.formula_type}`.slice(0, 80),
       scoringBase,
       scale,
       ...(baseScore > 0 ? { baseScore } : {}),
+      ...(avgGradeTable ? { avgGradeTable } : {}),
       ...(scoringBase === 'normalizedScale' && isStd ? { stdDenominator } : {}),
       ...topNConfig,
       koreanMetric,
@@ -924,10 +963,10 @@ function main() {
         variants,
       });
     } else if (!isRawWeighted && !isTopN && (wk === 0 || wm === 0) && dualPercentPairs.length >= 2) {
-      const variants = dualPercentPairs.slice(0, 2).map((m, idx) => ({
+      const variants = dualPercentPairs.slice(0, 3).map((m, idx) => ({
         ...spec,
-        id: `${r.rule_id}-${idx === 0 ? 'A' : 'B'}`,
-        label: `${idx === 0 ? 'A형' : 'B형'} (${m[1]}/${m[2]}/${m[3]}/${m[4]})`,
+        id: `${r.rule_id}-${idx === 0 ? 'A' : idx === 1 ? 'B' : 'C'}`,
+        label: `${idx === 0 ? 'A형' : idx === 1 ? 'B형' : 'C형'} (${m[1]}/${m[2]}/${m[3]}/${m[4]})`,
         weights: {
           korean: Number(m[1]),
           math: Number(m[2]),
@@ -1028,6 +1067,40 @@ function main() {
         spec,
       });
     }
+
+    // 200점 가중평균(홍익 서울·세종): K/M/I는 표점 그대로 % 곱, 영어(100점 기준)도 1×% 곱으로 산출
+    const toWeightedAvg200 = (s) => {
+      if (
+        s.scoringBase !== 'normalizedScale' ||
+        s.scale !== 200 ||
+        s.stdDenominator !== 200 ||
+        !(s.weights?.english > 0) ||
+        s.englishScoring?.mode !== 'ratio'
+      ) {
+        return s;
+      }
+      const weRatio = s.weights.english / 100;
+      const engBonus = Object.fromEntries(
+        Object.entries(s.englishScoring.pointsByGrade).map(([g, pts]) => [
+          g,
+          Math.round(pts * weRatio * 100) / 100,
+        ])
+      );
+      const { stdDenominator: _drop, ...rest } = s;
+      return {
+        ...rest,
+        scoringBase: 'rawWeighted',
+        weights: {
+          korean: Math.round((s.weights.korean / 100) * 10000) / 10000,
+          math: Math.round((s.weights.math / 100) * 10000) / 10000,
+          inquiry: Math.round((s.weights.inquiry / 100) * 10000) / 10000,
+        },
+        englishScoring: { mode: 'bonus', pointsByGrade: engBonus },
+      };
+    };
+    const pushedFormula = formulas[formulas.length - 1];
+    if (pushedFormula.kind === 'single') pushedFormula.spec = toWeightedAvg200(pushedFormula.spec);
+    else pushedFormula.variants = pushedFormula.variants.map(toWeightedAvg200);
   }
 
   // 3. Departments
