@@ -5,7 +5,7 @@
 ## 1. 전체 현황 요약
 - **공식 테이블 (`rules.csv`)**: **484개** 고유 환산 규칙 (고정비율 118 · 가변형 62 · 미확인 1 · 합계불일치 0)
 - **학과·입결 테이블 (`departments.csv`)**: **5362행** (학과단위 5361행 · 계열요약 1행 · 숫자 모집인원 확보 5362행)
-- **확보된 입결**: 환산점수 70%컷 **2672건** · 평균백분위 70%컷 **3124건** · 경쟁률 **3524건** · 충원인원 **3289건**
+- **확보된 입결**: 환산점수 70%컷 **2965건** · 평균백분위 70%컷 **3340건** · 경쟁률 **3740건** · 충원인원 **3475건**
 - **변환표준점수 테이블 (`conversion_tables.csv`)**: 기본 참고표 3개 + 대학별 관리 대상 **38개교** (미공지/미확인 34개교 · 공지완료 4개교)
 
 ---
@@ -44,8 +44,8 @@
 | `group-I-capital-remaining` | 200 | 200 | 0 | 200 | 170 | 85.0% |
 | `group-J-regional-national` | 166 | 166 | 0 | 166 | 98 | 59.0% |
 | `group-K-capital-remaining-campuses` | 97 | 97 | 0 | 97 | 79 | 81.4% |
-| `group-L-regional-private-chungcheong-jeolla-gangwon-jeju` | 750 | 749 | 1 | 750 | 196 | 26.1% |
-| `group-M-regional-private-gyeongsang` | 434 | 434 | 0 | 434 | 100 | 23.0% |
+| `group-L-regional-private-chungcheong-jeolla-gangwon-jeju` | 750 | 749 | 1 | 750 | 285 | 38.0% |
+| `group-M-regional-private-gyeongsang` | 434 | 434 | 0 | 434 | 227 | 52.3% |
 | `group-O-remaining-4year` | 139 | 139 | 0 | 139 | 37 | 26.6% |
 
 ## P4. 탐구 변환표준점수 현황 (`conversion_tables.csv`)

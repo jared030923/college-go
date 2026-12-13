@@ -117,10 +117,14 @@ export interface SingleFormulaSpec {
    */
   scoringBase: 'rawWeighted' | 'normalizedScale';
   scale: number;
+  /** normalizedScale에서 기본점수 (예: 순천향 800, 전주 700, 창원 600, 호서 500) */
+  baseScore?: number;
   /** normalizedScale에서 stdScore 정규화 분모: 200(이론만점 200 기준) 또는 'maxStd'(해당연도 전국최고표점 기준, 기본값) */
   stdDenominator?: 200 | 'maxStd';
   /** fixed: 지정된 전 영역 반영, topN: 국/수/탐/(영) 중 상위 N개 영역 선택 */
   selectionMode?: 'fixed' | 'topN';
+  /** topN 후보 풀: 'all'(전체), 'kme'(국·수·영 중 상위 N + 탐구 고정 비중) */
+  topNPool?: 'all' | 'kme';
   topNCount?: number;
   topNWeights?: number[]; // 상위 N개에 순서대로 부여할 가중치 (예: [40, 35, 25])
   koreanMetric: AreaMetric;
@@ -249,6 +253,8 @@ export interface PredictionResult {
   myScore: number | null;
   scale: number | null;
   cut70Score: number | null;
+  adjustedCut70Score?: number | null;
+  cutShift2026To2027?: number | null;
   scoreDiffFrom70: number | null;
   estimatedFirstPassCut: number | null;
   estimatedFinalPassCut: number | null;

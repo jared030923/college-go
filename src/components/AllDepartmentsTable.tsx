@@ -292,7 +292,14 @@ export const AllDepartmentsTable: React.FC<AllDepartmentsTableProps> = ({
                           : '미등록'}
                     </span>
                   </td>
-                  <td className="px-2.5 py-2.5 text-right tabular-nums">
+                  <td
+                    className="px-2.5 py-2.5 text-right tabular-nums"
+                    title={
+                      r.adjustedCut70Score != null && r.cut70Score != null && r.cutShift2026To2027 != null
+                        ? `2026 원 컷 ${r.cut70Score.toFixed(1)} (2027 표점변동 ${r.cutShift2026To2027 > 0 ? '+' : ''}${r.cutShift2026To2027.toFixed(2)})`
+                        : undefined
+                    }
+                  >
                     {r.myScore !== null ? (
                       <>
                         <span className="font-semibold text-slate-900">
@@ -300,7 +307,9 @@ export const AllDepartmentsTable: React.FC<AllDepartmentsTableProps> = ({
                         </span>
                         <span className="text-slate-400">
                           {' / '}
-                          {r.cut70Score !== null ? r.cut70Score.toFixed(1) : '-'}
+                          {(r.adjustedCut70Score ?? r.cut70Score) !== null
+                            ? (r.adjustedCut70Score ?? r.cut70Score)!.toFixed(1)
+                            : '-'}
                         </span>
                       </>
                     ) : (

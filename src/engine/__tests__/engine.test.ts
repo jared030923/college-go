@@ -717,5 +717,61 @@ describe('csvAdapter and nationwide dataset validation', () => {
 
     const deuConv = DEFAULT_DATASET.conversionTables.find((c) => c.id === 'conv-u036');
     expect(deuConv?.label).toContain('2027 변표');
+
+    // 7. Phase 1 special formulas (baseScore, topNPool='kme', SNU rawWeighted, CAU std200) & 2026->2027 score-shift
+    expect(preciseDepts.length).toBeGreaterThanOrEqual(2950);
+    const totalPredictable = DEFAULT_DATASET.departments.filter(
+      (d) => d.prevYear.cut70Score !== undefined || d.prevYear.cut70PercentileAvg !== undefined
+    ).length;
+    expect(totalPredictable).toBeGreaterThanOrEqual(3650);
+
+    // SNU (D0001, R0001): rawWeighted precise prediction + negative 2026->2027 score-shift
+    const snuDept = DEFAULT_DATASET.departments.find((d) => d.id === 'D0001')!;
+    const snuUnivRec = DEFAULT_DATASET.universities.find((u) => u.id === snuDept.universityId)!;
+    const snuPred = predictDepartment(
+      topNat,
+      snuDept,
+      snuUnivRec,
+      formulaMap.get(snuDept.formulaId!)!,
+      DEFAULT_EXAM_STATS,
+      DEFAULT_DATASET.conversionTables
+    );
+    expect(snuPred.mode).toBe('precise');
+    expect(snuPred.myScore).toBe(402.4);
+    expect(snuPred.cutShift2026To2027).toBeLessThan(-5);
+    expect(snuPred.adjustedCut70Score).toBeLessThan(snuPred.cut70Score!);
+
+    // Chung-Ang (R0015 / R0017): std200 + 900 scale stays realistic (<850 for 98%ile preset)
+    const cauHum = calculateUniversityScore(upperHum, formulaMap.get('R0015')!, undefined, DEFAULT_EXAM_STATS, DEFAULT_DATASET.conversionTables);
+    expect(cauHum.scale).toBe(900);
+    expect(cauHum.totalScore).toBeGreaterThan(640);
+    expect(cauHum.totalScore).toBeLessThan(820);
+
+    // Base-score + topNPool='kme' (순천향 R0594): inquiry cannot steal top-2 40% slots even if math is weak
+    const schWeakMath: StudentScore = {
+      ...midBal,
+      korean: { subject: '화법과 작문', stdScore: 120, percentile: 80, grade: 3 },
+      math: { subject: '미적분', stdScore: 95, percentile: 40, grade: 5 },
+      english: { grade: 2 }, // 92/96 normalized ~ 95.83
+      inquiry1: { category: '과탐', subject: '지구과학Ⅰ', stdScore: 67, percentile: 98, grade: 1 },
+    };
+    const schOut = calculateUniversityScore(schWeakMath, formulaMap.get('R0594')!, undefined, DEFAULT_EXAM_STATS, DEFAULT_DATASET.conversionTables);
+    expect(schOut.totalScore).toBeGreaterThan(950);
+    expect(schOut.totalScore).toBeLessThanOrEqual(1010);
+    expect(schOut.breakdown.find((b) => b.area === '기본점수')?.contribution).toBe(800);
+    expect(schOut.breakdown.find((b) => b.area.startsWith('탐구'))?.weightLabel).toContain('고정');
+
+    // Percentile univs (창원 R0718): no score-shift applied
+    const cwnDept = DEFAULT_DATASET.departments.find((d) => d.id === 'D3576')!;
+    const cwnPred = predictDepartment(
+      midBal,
+      cwnDept,
+      DEFAULT_DATASET.universities.find((u) => u.id === cwnDept.universityId)!,
+      formulaMap.get(cwnDept.formulaId!)!,
+      DEFAULT_EXAM_STATS,
+      DEFAULT_DATASET.conversionTables
+    );
+    expect(cwnPred.mode).toBe('precise');
+    expect(cwnPred.cutShift2026To2027).toBeNull();
   });
 });

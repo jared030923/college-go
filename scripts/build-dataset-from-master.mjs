@@ -621,8 +621,15 @@ function main() {
     const univRec = ensureUniv(r.university_name, r.campus, r.group_code);
     univByRuleId.set(r.rule_id, univRec);
 
+    const isSnuRaw = r.rule_id === 'R0001' || r.rule_id === 'R0002';
     const scaleNum = Number(r.scale);
-    const scale = Number.isFinite(scaleNum) && scaleNum > 0 ? scaleNum : (r.calc_mode === 'raw_weighted' || r.calc_mode === 'rawWeighted' ? 550 : 1000);
+    const scale = isSnuRaw
+      ? 550
+      : Number.isFinite(scaleNum) && scaleNum > 0
+        ? scaleNum
+        : r.calc_mode === 'raw_weighted' || r.calc_mode === 'rawWeighted'
+          ? 550
+          : 1000;
 
     let wk = Number(r.w_korean);
     let wm = Number(r.w_math);
@@ -636,10 +643,29 @@ function main() {
     if (!Number.isFinite(wh)) wh = 0;
 
     const isRawWeighted =
-      (r.calc_mode === 'raw_weighted' || r.calc_mode === 'rawWeighted') &&
-      wk <= 5 && wm <= 5 && wi <= 5;
+      isSnuRaw ||
+      ((r.calc_mode === 'raw_weighted' || r.calc_mode === 'rawWeighted') &&
+        wk <= 5 &&
+        wm <= 5 &&
+        wi <= 5);
 
     const scoringBase = isRawWeighted ? 'rawWeighted' : 'normalizedScale';
+    let baseScore = 0;
+    if (scoringBase === 'normalizedScale') {
+      const pctBaseMatch = `${r.raw_scale || ''} ${r.raw_weights || ''}`.match(
+        /기본\s*(\d+(?:\.\d+)?)\s*%\s*\+\s*실질\s*(\d+(?:\.\d+)?)\s*%/
+      );
+      const flatBaseMatch = `${r.raw_scale || ''} ${r.raw_weights || ''}`.match(
+        /기본(?:점수)?\s*(\d+(?:\.\d+)?)\s*(?:\+|점)/
+      );
+      if (pctBaseMatch) {
+        baseScore = Math.round(scale * (Number(pctBaseMatch[1]) / 100) * 100) / 100;
+      } else if (flatBaseMatch) {
+        baseScore = Number(flatBaseMatch[1]);
+      }
+      if (!(baseScore > 0 && baseScore < scale)) baseScore = 0;
+    }
+
     const isTopN =
       !isRawWeighted &&
       (r.calc_mode === 'pick_top_n' ||
@@ -654,11 +680,22 @@ function main() {
     // Parse English table before weight fallback so deduction/bonus rules don't lose 25% weight
     const rwText = r.raw_weights || '';
     const rwMentionsEngBonus = /\/\s*가산/.test(rwText);
-    const defaultEngMode = isRawWeighted || rwMentionsEngBonus ? 'bonus' : (we > 0 || isTopN) ? 'ratio' : 'deduction';
+    const defaultEngMode = isSnuRaw
+      ? 'deduction'
+      : isRawWeighted || rwMentionsEngBonus
+        ? 'bonus'
+        : we > 0 || isTopN
+          ? 'ratio'
+          : 'deduction';
     const engParsed = parseGradeTable(r.raw_english_table, defaultEngMode);
     let englishScoring = engParsed.rule;
 
-    if (wk === 0 && wm === 0 && we === 0 && wi === 0) {
+    if (isSnuRaw) {
+      wk = 1.0;
+      wm = 1.2;
+      we = 0;
+      wi = 0.8;
+    } else if (wk === 0 && wm === 0 && we === 0 && wi === 0) {
       const kmEiMatch = rwText.match(
         /(\d+(?:\.\d+)?)%[^/]*\/\s*(\d+(?:\.\d+)?)%[^/]*\/\s*(?:감점|가산|미반영|-)\s*\/\s*(\d+(?:\.\d+)?)%/
       );
@@ -723,7 +760,6 @@ function main() {
       '한양대학교(ERICA)',
       '서울과학기술대학교',
       '성균관대학교',
-      '중앙대학교',
       '충북대학교',
       '건국대학교 (글로컬캠퍼스)',
       '차의과학대학교',
@@ -768,6 +804,17 @@ function main() {
     // History scoring
     const histParsed = parseGradeTable(r.raw_history_table, 'bonus');
     let historyScoring = histParsed.rule;
+    if (r.university_name === '중앙대학교' && scale === 900) {
+      // 중앙대 2027 정시: [수능표점환산*5 + 영어(100) + 한국사(10)] * 0.9 = 900점
+      const scalePts = (ruleObj) => ({
+        mode: ruleObj.mode,
+        pointsByGrade: Object.fromEntries(
+          Object.entries(ruleObj.pointsByGrade).map(([g, v]) => [g, Math.round(v * 0.9 * 100) / 100])
+        ),
+      });
+      englishScoring = scalePts(englishScoring);
+      historyScoring = scalePts(historyScoring);
+    }
     if (!isRawWeighted && !isTopN && wh > 0 && histParsed.maxPoint > 0) {
       // Scale history grade table onto its weight share of scale as additive points
       const scaledPts = {};
@@ -784,7 +831,23 @@ function main() {
     // Normalize K/M/E/I weights if wh > 0 in fixed normalizedScale? Keep exact weights so scale*w/100 matches exact share;
     // Note: if wk+wm+we+wi+wh === 100 and wh > 0, each area uses its exact %, and history adds its exact % share!
     let topNConfig = {};
-    if (isTopN) {
+    const kmePlusInqMatch = rwText.match(
+      /(?:(?:국어|국)[·・]?(?:수학|수)[·・]?(?:영어|영)\s*중\s*(?:우수|상위)\s*2[^+%]*?각|(?:우수|상위)\s*2\s*(?:개\s*)?영역\s*각)\s*(\d+(?:\.\d+)?)\s*%[^+]*?\+\s*\(?탐구[^+%]*?(\d+(?:\.\d+)?)\s*%/
+    );
+    const isJeonjuMathEdu =
+      /수학\s*40%.*국\/영\s*(?:상위1\s*)?40%.*탐구1\s*20%|수학필수40%/.test(`${rwText} ${r.formula_type}`);
+    if (isTopN && isJeonjuMathEdu) {
+      // 전주대 수학교육·과학교육: 수학 40% 필수 + 국/영 상위 40% + 탐구 20%
+      topNConfig = {};
+    } else if (isTopN && kmePlusInqMatch) {
+      const wTop = Number(kmePlusInqMatch[1]);
+      const wInq = Number(kmePlusInqMatch[2]);
+      wi = wInq;
+      topNConfig = { selectionMode: 'topN', topNPool: 'kme', topNCount: 2, topNWeights: [wTop, wTop] };
+      if (englishScoring.mode === 'bonus' && engParsed.parsedCount > 0) {
+        englishScoring = normalizeGradeTable100({ ...englishScoring, mode: 'ratio' }, engParsed.maxPoint);
+      }
+    } else if (isTopN) {
       const { topNCount, topNWeights } = extractTopNWeights(r);
       topNConfig = { selectionMode: 'topN', topNCount, topNWeights };
       if (englishScoring.mode === 'bonus' && engParsed.parsedCount > 0 && we > 0) {
@@ -792,13 +855,17 @@ function main() {
       }
     }
 
-    const { bonuses, eligibility } = parseBonusesAndEligibility(r.raw_bonuses_eligibility);
+    const { bonuses: rawParsedBonuses, eligibility } = parseBonusesAndEligibility(r.raw_bonuses_eligibility);
+    const bonuses = isSnuRaw
+      ? { ...(rawParsedBonuses ?? {}), scienceIIBonusFlat: 3, scienceIIDoubleFlat: 5 }
+      : rawParsedBonuses;
 
     const spec = {
       id: r.rule_id,
       label: `${r.admission_type} · ${r.formula_type}`.slice(0, 80),
       scoringBase,
       scale,
+      ...(baseScore > 0 ? { baseScore } : {}),
       ...(scoringBase === 'normalizedScale' && isStd ? { stdDenominator } : {}),
       ...topNConfig,
       koreanMetric,
@@ -810,7 +877,7 @@ function main() {
         korean: wk,
         math: wm,
         inquiry: wi,
-        ...(we > 0 ? { english: we } : {}),
+        ...(we > 0 && topNConfig.topNPool !== 'kme' ? { english: we } : {}),
       },
       englishScoring,
       historyScoring,
@@ -904,6 +971,30 @@ function main() {
             label: `수·영 채택형 (${wm}/${we}/${wi})`,
             weights: { korean: 0, math: wm, english: we, inquiry: wi },
             historyScoring: zeroHist,
+          },
+        ],
+      });
+    } else if (isTopN && isJeonjuMathEdu) {
+      const engRatio = engParsed.parsedCount > 0 ? normalizeGradeTable100({ ...englishScoring, mode: 'ratio' }, engParsed.maxPoint) : englishScoring;
+      formulas.push({
+        kind: 'bestOf',
+        id: r.rule_id,
+        universityId: univRec.id,
+        label: spec.label,
+        variants: [
+          {
+            ...spec,
+            id: `${r.rule_id}-KM`,
+            label: '수학 40% + 국어 40% + 탐구 20%',
+            weights: { korean: 40, math: 40, inquiry: 20 },
+            englishScoring: { mode: 'bonus', pointsByGrade: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0, 8: 0, 9: 0 } },
+          },
+          {
+            ...spec,
+            id: `${r.rule_id}-ME`,
+            label: '수학 40% + 영어 40% + 탐구 20%',
+            weights: { korean: 0, math: 40, english: 40, inquiry: 20 },
+            englishScoring: engRatio,
           },
         ],
       });

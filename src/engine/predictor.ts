@@ -1,18 +1,107 @@
+import { EXAM_STATS_2026, lookup2026StdFromPercentile } from '../data/scoreShift2026.ts';
 import { calculateUniversityScore, checkEligibility } from './calculator.ts';
+import { lookupStdFromPercentile } from './scoreLookup.ts';
 import type {
   ConversionTable,
   DatasetBundle,
   DepartmentEntry,
+  DepartmentOverride,
   ExamStats,
   FormulaProfile,
   PredictionResult,
+  SingleFormulaSpec,
   StudentScore,
+  Track,
   UniversityRecord,
   Verdict,
 } from './types.ts';
 
 function round2(value: number): number {
   return Math.round((value + Number.EPSILON) * 100) / 100;
+}
+
+const shiftCacheByTables = new WeakMap<ConversionTable[], Map<string, number | null>>();
+
+function formulaUsesNonPercentile(formula: FormulaProfile): boolean {
+  const checkSpec = (s: SingleFormulaSpec) =>
+    s.koreanMetric !== 'percentile' ||
+    s.mathMetric !== 'percentile' ||
+    s.inquiryMetric !== 'percentile';
+  return formula.kind === 'single'
+    ? checkSpec(formula.spec)
+    : formula.variants.some(checkSpec);
+}
+
+function buildMatchedSyntheticScore(
+  pct: number,
+  track: Track,
+  use2026: boolean
+): StudentScore {
+  const isScience = track === '자연' || track === '의약학';
+  const s1 = isScience ? '물리학Ⅰ' : '생활과 윤리';
+  const s2 = isScience ? '지구과학Ⅰ' : '사회·문화';
+  const cat = isScience ? '과탐' : '사탐';
+  const getStd = (subj: string) =>
+    use2026
+      ? lookup2026StdFromPercentile(subj, pct)
+      : lookupStdFromPercentile(subj, pct).stdScore;
+
+  return {
+    korean: { subject: '언어와 매체', stdScore: getStd('국어'), percentile: pct, grade: 2 },
+    math: { subject: '미적분', stdScore: getStd('수학'), percentile: pct, grade: 2 },
+    english: { grade: 2 },
+    history: { grade: 2 },
+    inquiry1: { category: cat, subject: s1, stdScore: getStd(s1), percentile: pct, grade: 2 },
+    inquiry2: { category: cat, subject: s2, stdScore: getStd(s2), percentile: pct, grade: 2 },
+  };
+}
+
+function computeScoreShift2026To2027(
+  formula: FormulaProfile,
+  override: DepartmentOverride | undefined,
+  track: Track,
+  cutPct: number,
+  scale: number,
+  examStats2027: ExamStats,
+  conversionTables: ConversionTable[]
+): number | null {
+  if (!formulaUsesNonPercentile(formula) || scale <= 0) {
+    return null;
+  }
+  let cache = shiftCacheByTables.get(conversionTables);
+  if (!cache) {
+    cache = new Map();
+    shiftCacheByTables.set(conversionTables, cache);
+  }
+  const cacheKey = `${formula.id}|${track}|${cutPct}|${override ? JSON.stringify(override) : ''}`;
+  if (cache.has(cacheKey)) {
+    return cache.get(cacheKey)!;
+  }
+
+  const syn26 = buildMatchedSyntheticScore(cutPct, track, true);
+  const syn27 = buildMatchedSyntheticScore(cutPct, track, false);
+  const out26 = calculateUniversityScore(
+    syn26,
+    formula,
+    override,
+    EXAM_STATS_2026,
+    conversionTables
+  );
+  const out27 = calculateUniversityScore(
+    syn27,
+    formula,
+    override,
+    examStats2027,
+    conversionTables
+  );
+  const rawShift = round2(out27.totalScore - out26.totalScore);
+  const valid =
+    Number.isFinite(rawShift) &&
+    Math.abs(rawShift) >= 0.5 &&
+    Math.abs(rawShift) <= scale * 0.06;
+  const shift = valid ? rawShift : null;
+  cache.set(cacheKey, shift);
+  return shift;
 }
 
 export function computeMyPercentileAvg(score: StudentScore): number {
@@ -96,6 +185,22 @@ export function predictDepartment(
   if (calc && prevYear.cut70Score !== undefined) {
     const cut70 = prevYear.cut70Score;
     const scale = calc.scale;
+    const cutShift2026To2027 =
+      formula && prevYear.year === 2026 && cut70PercentileAvg !== null
+        ? computeScoreShift2026To2027(
+            formula,
+            dept.override,
+            dept.track,
+            cut70PercentileAvg,
+            scale,
+            examStats,
+            conversionTables
+          )
+        : null;
+    const adjustedCut70Score =
+      cutShift2026To2027 !== null ? round2(cut70 + cutShift2026To2027) : null;
+    const effectiveCut70 = adjustedCut70Score ?? cut70;
+
     const turnoverRatio =
       prevYear.quota > 0 && prevYear.additionalPassRank !== undefined
         ? prevYear.additionalPassRank / prevYear.quota
@@ -111,17 +216,17 @@ export function predictDepartment(
     const riskMargin = round2(scale * 0.0075);
 
     const estimatedFirstPassCut =
-      prevYear.estimatedFirstPassScore ?? round2(cut70 + spreadFirst);
+      prevYear.estimatedFirstPassScore ?? round2(effectiveCut70 + spreadFirst);
     const estimatedFinalPassCut =
-      prevYear.estimatedFinalPassScore ?? round2(cut70 - spreadFinal);
+      prevYear.estimatedFinalPassScore ?? round2(effectiveCut70 - spreadFinal);
 
-    const scoreDiffFrom70 = round2(calc.totalScore - cut70);
+    const scoreDiffFrom70 = round2(calc.totalScore - effectiveCut70);
     const verdict: Verdict = !eligible
       ? '지원불가'
       : classifyByCutBand(
           calc.totalScore,
           estimatedFirstPassCut,
-          cut70,
+          effectiveCut70,
           estimatedFinalPassCut,
           riskMargin
         );
@@ -136,6 +241,8 @@ export function predictDepartment(
       myScore: calc.totalScore,
       scale,
       cut70Score: cut70,
+      adjustedCut70Score,
+      cutShift2026To2027,
       scoreDiffFrom70,
       estimatedFirstPassCut,
       estimatedFinalPassCut,
@@ -144,7 +251,13 @@ export function predictDepartment(
       percentileDiffFrom70,
       turnoverRate,
       breakdown: calc.breakdown,
-      appliedRulesSummary: calc.appliedRulesSummary,
+      appliedRulesSummary:
+        cutShift2026To2027 !== null
+          ? [
+              ...calc.appliedRulesSummary,
+              `2026→2027 표점 난이도 보정 적용 (2026 원 컷 ${cut70} → 보정 ${adjustedCut70Score}, ${cutShift2026To2027 > 0 ? '+' : ''}${cutShift2026To2027}점)`,
+            ]
+          : calc.appliedRulesSummary,
       advantageTags: calc.advantageTags,
       nonCsatWarning,
     };

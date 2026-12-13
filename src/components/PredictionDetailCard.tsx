@@ -193,7 +193,9 @@ export const PredictionDetailCard: React.FC<PredictionDetailCardProps> = ({
             <div>
               <div className="text-sm font-bold">
                 {result.mode === 'precise' && result.scoreDiffFrom70 !== null
-                  ? `전년도 70% 컷 대비 ${formatDiff(result.scoreDiffFrom70)}`
+                  ? result.adjustedCut70Score != null
+                    ? `2027 보정 70% 컷 대비 ${formatDiff(result.scoreDiffFrom70)}`
+                    : `전년도 70% 컷 대비 ${formatDiff(result.scoreDiffFrom70)}`
                   : result.mode === 'percentile-approx' &&
                       result.percentileDiffFrom70 !== null
                     ? `백분위 70% 컷 대비 ${formatDiff(result.percentileDiffFrom70, '%p')}`
@@ -204,6 +206,10 @@ export const PredictionDetailCard: React.FC<PredictionDetailCardProps> = ({
               <div className="text-xs opacity-80">
                 {result.mode === 'precise'
                   ? `내 환산점수 ${result.myScore?.toFixed(2)}점 / ${result.scale}점 만점${
+                      result.adjustedCut70Score != null && result.cutShift2026To2027 != null
+                        ? ` (2026 원 컷 ${result.cut70Score}점, 표점변동 ${formatDiff(result.cutShift2026To2027)})`
+                        : ''
+                    }${
                       result.percentileDiffFrom70 !== null
                         ? ` · 참고: 국·수·탐 백분위 70%컷 대비 ${formatDiff(result.percentileDiffFrom70, '%p')}`
                         : ''
@@ -247,7 +253,11 @@ export const PredictionDetailCard: React.FC<PredictionDetailCardProps> = ({
               </div>
               <div className="mt-1.5 flex justify-between text-[11px] font-medium tabular-nums opacity-85">
                 <span>최종추합 추정 {result.estimatedFinalPassCut}</span>
-                <span>70% 컷 {result.cut70Score}</span>
+                <span>
+                  {result.adjustedCut70Score != null
+                    ? `2027 보정 70%컷 ${result.adjustedCut70Score}`
+                    : `70% 컷 ${result.cut70Score}`}
+                </span>
                 <span>최초합 추정 {result.estimatedFirstPassCut}</span>
               </div>
             </div>
@@ -317,6 +327,11 @@ export const PredictionDetailCard: React.FC<PredictionDetailCardProps> = ({
           <div className="mt-0.5 text-base font-bold text-slate-900 tabular-nums">
             {result.cut70Score !== null ? `${result.cut70Score.toFixed(2)}` : '미등록'}
           </div>
+          {result.adjustedCut70Score != null && result.cutShift2026To2027 != null && (
+            <div className="mt-0.5 text-[11px] font-medium text-indigo-600 tabular-nums">
+              2027 보정 {result.adjustedCut70Score.toFixed(2)} ({formatDiff(result.cutShift2026To2027)})
+            </div>
+          )}
         </div>
         <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-3">
           <div className="text-[11px] text-slate-500">내 국수탐 평균 백분위</div>

@@ -452,69 +452,137 @@ export function evaluateSingleFormula(
     }
     const inqNorm = inqMax > 0 ? (inqAvgValue / inqMax) * 100 : 0;
 
-    const scaleFactor = spec.scale / 100;
+    const baseScore = spec.baseScore && spec.baseScore > 0 && spec.baseScore < spec.scale ? spec.baseScore : 0;
+    const effectiveScale = spec.scale - baseScore;
+    const scaleFactor = effectiveScale / 100;
+
+    if (baseScore > 0) {
+      breakdown.push({
+        area: '기본점수',
+        rawInput: '대학 고정 기본점수',
+        convertedValue: baseScore,
+        weightLabel: '기본 부여',
+        contribution: baseScore,
+      });
+      appliedRulesSummary.push(
+        `기본점수 ${baseScore}점 + 실질반영 ${effectiveScale}점 (총 ${spec.scale}점)`
+      );
+    }
 
     if (spec.selectionMode === 'topN' && spec.topNCount && spec.topNWeights) {
-      const areaCandidates = [
-        {
-          key: 'korean' as const,
-          area: '국어',
-          rawInput: `${score.korean.subject} · 표점 ${score.korean.stdScore} / 백 ${score.korean.percentile}`,
-          norm: korNorm,
-          note: undefined as string | undefined,
-        },
-        {
-          key: 'math' as const,
-          area: '수학',
-          rawInput: `${score.math.subject} · 표점 ${score.math.stdScore} / 백 ${score.math.percentile}`,
-          norm: mathNorm,
-          note: undefined as string | undefined,
-        },
-        {
-          key: 'inquiry' as const,
-          area: `탐구(${spec.inquiryCount}과목)`,
-          rawInput: effectiveInq.items.map((i) => `${i.subject}(${i.percentile})`).join(', '),
-          norm: inqNorm,
-          note: effectiveInq.replacedNote,
-        },
-      ];
-
-      if (spec.englishScoring.mode === 'ratio') {
+      if (spec.topNPool === 'kme') {
         const engPts =
           spec.englishScoring.pointsByGrade[clamp(score.english.grade, 1, 9)] ?? 0;
-        areaCandidates.push({
-          key: 'english' as never,
-          area: '영어',
-          rawInput: `${score.english.grade}등급`,
-          norm: engPts,
-          note: undefined,
+        const kmeCandidates = [
+          {
+            area: '국어',
+            rawInput: `${score.korean.subject} · 표점 ${score.korean.stdScore} / 백 ${score.korean.percentile}`,
+            norm: korNorm,
+          },
+          {
+            area: '수학',
+            rawInput: `${score.math.subject} · 표점 ${score.math.stdScore} / 백 ${score.math.percentile}`,
+            norm: mathNorm,
+          },
+          {
+            area: '영어',
+            rawInput: `${score.english.grade}등급`,
+            norm: engPts,
+          },
+        ].sort((a, b) => b.norm - a.norm);
+
+        kmeCandidates.forEach((cand, index) => {
+          const w = index < spec.topNCount! ? (spec.topNWeights![index] ?? 0) : 0;
+          const contrib = round2(cand.norm * (w / 100) * scaleFactor);
+          if (cand.area === '국어') koreanContrib = contrib;
+          else if (cand.area === '수학') mathContrib = contrib;
+          else if (cand.area === '영어') englishContrib = contrib;
+
+          breakdown.push({
+            area: cand.area,
+            rawInput: cand.rawInput,
+            convertedValue: round2(cand.norm),
+            weightLabel: w > 0 ? `${w}% (국수영 ${index + 1}위)` : '미반영 (국수영 3위 제외)',
+            contribution: contrib,
+          });
         });
-      }
 
-      const sorted = [...areaCandidates].sort((a, b) => b.norm - a.norm);
-      const weights = spec.topNWeights;
-
-      sorted.forEach((cand, index) => {
-        const w = index < spec.topNCount! ? (weights[index] ?? 0) : 0;
-        const contrib = round2(cand.norm * (w / 100) * scaleFactor);
-        if (cand.area === '국어') koreanContrib = contrib;
-        else if (cand.area === '수학') mathContrib = contrib;
-        else if (cand.area.startsWith('탐구')) inquiryContrib = contrib;
-        else if (cand.area === '영어') englishContrib = contrib;
-
+        const inqW = spec.weights.inquiry;
+        inquiryContrib = round2(inqNorm * (inqW / 100) * scaleFactor);
         breakdown.push({
-          area: cand.area,
-          rawInput: cand.rawInput,
-          convertedValue: round2(cand.norm),
-          weightLabel: w > 0 ? `${w}% (상위 ${index + 1}위)` : '미반영 (하위 영역 제외)',
-          contribution: contrib,
-          note: cand.note,
+          area: `탐구(${spec.inquiryCount}과목)`,
+          rawInput: effectiveInq.items.map((i) => `${i.subject}(${i.percentile})`).join(', '),
+          convertedValue: round2(inqNorm),
+          weightLabel: `${inqW}% (고정)`,
+          contribution: inquiryContrib,
+          note: effectiveInq.replacedNote,
         });
-      });
 
-      appliedRulesSummary.push(
-        `우수 ${spec.topNCount}개 영역 자동 선택 (${spec.topNWeights.join('/')}% 순차 반영)`
-      );
+        appliedRulesSummary.push(
+          `국·수·영 중 우수 ${spec.topNCount}개(${spec.topNWeights.slice(0, spec.topNCount).join('/')}%) + 탐구 ${inqW}% 고정`
+        );
+      } else {
+        const areaCandidates = [
+          {
+            key: 'korean' as const,
+            area: '국어',
+            rawInput: `${score.korean.subject} · 표점 ${score.korean.stdScore} / 백 ${score.korean.percentile}`,
+            norm: korNorm,
+            note: undefined as string | undefined,
+          },
+          {
+            key: 'math' as const,
+            area: '수학',
+            rawInput: `${score.math.subject} · 표점 ${score.math.stdScore} / 백 ${score.math.percentile}`,
+            norm: mathNorm,
+            note: undefined as string | undefined,
+          },
+          {
+            key: 'inquiry' as const,
+            area: `탐구(${spec.inquiryCount}과목)`,
+            rawInput: effectiveInq.items.map((i) => `${i.subject}(${i.percentile})`).join(', '),
+            norm: inqNorm,
+            note: effectiveInq.replacedNote,
+          },
+        ];
+
+        if (spec.englishScoring.mode === 'ratio') {
+          const engPts =
+            spec.englishScoring.pointsByGrade[clamp(score.english.grade, 1, 9)] ?? 0;
+          areaCandidates.push({
+            key: 'english' as never,
+            area: '영어',
+            rawInput: `${score.english.grade}등급`,
+            norm: engPts,
+            note: undefined,
+          });
+        }
+
+        const sorted = [...areaCandidates].sort((a, b) => b.norm - a.norm);
+        const weights = spec.topNWeights;
+
+        sorted.forEach((cand, index) => {
+          const w = index < spec.topNCount! ? (weights[index] ?? 0) : 0;
+          const contrib = round2(cand.norm * (w / 100) * scaleFactor);
+          if (cand.area === '국어') koreanContrib = contrib;
+          else if (cand.area === '수학') mathContrib = contrib;
+          else if (cand.area.startsWith('탐구')) inquiryContrib = contrib;
+          else if (cand.area === '영어') englishContrib = contrib;
+
+          breakdown.push({
+            area: cand.area,
+            rawInput: cand.rawInput,
+            convertedValue: round2(cand.norm),
+            weightLabel: w > 0 ? `${w}% (상위 ${index + 1}위)` : '미반영 (하위 영역 제외)',
+            contribution: contrib,
+            note: cand.note,
+          });
+        });
+
+        appliedRulesSummary.push(
+          `우수 ${spec.topNCount}개 영역 자동 선택 (${spec.topNWeights.join('/')}% 순차 반영)`
+        );
+      }
     } else {
       koreanContrib = round2(korNorm * (spec.weights.korean / 100) * scaleFactor);
       mathContrib = round2(mathNorm * (spec.weights.math / 100) * scaleFactor);
@@ -552,12 +620,21 @@ export function evaluateSingleFormula(
 
   // English scoring (if not already applied inside topN)
   const engAlreadyHandled =
-    spec.selectionMode === 'topN' && spec.englishScoring.mode === 'ratio';
+    spec.selectionMode === 'topN' &&
+    (spec.topNPool === 'kme' || spec.englishScoring.mode === 'ratio');
   if (!engAlreadyHandled) {
     const engRaw = getGradeTableDelta(spec.englishScoring, score.english.grade);
     if (spec.englishScoring.mode === 'ratio') {
       const engWeight = spec.weights.english ?? 0;
-      const scaleFactor = spec.scoringBase === 'normalizedScale' ? spec.scale / 100 : 1;
+      const baseScore =
+        spec.scoringBase === 'normalizedScale' &&
+        spec.baseScore &&
+        spec.baseScore > 0 &&
+        spec.baseScore < spec.scale
+          ? spec.baseScore
+          : 0;
+      const scaleFactor =
+        spec.scoringBase === 'normalizedScale' ? (spec.scale - baseScore) / 100 : 1;
       englishContrib = round2(engRaw * (engWeight / 100) * scaleFactor);
       breakdown.push({
         area: '영어',
