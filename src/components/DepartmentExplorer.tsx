@@ -312,6 +312,19 @@ export const DepartmentExplorer: React.FC<DepartmentExplorerProps> = ({
                           변표미공지
                         </span>
                       )}
+                      {r.department.isGroupMoved && (
+                        <span className="shrink-0 rounded bg-orange-100 px-1 py-0.5 text-[9px] font-semibold text-orange-800">
+                          군 이동
+                        </span>
+                      )}
+                      {r.nonCsatWarning && (
+                        <span
+                          className="shrink-0 rounded bg-amber-100 px-1 py-0.5 text-[9px] font-semibold text-amber-800"
+                          title={r.nonCsatWarning}
+                        >
+                          수능외
+                        </span>
+                      )}
                     </div>
                     <div className="truncate text-[11px] text-slate-500">
                       {r.department.group === '군외' ? '군외' : `${r.department.group}군`} · {r.department.admissionType} · {r.department.track}

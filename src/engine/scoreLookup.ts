@@ -68,22 +68,33 @@ export function lookupScoreFromStd(
     }
   }
 
-  const anchors = buildAnchorPoints(curve);
   const maxPct = curve.maxPercentile ?? 100;
   let percentile = 0;
 
-  if (clampedVal >= curve.maxStd) {
-    percentile = maxPct;
-  } else if (clampedVal <= curve.minStd) {
-    percentile = 0;
+  if (curve.exactPercentiles && curve.exactPercentiles.values.length > 0) {
+    const { startStd, values } = curve.exactPercentiles;
+    if (clampedVal <= startStd) {
+      percentile = values[0];
+    } else if (clampedVal >= startStd + values.length - 1) {
+      percentile = values[values.length - 1];
+    } else {
+      percentile = values[clampedVal - startStd];
+    }
   } else {
-    for (let i = 0; i < anchors.length - 1; i++) {
-      const [s1, p1] = anchors[i];
-      const [s2, p2] = anchors[i + 1];
-      if (clampedVal >= s1 && clampedVal <= s2) {
-        const ratio = s2 === s1 ? 1 : (clampedVal - s1) / (s2 - s1);
-        percentile = Math.round(p1 + (p2 - p1) * ratio);
-        break;
+    const anchors = buildAnchorPoints(curve);
+    if (clampedVal >= curve.maxStd) {
+      percentile = maxPct;
+    } else if (clampedVal <= curve.minStd) {
+      percentile = 0;
+    } else {
+      for (let i = 0; i < anchors.length - 1; i++) {
+        const [s1, p1] = anchors[i];
+        const [s2, p2] = anchors[i + 1];
+        if (clampedVal >= s1 && clampedVal <= s2) {
+          const ratio = s2 === s1 ? 1 : (clampedVal - s1) / (s2 - s1);
+          percentile = Math.round(p1 + (p2 - p1) * ratio);
+          break;
+        }
       }
     }
   }
@@ -104,22 +115,41 @@ export function lookupStdFromPercentile(
 ): { stdScore: number; grade: number } {
   const curve = getCurve(subjectKey);
   const p = Math.min(100, Math.max(0, rawPercentile));
-  const anchors = buildAnchorPoints(curve);
-
   let stdScore = curve.minStd;
   const maxPct = curve.maxPercentile ?? 100;
-  if (p >= maxPct) {
-    stdScore = curve.maxStd;
-  } else if (p <= 0) {
-    stdScore = curve.minStd;
+  if (curve.exactPercentiles && curve.exactPercentiles.values.length > 0) {
+    const { startStd, values } = curve.exactPercentiles;
+    if (p >= values[values.length - 1]) {
+      stdScore = startStd + values.length - 1;
+    } else if (p <= values[0]) {
+      stdScore = startStd;
+    } else {
+      let bestStd = startStd;
+      let bestDiff = Infinity;
+      for (let i = 0; i < values.length; i++) {
+        const diff = Math.abs(values[i] - p);
+        if (diff <= bestDiff) {
+          bestDiff = diff;
+          bestStd = startStd + i;
+        }
+      }
+      stdScore = bestStd;
+    }
   } else {
-    for (let i = 0; i < anchors.length - 1; i++) {
-      const [s1, p1] = anchors[i];
-      const [s2, p2] = anchors[i + 1];
-      if (p >= p1 && p <= p2) {
-        const ratio = p2 === p1 ? 1 : (p - p1) / (p2 - p1);
-        stdScore = Math.round(s1 + (s2 - s1) * ratio);
-        break;
+    const anchors = buildAnchorPoints(curve);
+    if (p >= maxPct) {
+      stdScore = curve.maxStd;
+    } else if (p <= 0) {
+      stdScore = curve.minStd;
+    } else {
+      for (let i = 0; i < anchors.length - 1; i++) {
+        const [s1, p1] = anchors[i];
+        const [s2, p2] = anchors[i + 1];
+        if (p >= p1 && p <= p2) {
+          const ratio = p2 === p1 ? 1 : (p - p1) / (p2 - p1);
+          stdScore = Math.round(s1 + (s2 - s1) * ratio);
+          break;
+        }
       }
     }
   }

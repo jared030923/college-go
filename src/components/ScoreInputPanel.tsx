@@ -222,7 +222,7 @@ export const ScoreInputPanel: React.FC<ScoreInputPanelProps> = ({
           />
         </label>
         <p className="mt-1 text-[10px] leading-snug text-indigo-700/80">
-          2027 확정 1~8등급 컷 구간 보간값입니다. 성적통지표가 있으면 백분위·등급 칸을 직접 수정하세요.
+          2027 평가원 공식 1점 단위 표준점수 도수분포표 기준 자동 변환입니다. 성적통지표와 다르면 백분위·등급 칸을 직접 수정하세요.
         </p>
       </div>
 

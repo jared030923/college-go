@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { DEFAULT_CONVERSION_TABLES } from '../../data/conversionTables.ts';
+import { CSAT_2027_CURVES } from '../../data/scoreDistribution.ts';
 import { DEFAULT_EXAM_STATS, SCORE_PRESETS } from '../../data/examStats.ts';
 import { DEFAULT_FORMULAS } from '../../data/formulas.ts';
 import { DEFAULT_DATASET } from '../../data/index.ts';
@@ -52,12 +53,12 @@ describe('2027 CSAT lookupScoreFromStd & lookupStdFromPercentile', () => {
       grade: 1,
     });
     expect(lookupScoreFromStd('수학', 127)).toMatchObject({
-      percentile: 96,
+      percentile: 95,
       grade: 1,
     });
   });
 
-  it('maps 2027 inquiry subjects using subject-specific maxStd and grade1Cut', () => {
+  it('maps 2027 inquiry subjects using exact KICE 1-point distribution tables', () => {
     expect(lookupScoreFromStd('생활과 윤리', 65)).toMatchObject({
       stdScore: 65,
       percentile: 98,
@@ -81,20 +82,28 @@ describe('2027 CSAT lookupScoreFromStd & lookupStdFromPercentile', () => {
       grade: 1,
     });
     expect(lookupScoreFromStd('화학Ⅱ', 69)).toMatchObject({
-      percentile: 98,
+      percentile: 96,
       grade: 1,
     });
 
-    // User-reported regression: 생윤 55 (5등급), 지구과학Ⅰ 57 (4등급), 국어 106 (5등급), 수학 123 (2등급)
-    const saeng55 = lookupScoreFromStd('생활과 윤리', 55);
-    expect(saeng55.grade).toBe(5);
-    expect(saeng55.percentile).toBeLessThan(62);
-    expect(saeng55.percentile).toBeGreaterThanOrEqual(41);
+    // User-reported regression against official 2027 KICE [별첨2]·[별첨4]:
+    // 국어 106 (5등급, 57%), 수학 123 (2등급, 89%), 생윤 55 (4등급, 60%), 지구과학Ⅰ 57 (4등급, 69%)
+    expect(lookupScoreFromStd('국어', 106)).toMatchObject({ grade: 5, percentile: 57 });
+    expect(lookupScoreFromStd('수학', 123)).toMatchObject({ grade: 2, percentile: 89 });
+    expect(lookupScoreFromStd('생활과 윤리', 55)).toMatchObject({ grade: 4, percentile: 60 });
+    expect(lookupScoreFromStd('지구과학Ⅰ', 57)).toMatchObject({ grade: 4, percentile: 69 });
 
-    const earth57 = lookupScoreFromStd('지구과학Ⅰ', 57);
-    expect(earth57.grade).toBe(4);
-    expect(earth57.percentile).toBeLessThan(78);
-    expect(earth57.percentile).toBeGreaterThanOrEqual(61);
+    // All 19 subjects have monotone 1-point percentiles ending at maxPercentile
+    const curves = Object.values(CSAT_2027_CURVES);
+    expect(curves.length).toBe(19);
+    for (const c of curves) {
+      expect(c.exactPercentiles).toBeDefined();
+      const vals = c.exactPercentiles!.values;
+      expect(vals[vals.length - 1]).toBe(c.maxPercentile);
+      for (let i = 1; i < vals.length; i++) {
+        expect(vals[i]).toBeGreaterThanOrEqual(vals[i - 1]);
+      }
+    }
   });
 
   it('inverse-maps percentile to monotonic stdScore', () => {
@@ -107,12 +116,23 @@ describe('2027 CSAT lookupScoreFromStd & lookupStdFromPercentile', () => {
 });
 
 describe('lookupConversionTable', () => {
-  it('returns exact anchor points and linearly interpolates intermediate percentiles', () => {
+  it('returns exact anchor points, split social/science tables, and linearly interpolates intermediate percentiles', () => {
     const table = DEFAULT_CONVERSION_TABLES[0];
     expect(lookupConversionTable(table, 95)).toBe(67.1);
     expect(lookupConversionTable(table, 97)).toBe(68.0);
     expect(lookupConversionTable(table, 96)).toBe(67.55);
     expect(lookupConversionTable(table, 95.5)).toBeCloseTo(67.32, 2);
+
+    const splitTable = {
+      id: 'split-test',
+      label: 'Split Test',
+      points: { 0: 30, 100: 70 },
+      socialPoints: { 0: 30, 100: 68 },
+      sciencePoints: { 0: 31, 100: 72 },
+    };
+    expect(lookupConversionTable(splitTable, 100, '사탐')).toBe(68);
+    expect(lookupConversionTable(splitTable, 100, '과탐')).toBe(72);
+    expect(lookupConversionTable(splitTable, 50, '과탐')).toBe(51.5);
   });
 });
 
@@ -681,5 +701,21 @@ describe('csvAdapter and nationwide dataset validation', () => {
     const hwaseong = calculateUniversityScore(topNat, formulaMap.get('R0953')!, undefined, DEFAULT_EXAM_STATS, DEFAULT_DATASET.conversionTables);
     expect(hwaseong.totalScore).toBeGreaterThan(500);
     expect(hwaseong.totalScore).toBeLessThanOrEqual(730);
+
+    // 6. Restored precise cutlines (200-scale univs), R0601 Dankook Med maxStd, isGroupMoved, and DEU 2027 convTable
+    const preciseDepts = DEFAULT_DATASET.departments.filter((d) => d.prevYear.cut70Score !== undefined && d.formulaId);
+    expect(preciseDepts.length).toBeGreaterThanOrEqual(2650);
+
+    const dankookMed = DEFAULT_DATASET.departments.find((d) => d.id === 'D1976')!;
+    const dankookUniv = DEFAULT_DATASET.universities.find((u) => u.id === dankookMed.universityId)!;
+    const dankookPred = predictDepartment(topNat, dankookMed, dankookUniv, formulaMap.get(dankookMed.formulaId!)!, DEFAULT_EXAM_STATS, DEFAULT_DATASET.conversionTables);
+    expect(dankookPred.mode).toBe('precise');
+    expect(dankookPred.myScore).toBeGreaterThan(900);
+
+    const cauMoved = DEFAULT_DATASET.departments.find((d) => d.id === 'D0336')!;
+    expect(cauMoved.isGroupMoved).toBe(true);
+
+    const deuConv = DEFAULT_DATASET.conversionTables.find((c) => c.id === 'conv-u036');
+    expect(deuConv?.label).toContain('2027 변표');
   });
 });

@@ -248,3 +248,21 @@
    - **변표 객체 파싱 버그 수정 (`scripts/build-dataset-from-master.mjs`)**: `buildLinearTable()`이 JSON 객체형 변표(세종·숙명·숭실·기준 변표 3종)를 빈 `{}`로 파싱하던 문제와 `conv-std-mid` 오타를 수정하고, 42개 변표 전체가 `0..100` 101키를 갖는지 빌드 시 `assert` 검증을 추가했다.
    - **표준점수 200점 고정분모 vs 최고표점 비율 분리 (`src/engine/types.ts`, `src/engine/calculator.ts`, `scripts/build-dataset-from-master.mjs`)**: `stdDenominator: 200 | 'maxStd'`를 도입해 세종대·고려대·경희대·한국외대·건국대·동국대·국민대·광운대 등 200점 기준 원점수 대학이 최고표점(139) 분모로 1.44배 과대계산되던 버그를 해결했다. 아울러 한양대(`R0012`~`R0014`, `R0487`) `scale`을 수능 90% 기준 `900점`으로, 경희대 예체능(`R0490`) 수학 미반영(`60/-/40`) 파싱을 보정했다.
    - **2027 확정 자동 백분위 분포 교체 (`src/data/scoreDistribution.ts`, `src/engine/scoreLookup.ts`, `src/components/ScoreInputPanel.tsx`)**: 탐구 17과목 임시 추정 함수(`buildInquiryCuts`)를 제거하고, 평가원 2027 확정 과목별 최고점·최고백분위 및 1~8등급 확정 표준점수/백분위로 교체했다(예: 생윤 55점 → `59% 5등급`, 지구과학Ⅰ 57점 → `71% 4등급`, 세종대 AI로봇학과 `667.48 vs 709.32` = `불합격`).
+
+
+---
+
+## A단계(정확도·신뢰도 완성) · B단계(2027 변표 점검/반영) 완료 (2026-12-13)
+
+1. **A-1. 정밀환산 572건 복원 및 잔여 척도 오차 정리 (`scripts/build-dataset-from-master.mjs`, `scripts/patch-cutlines.mjs`, `data/master/departments.csv`)**:
+   - `stdDenominator: 200` 수정 전에 `[scale-guard]`로 백분위 전용(`pctOnly`) 전환됐던 21개교 **572건**을 `raw_cut70_note`의 2026 원 환산점수로 복원했다(부산대 92·경북대 91·연세대 78·동아대 45·부경대 40·경성대 38·동국대 37·한국외대 36·한국해양대 28·전북대 25·홍익대 23·국민대 16 등). 정밀환산 학과가 **2,115 → 2,672건(+557건 순증)**으로 확대됐다.
+   - 단국대 천안 의·치·약(`R0601`) `표점만점` 키워드를 `maxStd` 분모로 보정(`697.5 → ~940`)했고, 실제 2026↔2027 척도 불일치 15건(경희대 예체능 `R0490` 9건, 을지대 성남·의정부 `R0546`/`R0547` 6건)은 8% 가드로 백분위 전용 전환해 잔여 8% 초과를 신한대 18건(상위2·한국사 선택 편차)으로 압축했다.
+   - `build-dataset-from-master.mjs`에 `conv-major-integrated` fallback 수정, 사·과탐 분리 변표(`socialPoints`/`sciencePoints`) 지원, `isGroupMoved` 플래그(**239건** 태깅), `updatedAt: 2026-12-13`을 반영했다.
+2. **A-2. 2027 평가원 공식 1점 단위 표준점수 도수분포표 탑재 (`src/data/scoreDistribution.ts`, `src/engine/scoreLookup.ts`)**:
+   - 교육부(`moe.go.kr`) 보도자료 `[별첨2] 2027 수능 등급구분 표준점수`와 `[별첨4] 2027 수능 표준점수 도수분포` 원본 xlsx에서 국어·수학·탐구 17과목(총 19과목)의 공식 등급컷 및 1점 단위 `exactPercentiles`를 추출·교차검증해 탑재했다(`국 106→57%(5)`, `수 123→89%(2)`, `생윤 55→60%(4)`, `지Ⅰ 57→69%(4)`).
+3. **B단계. 2027 탐구 변환표준점수 미공지 25개교 점검 및 반영 (`data/master/conversion_tables.csv`, `data/master/rules.csv`)**:
+   - 2026-12-13 기준 25개 미공지 대학 입학처 공지사항을 재점검해, **동의대학교(한의예과, `conv-u036`, `R0923`)**의 2027-12-11 공식 공지표(`100→69.24 ~ 0→30.53`, 101키 전수)를 신규 반영했다(공지완료 3교 → **4교**: 세종·숙명·숭실·동의).
+   - 나머지 24개교(연고서성한중경외시이건동·성균관대 영어표·광운·인하·아주·ERICA·경북·부산·전북·KAIST·GIST·가톨릭·차의과학 등)는 2026-12-13 현재 미공지 상태 확인(화성의과학대 입학처 홈페이지 접속 불가), 확인일을 `2026-12-13`으로 갱신했다.
+4. **A-3. 환산·백분위 병행 비교 및 주의 배지 UX 개선 (`AllDepartmentsTable.tsx`, `DepartmentExplorer.tsx`, `PredictionDetailCard.tsx`, `App.tsx`)**:
+   - 목록·탐색기·상세카드에 `군 이동`(239건)·`수능외요소`(852건) 배지 및 상세 경고 박스를 추가하고, 정밀환산 모드에서도 국·수·탐 백분위 70%컷 대비(`%p`) 병행 비교 및 환산·백분위 방향 차이 안내를 표시하며 브라우저 캐시 키를 `collegego.dataset.v7`로 갱신했다.
+5. **검증 결과**: `validate:master`, `sync:dataset`, `validate:data`(오류 0건, 경고 1건 `D4626`), `npm test`(18/18 통과), `npm run build`(`353.60 kB` / gzip `103.60 kB`) 전부 통과.

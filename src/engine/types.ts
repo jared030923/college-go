@@ -200,6 +200,7 @@ export interface DepartmentEntry {
   override?: DepartmentOverride;
   nonCsatFactor?: string;
   isCarryoverOnly?: boolean;
+  isGroupMoved?: boolean;
   convTableStatus?: '공지완료' | '미공지' | '미확인' | '불필요';
   prevYear: PrevYearCutline;
   dataSource: DataSourceTag;

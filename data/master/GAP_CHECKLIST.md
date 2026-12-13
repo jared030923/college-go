@@ -5,8 +5,8 @@
 ## 1. 전체 현황 요약
 - **공식 테이블 (`rules.csv`)**: **484개** 고유 환산 규칙 (고정비율 118 · 가변형 62 · 미확인 1 · 합계불일치 0)
 - **학과·입결 테이블 (`departments.csv`)**: **5362행** (학과단위 5361행 · 계열요약 1행 · 숫자 모집인원 확보 5362행)
-- **확보된 입결**: 환산점수 70%컷 **2115건** · 평균백분위 70%컷 **3124건** · 경쟁률 **3524건** · 충원인원 **3289건**
-- **변환표준점수 테이블 (`conversion_tables.csv`)**: 기본 참고표 3개 + 대학별 관리 대상 **38개교** (미공지/미확인 35개교 · 공지완료 3개교)
+- **확보된 입결**: 환산점수 70%컷 **2672건** · 평균백분위 70%컷 **3124건** · 경쟁률 **3524건** · 충원인원 **3289건**
+- **변환표준점수 테이블 (`conversion_tables.csv`)**: 기본 참고표 3개 + 대학별 관리 대상 **38개교** (미공지/미확인 34개교 · 공지완료 4개교)
 
 ---
 
@@ -85,6 +85,6 @@
 - `group-L-regional-private-chungcheong-jeolla-gangwon-jeju` **제주국제대학교** [미확인] (관련 규칙 0개)
 - `group-L-regional-private-chungcheong-jeolla-gangwon-jeju` **초당대학교** [불필요] (관련 규칙 0개)
 - `group-L-regional-private-chungcheong-jeolla-gangwon-jeju` **한림대학교** [불필요] (관련 규칙 0개)
-- `group-M-regional-private-gyeongsang` **동의대학교** [미공지] (관련 규칙 1개)
+- `group-M-regional-private-gyeongsang` **동의대학교** [공지완료] (관련 규칙 1개)
 - `group-O-remaining-4year` **우석대학교** [불필요] (관련 규칙 0개)
 - `group-O-remaining-4year` **화성의과학대학교** [미공지] (관련 규칙 1개)

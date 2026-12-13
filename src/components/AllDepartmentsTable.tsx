@@ -251,10 +251,22 @@ export const AllDepartmentsTable: React.FC<AllDepartmentsTableProps> = ({
                           변표미공지
                         </span>
                       )}
+                      {r.department.isGroupMoved && (
+                        <span className="rounded bg-orange-100 px-1.5 py-0.5 text-[10px] font-semibold text-orange-800">
+                          군 이동
+                        </span>
+                      )}
+                      {r.nonCsatWarning && (
+                        <span
+                          className="rounded bg-amber-100 px-1.5 py-0.5 text-[10px] font-semibold text-amber-800"
+                          title={r.nonCsatWarning}
+                        >
+                          수능외요소
+                        </span>
+                      )}
                     </div>
                     <div className="text-[11px] text-slate-500">
                       {r.university.region} · {r.department.college} · {r.department.admissionType}
-                      {r.nonCsatWarning ? ' · ⚠ 수능외요소' : ''}
                     </div>
                   </td>
                   <td className="px-2.5 py-2.5 whitespace-nowrap">
@@ -321,9 +333,25 @@ export const AllDepartmentsTable: React.FC<AllDepartmentsTableProps> = ({
                     )}
                   </td>
                   <td className="px-2.5 py-2.5 text-right text-slate-600 tabular-nums">
-                    {r.cut70PercentileAvg !== null
-                      ? `${r.cut70PercentileAvg.toFixed(1)}%`
-                      : '-'}
+                    {r.cut70PercentileAvg !== null ? (
+                      <div>
+                        <div>{r.cut70PercentileAvg.toFixed(1)}%</div>
+                        {r.percentileDiffFrom70 !== null && (
+                          <div
+                            className={`text-[10px] font-semibold ${
+                              r.percentileDiffFrom70 >= 0
+                                ? 'text-emerald-600'
+                                : 'text-rose-600'
+                            }`}
+                          >
+                            {r.percentileDiffFrom70 > 0 ? '+' : ''}
+                            {r.percentileDiffFrom70.toFixed(1)}%p
+                          </div>
+                        )}
+                      </div>
+                    ) : (
+                      '-'
+                    )}
                   </td>
                   <td className="px-2.5 py-2.5 text-center whitespace-nowrap">
                     <span

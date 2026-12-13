@@ -86,6 +86,11 @@ export const PredictionDetailCard: React.FC<PredictionDetailCardProps> = ({
                 2027 변표 미공지 — 참고 변표 적용
               </span>
             )}
+            {department.isGroupMoved && (
+              <span className="rounded-md bg-orange-100 px-2 py-0.5 font-semibold text-orange-800">
+                2026→2027 군 이동
+              </span>
+            )}
             <span className="rounded-md bg-violet-50 px-2 py-0.5 font-semibold text-violet-700">
               {department.admissionType}
             </span>
@@ -198,7 +203,11 @@ export const PredictionDetailCard: React.FC<PredictionDetailCardProps> = ({
               </div>
               <div className="text-xs opacity-80">
                 {result.mode === 'precise'
-                  ? `내 환산점수 ${result.myScore?.toFixed(2)}점 / ${result.scale}점 만점`
+                  ? `내 환산점수 ${result.myScore?.toFixed(2)}점 / ${result.scale}점 만점${
+                      result.percentileDiffFrom70 !== null
+                        ? ` · 참고: 국·수·탐 백분위 70%컷 대비 ${formatDiff(result.percentileDiffFrom70, '%p')}`
+                        : ''
+                    }`
                   : `내 국·수·탐 평균 백분위 ${result.myPercentileAvg.toFixed(2)}%`}
               </div>
             </div>
@@ -270,6 +279,31 @@ export const PredictionDetailCard: React.FC<PredictionDetailCardProps> = ({
         </div>
       )}
 
+      {department.isGroupMoved && (
+        <div className="flex items-start gap-2 rounded-xl border border-orange-200 bg-orange-50 p-3 text-xs text-orange-900">
+          <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-orange-600" />
+          <div>
+            <span className="font-bold">2026→2027 모집군 변경 학과: </span>
+            전년도와 모집군이 달라져 경쟁률·충원율·합격선이 변동될 수 있습니다.
+            {department.note ? ` (${department.note})` : ''}
+          </div>
+        </div>
+      )}
+
+      {result.mode === 'precise' &&
+        result.scoreDiffFrom70 !== null &&
+        result.percentileDiffFrom70 !== null &&
+        ((result.scoreDiffFrom70 >= 0 && result.percentileDiffFrom70 <= -2) ||
+          (result.scoreDiffFrom70 < 0 && result.percentileDiffFrom70 >= 2)) && (
+          <div className="flex items-start gap-2 rounded-xl border border-sky-200 bg-sky-50 p-3 text-xs text-sky-900">
+            <Info className="mt-0.5 h-4 w-4 shrink-0 text-sky-600" />
+            <div>
+              <span className="font-bold">환산점수·백분위 방향 차이 안내: </span>
+              2026→2027 표점 난이도 변화 또는 대학별 영역 반영비율·가산점 차이로 환산점수 여유({formatDiff(result.scoreDiffFrom70)})와 단순 백분위 평균({formatDiff(result.percentileDiffFrom70, '%p')})이 엇갈렸습니다. 아래 영역별 환산 상세 내역을 함께 확인하세요.
+            </div>
+          </div>
+        )}
+
       {/* Key Comparison Cards */}
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-3">
@@ -292,10 +326,21 @@ export const PredictionDetailCard: React.FC<PredictionDetailCardProps> = ({
         </div>
         <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-3">
           <div className="text-[11px] text-slate-500">전년도 백분위 70%컷</div>
-          <div className="mt-0.5 text-base font-bold text-slate-900 tabular-nums">
-            {result.cut70PercentileAvg !== null
-              ? `${result.cut70PercentileAvg.toFixed(1)}%`
-              : '미등록'}
+          <div className="mt-0.5 flex items-baseline gap-1.5 text-base font-bold text-slate-900 tabular-nums">
+            <span>
+              {result.cut70PercentileAvg !== null
+                ? `${result.cut70PercentileAvg.toFixed(1)}%`
+                : '미등록'}
+            </span>
+            {result.percentileDiffFrom70 !== null && (
+              <span
+                className={`text-xs font-semibold ${
+                  result.percentileDiffFrom70 >= 0 ? 'text-emerald-600' : 'text-rose-600'
+                }`}
+              >
+                ({formatDiff(result.percentileDiffFrom70, '%p')})
+              </span>
+            )}
           </div>
         </div>
       </div>

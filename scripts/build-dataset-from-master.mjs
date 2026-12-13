@@ -532,7 +532,7 @@ function main() {
   const convIdByUnivName = new Map();
 
   for (const row of convTbl.rows) {
-    const anchors =
+    const anchorsRaw =
       rawAnchorsById.get(row.conv_table_id) ??
       rawAnchorsById.get(row.fallback_table_id) ??
       fallbackAnchors;
@@ -543,13 +543,36 @@ function main() {
         ? `${row.university_name} 2027 변표`
         : `${row.university_name} (2027 ${row.status}·참고변표)`;
 
-    const points = buildLinearTable(anchors);
+    const hasSplit =
+      anchorsRaw &&
+      typeof anchorsRaw === 'object' &&
+      !Array.isArray(anchorsRaw) &&
+      (anchorsRaw.social || anchorsRaw.science);
+
+    let points;
+    let socialPoints;
+    let sciencePoints;
+
+    if (hasSplit) {
+      socialPoints = buildLinearTable(anchorsRaw.social ?? anchorsRaw.science);
+      sciencePoints = buildLinearTable(anchorsRaw.science ?? anchorsRaw.social);
+      assert.equal(Object.keys(socialPoints).length, 101, `Conversion table ${row.conv_table_id} (social) did not produce 101 points`);
+      assert.equal(Object.keys(sciencePoints).length, 101, `Conversion table ${row.conv_table_id} (science) did not produce 101 points`);
+      points = {};
+      for (let p = 0; p <= 100; p++) {
+        points[p] = Math.round(((socialPoints[p] + sciencePoints[p]) / 2) * 100) / 100;
+      }
+    } else {
+      points = buildLinearTable(anchorsRaw);
+    }
     assert.equal(Object.keys(points).length, 101, `Conversion table ${row.conv_table_id} did not produce 101 points`);
 
     conversionTables.push({
       id: row.conv_table_id,
       label,
       points,
+      ...(socialPoints ? { socialPoints } : {}),
+      ...(sciencePoints ? { sciencePoints } : {}),
     });
 
     if (!isBaseline && !convIdByUnivName.has(row.university_name)) {
@@ -712,7 +735,7 @@ function main() {
       '광주과학기술원',
       '한양대학교',
     ]);
-    const mentionsMaxStd = /최고점|최고표점|최고표준점수/.test(`${r.raw_scale || ''} ${r.raw_metric || ''}`);
+    const mentionsMaxStd = /최고점|최고표점|최고표준점수|표점만점/.test(`${r.raw_scale || ''} ${r.raw_metric || ''}`);
     const usesStd200 =
       !isRawWeighted &&
       !isStdRatio &&
@@ -731,7 +754,7 @@ function main() {
       conversionTableId =
         convIdByUnivName.get(univRec.name) ??
         convIdByUnivName.get(r.university_name) ??
-        'conv-std-mid';
+        'conv-major-integrated';
     }
 
     if (isRawWeighted) {
@@ -946,6 +969,7 @@ function main() {
     if (rule?.source_tier === '2차출처') notes.push(`2차 출처(${rule.missing_fields || '원문 대조 필요'})`);
 
     const collegeParts = [d.campus && d.campus !== univRec.name ? d.campus : ''].filter(Boolean);
+    const isGroupMoved = /군\s*이동|모집군\s*변경|군변경|군\s*변경/.test(d.raw_cut70_note || '');
 
     departments.push({
       id: d.dept_row_id,
@@ -958,6 +982,7 @@ function main() {
       formulaId: d.rule_id,
       ...(nonCsat ? { nonCsatFactor: nonCsat } : {}),
       ...(d.is_carryover_only === 'Y' ? { isCarryoverOnly: true } : {}),
+      ...(isGroupMoved ? { isGroupMoved: true } : {}),
       convTableStatus: validConvStatus,
       prevYear: {
         year,
@@ -977,7 +1002,7 @@ function main() {
 
   const bundle = {
     version: '3.0.0',
-    updatedAt: '2026-12-12',
+    updatedAt: '2026-12-13',
     examStats: DEFAULT_EXAM_STATS,
     conversionTables,
     universities,
