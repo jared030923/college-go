@@ -1019,4 +1019,64 @@ describe('csvAdapter and nationwide dataset validation', () => {
       expect(ulsanSpec.spec.eligibility?.gradeSumCutoff).toBeUndefined();
     }
   });
+
+  it('prevents midBal (~80%) from passing med/oriental schools and faithfully compiles Gachon/KU/SKKU/flexible formulas', () => {
+    const formulaMap = new Map(DEFAULT_DATASET.formulas.map((f) => [f.id, f]));
+    const univMap = new Map(DEFAULT_DATASET.universities.map((u) => [u.id, u]));
+
+    // 1. 한림대 의학과(R0892: scale 900), 고신대 의예(R0903: rawWeighted 700), 충북대 의예(D1660: effectiveScale 200), 상지대 한의(D4465: 976점)
+    for (const deptId of ['D4744', 'D4873', 'D1660', 'D4465']) {
+      const dept = DEFAULT_DATASET.departments.find((d) => d.id === deptId)!;
+      const pred = predictDepartment(
+        midBal,
+        dept,
+        univMap.get(dept.universityId)!,
+        formulaMap.get(dept.formulaId!)!,
+        DEFAULT_EXAM_STATS,
+        DEFAULT_DATASET.conversionTables
+      );
+      expect(pred.verdict).toBe('불합격');
+    }
+
+    // 2. 가천대 일반1(R0077) 40/30·20/10 4-variant bestOf & 의약(R0078) 탐구 2과목
+    const gachonGen1 = formulaMap.get('R0077')!;
+    expect(gachonGen1.kind).toBe('bestOf');
+    if (gachonGen1.kind === 'bestOf') {
+      expect(gachonGen1.variants.length).toBe(4);
+      expect(gachonGen1.variants.map((v) => v.weights)).toContainEqual({
+        korean: 40,
+        math: 30,
+        english: 20,
+        inquiry: 10,
+      });
+    }
+    const gachonMed = formulaMap.get('R0078')!;
+    if (gachonMed.kind === 'single') {
+      expect(gachonMed.spec.inquiryCount).toBe(2);
+    }
+
+    // 3. 고려대(R0006/R0007), 성균관대(R0009/R0483), 이화여대(R0491), 인하대(R0058), 한성대(R0533)
+    const kuHum = formulaMap.get('R0006')!;
+    if (kuHum.kind === 'single') {
+      expect(kuHum.spec.weights).toEqual({ korean: 35.7, math: 35.7, inquiry: 28.6 });
+    }
+    const skkuHum = formulaMap.get('R0009')!;
+    expect(skkuHum.kind).toBe('bestOf');
+    const inhaA = formulaMap.get('R0058')!;
+    expect(inhaA.kind).toBe('bestOf');
+    const hansung = formulaMap.get('R0533')!;
+    if (hansung.kind === 'single') {
+      expect(hansung.spec.topNWeights).toEqual([40, 30, 20, 10]);
+    }
+
+    // 4. 맞춤 추천: midBal 기준 의약학 일반/특별 학과 미추천 확인
+    const midPreds = predictAll(midBal, DEFAULT_DATASET);
+    const recs = recommendByGroup(
+      midPreds,
+      { region: '전체', track: '전체', onlyPrecise: false, excludeCarryover: true },
+      5
+    );
+    const allRecItems = recs.flatMap((g) => [...g.tiers.안정, ...g.tiers.적정, ...g.tiers.소신]);
+    expect(allRecItems.some((r) => /의예|의학과|치의|한의|약학|수의/.test(r.department.name))).toBe(false);
+  });
 });

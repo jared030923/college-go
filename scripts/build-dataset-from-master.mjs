@@ -418,6 +418,22 @@ function extractTopNWeights(rule) {
       return { topNCount: nums.length, topNWeights: [...nums].sort((a, b) => b - a) };
     }
   }
+  const ranked4Match = desc.match(
+    /우수\s*영역\s*순\s*(\d+(?:\.\d+)?)\s*%?\s*\/\s*(\d+(?:\.\d+)?)\s*%?\s*\/\s*(\d+(?:\.\d+)?)\s*%?\s*\/\s*(\d+(?:\.\d+)?)\s*%?/
+  );
+  if (ranked4Match) {
+    const arr = [1, 2, 3, 4].map((i) => Number(ranked4Match[i])).sort((a, b) => b - a);
+    return { topNCount: 4, topNWeights: arr };
+  }
+
+  const suwon3Match = desc.match(
+    /(\d+(?:\.\d+)?)\s*\/\s*(\d+(?:\.\d+)?)\s*\/\s*(\d+(?:\.\d+)?)\s*\(\s*상위\s*3개\s*영역/
+  );
+  if (suwon3Match) {
+    const arr = [1, 2, 3].map((i) => Number(suwon3Match[i])).sort((a, b) => b - a);
+    return { topNCount: 3, topNWeights: arr };
+  }
+
   // E.g. 성결대/협성대/중부대: "상위 2개 각 35% + 탐구 30%" -> nums=[35,30], double the "각" weight
   const eachMatch = rawW.match(/상위\s*2[^%]*?각\s*(\d+(?:\.\d+)?)\s*%[^%]*?(\d+(?:\.\d+)?)\s*%/);
   if (eachMatch) {
@@ -743,25 +759,34 @@ function main() {
       if (!(baseScore > 0 && baseScore < scale)) baseScore = 0;
     }
 
+    const rwText = r.raw_weights || '';
+    const isHallymNursing =
+      r.university_name === '한림대학교' &&
+      /국어[·・]수학\s*중\s*상위\s*35%\s*\/\s*하위\s*25%/.test(rwText);
+
     const isTopN =
       !isRawWeighted &&
+      !isHallymNursing &&
       (r.calc_mode === 'pick_top_n' ||
         r.formula_type === 'pick_top_n' ||
         r.formula_type === 'weighted_top_n' ||
         (wk === 0 &&
           wm === 0 &&
-          /우수영역순|우수순|상위\s*[23]개\s*영역|우수\s*[23]개\s*영역/.test(
-            `${r.formula_type} ${r.raw_weights}`
+          /우수\s*영역\s*순|우수영역순|우수순|상위\s*[23]개\s*영역|우수\s*[23]개\s*영역/.test(
+            `${r.formula_type} ${rwText}`
           )));
 
     // Parse English table before weight fallback so deduction/bonus rules don't lose 25% weight
-    const rwText = r.raw_weights || '';
     const rwMentionsEngBonus = /\/\s*가산/.test(rwText);
+    const rwHasFlexibleEngRatio =
+      /40\s*또는\s*30.*20\s*또는\s*10|우수\s*영역\s*순|국어[·・]수학\s*중\s*우수영역|수학[·・]탐구\s*중\s*우수영역|\((?:A형|유형1)\)\s*\/\s*\d+(?:\.\d+)?\((?:B형|유형2)\)/.test(
+        rwText
+      ) || isHallymNursing;
     const defaultEngMode = isSnuRaw
       ? 'deduction'
       : isRawWeighted || rwMentionsEngBonus
         ? 'bonus'
-        : we > 0 || isTopN
+        : we > 0 || isTopN || rwHasFlexibleEngRatio
           ? 'ratio'
           : 'deduction';
     const engParsed = parseGradeTable(r.raw_english_table, defaultEngMode);
@@ -774,10 +799,10 @@ function main() {
       wi = 0.8;
     } else if (wk === 0 && wm === 0 && we === 0 && wi === 0) {
       const kmEiMatch = rwText.match(
-        /(\d+(?:\.\d+)?)%[^/]*\/\s*(\d+(?:\.\d+)?)%[^/]*\/\s*(?:감점|가산|미반영|-)\s*\/\s*(\d+(?:\.\d+)?)%/
+        /(\d+(?:\.\d+)?)%\s*(?:\([^)]*\))?[^/]*\/\s*(\d+(?:\.\d+)?)%\s*(?:\([^)]*\))?[^/]*\/\s*(?:감점|가산|미반영|-)\s*\/\s*(\d+(?:\.\d+)?)%\s*(?:\([^)]*\))?/
       );
       const kNoMathEiMatch = rwText.match(
-        /(\d+(?:\.\d+)?)%[^/]*\/\s*-\s*\/\s*(?:감점|가산|미반영|-)\s*\/\s*(\d+(?:\.\d+)?)%/
+        /(\d+(?:\.\d+)?)%\s*(?:\([^)]*\))?[^/]*\/\s*-\s*\/\s*(?:감점|가산|미반영|-)\s*\/\s*(\d+(?:\.\d+)?)%\s*(?:\([^)]*\))?/
       );
       const fourSlashMatch = rwText.match(
         /^\s*(\d+(?:\.\d+)?)\s*%?\s*\/\s*(\d+(?:\.\d+)?)\s*%?\s*\/\s*(\d+(?:\.\d+)?)\s*%?\s*\/\s*(\d+(?:\.\d+)?)/
@@ -977,9 +1002,20 @@ function main() {
       ...(eligibility ? { eligibility } : {}),
     };
 
-    // Detect dual/best-of variants (e.g., Sogang A/B rawWeighted, Konkuk KU자유전공 A/B, Wonkwang Kor/Math top-1)
+    // Detect dual/best-of variants (e.g., Sogang A/B, Gachon 40/30·20/10, SKKU, Ewha, Inha/Kyonggi/KAU A/B)
     const rawMultPairs = [...rwText.matchAll(/([AB])형\s*국×(\d+(?:\.\d+)?)\+수×(\d+(?:\.\d+)?)\+탐합×(\d+(?:\.\d+)?)/g)];
     const dualPercentPairs = [...rwText.matchAll(/(\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)/g)];
+    const isGachonPair = /40\s*또는\s*30.*30\s*또는\s*40.*20\s*또는\s*10/.test(rwText);
+    const skkuKmMatch = rwText.match(
+      /국어[·・]수학\s*중\s*우수영역\s*(\d+(?:\.\d+)?)%\/(\d+(?:\.\d+)?)%\s*\/\s*탐구\s*(\d+(?:\.\d+)?)%[^/]*\/\s*영어\s*(\d+(?:\.\d+)?)%/
+    );
+    const skkuMiMatch = rwText.match(
+      /국어\s*(\d+(?:\.\d+)?)%\s*\/\s*수학[·・]탐구\s*중\s*우수영역\s*(\d+(?:\.\d+)?)%\/(\d+(?:\.\d+)?)%\s*\/\s*영어\s*(\d+(?:\.\d+)?)%/
+    );
+    const taggedSlashParts = rwText.split(/\s+\/\s+/).filter(Boolean);
+    const hasTaggedDual =
+      taggedSlashParts.length === 4 &&
+      taggedSlashParts.some((p) => /\((?:A형|유형1)\)\s*\/\s*\d+(?:\.\d+)?\((?:B형|유형2)\)/.test(p));
     const isBestKorMathTop1 =
       !isRawWeighted &&
       !isTopN &&
@@ -1015,7 +1051,79 @@ function main() {
         label: spec.label,
         variants,
       });
-    } else if (!isRawWeighted && !isTopN && (wk === 0 || wm === 0) && dualPercentPairs.length >= 2) {
+    } else if (isGachonPair) {
+      formulas.push({
+        kind: 'bestOf',
+        id: r.rule_id,
+        universityId: univRec.id,
+        label: spec.label,
+        variants: [
+          { ...spec, id: `${r.rule_id}-KE`, label: '국40·수30·영20·탐10', weights: { korean: 40, math: 30, english: 20, inquiry: 10 } },
+          { ...spec, id: `${r.rule_id}-KI`, label: '국40·수30·영10·탐20', weights: { korean: 40, math: 30, english: 10, inquiry: 20 } },
+          { ...spec, id: `${r.rule_id}-ME`, label: '국30·수40·영20·탐10', weights: { korean: 30, math: 40, english: 20, inquiry: 10 } },
+          { ...spec, id: `${r.rule_id}-MI`, label: '국30·수40·영10·탐20', weights: { korean: 30, math: 40, english: 10, inquiry: 20 } },
+        ],
+      });
+    } else if (skkuKmMatch) {
+      const [, a, b, inq, eng] = skkuKmMatch.map(Number);
+      formulas.push({
+        kind: 'bestOf',
+        id: r.rule_id,
+        universityId: univRec.id,
+        label: spec.label,
+        variants: [
+          { ...spec, id: `${r.rule_id}-A`, label: `국어 우수 (${a}/${b}/${eng}/${inq})`, weights: { korean: a, math: b, english: eng, inquiry: inq } },
+          { ...spec, id: `${r.rule_id}-B`, label: `수학 우수 (${b}/${a}/${eng}/${inq})`, weights: { korean: b, math: a, english: eng, inquiry: inq } },
+        ],
+      });
+    } else if (skkuMiMatch) {
+      const [, kor, a, b, eng] = skkuMiMatch.map(Number);
+      formulas.push({
+        kind: 'bestOf',
+        id: r.rule_id,
+        universityId: univRec.id,
+        label: spec.label,
+        variants: [
+          { ...spec, id: `${r.rule_id}-A`, label: `수학 우수 (${kor}/${a}/${eng}/${b})`, weights: { korean: kor, math: a, english: eng, inquiry: b } },
+          { ...spec, id: `${r.rule_id}-B`, label: `탐구 우수 (${kor}/${b}/${eng}/${a})`, weights: { korean: kor, math: b, english: eng, inquiry: a } },
+        ],
+      });
+    } else if (isHallymNursing) {
+      formulas.push({
+        kind: 'bestOf',
+        id: r.rule_id,
+        universityId: univRec.id,
+        label: spec.label,
+        variants: [
+          { ...spec, id: `${r.rule_id}-K`, label: '국어 우수 (35/25/20/20)', weights: { korean: 35, math: 25, english: 20, inquiry: 20 } },
+          { ...spec, id: `${r.rule_id}-M`, label: '수학 우수 (25/35/20/20)', weights: { korean: 25, math: 35, english: 20, inquiry: 20 } },
+        ],
+      });
+    } else if (hasTaggedDual) {
+      const aW = [];
+      const bW = [];
+      for (const part of taggedSlashParts) {
+        const dm = part.match(/(\d+(?:\.\d+)?)\((?:A형|유형1)\)\s*\/\s*(\d+(?:\.\d+)?)\((?:B형|유형2)\)/);
+        if (dm) {
+          aW.push(Number(dm[1]));
+          bW.push(Number(dm[2]));
+        } else {
+          const singleNum = Number(part.replace(/[^0-9.]/g, ''));
+          aW.push(singleNum);
+          bW.push(singleNum);
+        }
+      }
+      formulas.push({
+        kind: 'bestOf',
+        id: r.rule_id,
+        universityId: univRec.id,
+        label: spec.label,
+        variants: [
+          { ...spec, id: `${r.rule_id}-A`, label: `A형 (${aW.join('/')})`, weights: { korean: aW[0], math: aW[1], english: aW[2], inquiry: aW[3] } },
+          { ...spec, id: `${r.rule_id}-B`, label: `B형 (${bW.join('/')})`, weights: { korean: bW[0], math: bW[1], english: bW[2], inquiry: bW[3] } },
+        ],
+      });
+    } else if (!isRawWeighted && !isTopN && dualPercentPairs.length >= 2) {
       const variants = dualPercentPairs.slice(0, 3).map((m, idx) => ({
         ...spec,
         id: `${r.rule_id}-${idx === 0 ? 'A' : idx === 1 ? 'B' : 'C'}`,

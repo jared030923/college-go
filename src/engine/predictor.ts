@@ -206,14 +206,25 @@ export function predictDepartment(
         ? prevYear.additionalPassRank / prevYear.quota
         : 0.5;
 
-    // Calibrated cut spreads relative to formula scale & turnover rate
+    // Calibrated cut spreads relative to effective scoring band (scale - baseScore) & turnover rate
+    const primarySpec = formula
+      ? formula.kind === 'single'
+        ? formula.spec
+        : formula.variants[0]
+      : undefined;
+    const baseScore =
+      primarySpec?.baseScore && primarySpec.baseScore > 0 && primarySpec.baseScore < scale
+        ? primarySpec.baseScore
+        : 0;
+    const effectiveScale = Math.max(scale - baseScore, 1);
+
     const spreadFirst = round2(
-      scale * (0.0025 + Math.min(turnoverRatio, 2.5) * 0.0022)
+      effectiveScale * (0.0025 + Math.min(turnoverRatio, 2.5) * 0.0022)
     );
     const spreadFinal = round2(
-      scale * (0.002 + Math.min(turnoverRatio, 2.5) * 0.0018)
+      effectiveScale * (0.002 + Math.min(turnoverRatio, 2.5) * 0.0018)
     );
-    const riskMargin = round2(scale * 0.0075);
+    const riskMargin = round2(effectiveScale * 0.0075);
 
     const estimatedFirstPassCut =
       prevYear.estimatedFirstPassScore ?? round2(effectiveCut70 + spreadFirst);

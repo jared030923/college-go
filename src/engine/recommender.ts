@@ -21,6 +21,8 @@ export interface GroupRecommendation {
 
 const GROUPS: ('가' | '나' | '다')[] = ['가', '나', '다'];
 const TIERS: RecommendTier[] = ['안정', '적정', '소신'];
+const SPECIAL_ADMISSION_RE =
+  /농어촌|저소득|기초|장애인|만학도|서해|군사|국가보훈|지역의사|특성화|기회균형|다자녀|특수교육|사회배려/;
 
 function toTier(verdict: PredictionResult['verdict']): RecommendTier | null {
   if (verdict === '최초합' || verdict === '추합 안정') return '안정';
@@ -64,6 +66,7 @@ export function recommendByGroup(
   for (const r of results) {
     if (!r.eligible || r.mode === 'no-cutline') continue;
     if (r.department.group === '군외') continue;
+    if (SPECIAL_ADMISSION_RE.test(`${r.department.admissionType} ${r.department.name}`)) continue;
     if (filter.region !== '전체' && r.university.region !== filter.region) continue;
     if (filter.track !== '전체' && r.department.track !== filter.track) continue;
     if (filter.onlyPrecise && r.mode !== 'precise') continue;
