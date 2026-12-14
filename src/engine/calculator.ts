@@ -7,6 +7,7 @@ import type {
   EligibilityRule,
   ExamStats,
   FormulaProfile,
+  GradeCutoffArea,
   GradeTableRule,
   InquiryCategory,
   InquiryMetric,
@@ -93,7 +94,8 @@ export function applyDepartmentOverride(
     override.requiredInquiryCategory ||
     override.minInquiryCategoryCount !== undefined ||
     override.minHistoryGrade !== undefined ||
-    override.minEnglishGrade !== undefined
+    override.minEnglishGrade !== undefined ||
+    override.gradeSumCutoff !== undefined
       ? {
           ...base.eligibility,
           ...(override.requiredMath ? { requiredMath: override.requiredMath } : {}),
@@ -108,6 +110,9 @@ export function applyDepartmentOverride(
             : {}),
           ...(override.minEnglishGrade !== undefined
             ? { minEnglishGrade: override.minEnglishGrade }
+            : {}),
+          ...(override.gradeSumCutoff !== undefined
+            ? { gradeSumCutoff: override.gradeSumCutoff }
             : {}),
         }
       : undefined;
@@ -179,6 +184,37 @@ export function checkEligibility(
     reasons.push(
       `영어 최저등급 미충족 (${eligibility.minEnglishGrade}등급 이내 필수, 현재 ${score.english.grade}등급)`
     );
+  }
+
+  if (eligibility.gradeSumCutoff) {
+    const c = eligibility.gradeSumCutoff;
+    const inqG =
+      c.inquiryMode === 'best1'
+        ? Math.min(score.inquiry1.grade, score.inquiry2.grade)
+        : c.inquiryMode === 'avgFloor'
+          ? Math.floor((score.inquiry1.grade + score.inquiry2.grade) / 2)
+          : (score.inquiry1.grade + score.inquiry2.grade) / 2;
+    const areaGrade: Record<GradeCutoffArea, number> = {
+      korean: score.korean.grade,
+      math: score.math.grade,
+      english: score.english.grade,
+      inquiry: inqG,
+    };
+    const req = c.requiredAreas ?? [];
+    const reqSum = req.reduce((acc, a) => acc + areaGrade[a], 0);
+    const remainingCount = Math.max(0, c.count - req.length);
+    const otherGrades = c.areas
+      .filter((a) => !req.includes(a))
+      .map((a) => areaGrade[a])
+      .sort((a, b) => a - b)
+      .slice(0, remainingCount);
+    const actualSum = reqSum + otherGrades.reduce((acc, v) => acc + v, 0);
+    if (actualSum > c.maxSum + 1e-9) {
+      const sumText = Number.isInteger(actualSum) ? String(actualSum) : actualSum.toFixed(1);
+      reasons.push(
+        `수능 최저학력기준 미충족 (${c.label ?? `${c.count}개 영역 합 ${c.maxSum}등급 이내`}, 현재 ${sumText}등급)`
+      );
+    }
   }
 
   return reasons;

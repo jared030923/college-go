@@ -472,10 +472,10 @@ function parseBonusesAndEligibility(raw) {
   const bonuses = {};
   const eligibility = {};
 
-  if (/미적분?\s*[/·,또는]\s*기하\s*필수|미적·?기하?\s*필수/.test(raw)) {
+  if (/미적분?\s*[/·,또는]\s*기하\s*필수|미적·?기하?\s*필수|미기\s*\+\s*과탐\s*2?\s*필수/.test(raw)) {
     eligibility.requiredMath = ['미적분', '기하'];
   }
-  if (/과탐\s*(?:2과목\s*)?필수|과학탐구\s*(?:2과목\s*)?필수|과탐\s*지정/.test(raw)) {
+  if (/과탐\s*(?:2\s*과목\s*|2)?\s*필수|과학탐구\s*(?:2과목\s*)?필수|과탐\s*지정/.test(raw)) {
     eligibility.requiredInquiryCategory = '과탐';
     eligibility.minInquiryCategoryCount = raw.includes('1과목') ? 1 : 2;
   } else if (/사탐\s*(?:2과목\s*)?필수|사회탐구\s*(?:2과목\s*)?필수/.test(raw)) {
@@ -485,11 +485,55 @@ function parseBonusesAndEligibility(raw) {
 
   for (const clause of raw.split(/[;.\n]/)) {
     const c = clause.trim();
-    if (!c || /합\s*\d|지역|농어촌|저소득|기초|강원인재|수급자/.test(c)) continue;
+    if (!c || /지역의사|지역의료|농어촌|저소득|기초|강원인재|수급자|간호학과\s*최저|의예\s*수포함/.test(c)) {
+      continue;
+    }
     const engMinMatch = c.match(/영어\s*(\d)\s*등급\s*이내/);
     if (engMinMatch) eligibility.minEnglishGrade = Number(engMinMatch[1]);
     const histMinMatch = c.match(/한국사\s*(\d)\s*등급\s*이내/);
     if (histMinMatch) eligibility.minHistoryGrade = Number(histMinMatch[1]);
+
+    const mathSciFloor = c.match(/수학\+과탐\(평균절사\)\s*합\s*(\d+)/);
+    if (mathSciFloor) {
+      const maxSum = Number(mathSciFloor[1]);
+      eligibility.gradeSumCutoff = {
+        areas: ['math', 'inquiry'],
+        requiredAreas: ['math', 'inquiry'],
+        count: 2,
+        maxSum,
+        inquiryMode: 'avgFloor',
+        label: `수학+과탐(평균절사) 합 ${maxSum} 이내`,
+      };
+      continue;
+    }
+
+    const oneOfKme = c.match(/국[·・]?수[·・]?영\s*중\s*1개\s*(\d+)\s*등급\s*이내/);
+    if (oneOfKme) {
+      const maxSum = Number(oneOfKme[1]);
+      eligibility.gradeSumCutoff = {
+        areas: ['korean', 'math', 'english'],
+        count: 1,
+        maxSum,
+        label: `국·수·영 중 1개 ${maxSum}등급 이내`,
+      };
+      continue;
+    }
+
+    const nSumM = c.match(/(?:수학\s*포함\s*)?(\d+)\s*(?:개\s*등급)?합\s*(\d+)/);
+    if (nSumM) {
+      const count = Number(nSumM[1]);
+      const maxSum = Number(nSumM[2]);
+      const requireMath = /수학\s*포함/.test(c);
+      const inquiryMode = /탐\(?1|탐1|과\s*1/.test(c) ? 'best1' : 'avg';
+      eligibility.gradeSumCutoff = {
+        areas: ['korean', 'math', 'english', 'inquiry'],
+        ...(requireMath ? { requiredAreas: ['math'] } : {}),
+        count,
+        maxSum,
+        inquiryMode,
+        label: `${requireMath ? '수학 포함 ' : ''}${count}합 ${maxSum} 이내(${inquiryMode === 'best1' ? '탐1' : '탐2평균'})`,
+      };
+    }
   }
 
   // Math bonus % (exclude 필수 lines)
@@ -1144,6 +1188,42 @@ function main() {
     const collegeParts = [d.campus && d.campus !== univRec.name ? d.campus : ''].filter(Boolean);
     const isGroupMoved = /군\s*이동|모집군\s*변경|군변경|군\s*변경/.test(d.raw_cut70_note || '');
 
+    let override;
+    if (d.rule_id === 'R0705' && d.department_name.includes('의예')) {
+      const isDent = d.department_name.includes('치의예');
+      override = isDent
+        ? {
+            minHistoryGrade: 4,
+            gradeSumCutoff: {
+              areas: ['korean', 'math', 'english', 'inquiry'],
+              requiredAreas: ['math'],
+              count: 3,
+              maxSum: 5,
+              inquiryMode: 'avg',
+              label: '수학 포함 3합 5 이내',
+            },
+          }
+        : {
+            gradeSumCutoff: {
+              areas: ['korean', 'math', 'english', 'inquiry'],
+              requiredAreas: ['math'],
+              count: 3,
+              maxSum: 4,
+              inquiryMode: 'avg',
+              label: '수학 포함 3합 4 이내',
+            },
+          };
+    } else if (d.rule_id === 'R0953' && d.department_name.includes('간호')) {
+      override = {
+        gradeSumCutoff: {
+          areas: ['korean', 'math', 'english'],
+          count: 2,
+          maxSum: 10,
+          label: '국·수·영 중 2합 10 이내',
+        },
+      };
+    }
+
     departments.push({
       id: d.dept_row_id,
       universityId: univRec.id,
@@ -1153,6 +1233,7 @@ function main() {
       track: inferTrack(d.department_name, collegeParts.join(' '), rule?.formula_type ?? '', rule?.metric_type ?? ''),
       admissionType: d.admission_type || '일반전형',
       formulaId: d.rule_id,
+      ...(override ? { override } : {}),
       ...(nonCsat ? { nonCsatFactor: nonCsat } : {}),
       ...(d.is_carryover_only === 'Y' ? { isCarryoverOnly: true } : {}),
       ...(isGroupMoved ? { isGroupMoved: true } : {}),

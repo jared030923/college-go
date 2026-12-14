@@ -100,12 +100,24 @@ export interface BonusRule {
   scienceIIDoubleFlat?: number;
 }
 
+export type GradeCutoffArea = 'korean' | 'math' | 'english' | 'inquiry';
+
+export interface GradeSumCutoff {
+  areas: GradeCutoffArea[];
+  requiredAreas?: GradeCutoffArea[];
+  count: number;
+  maxSum: number;
+  inquiryMode?: 'best1' | 'avg' | 'avgFloor';
+  label?: string;
+}
+
 export interface EligibilityRule {
   requiredMath?: MathSubject[];
   requiredInquiryCategory?: InquiryCategory;
   minInquiryCategoryCount?: number;
   minHistoryGrade?: number;
   minEnglishGrade?: number;
+  gradeSumCutoff?: GradeSumCutoff;
 }
 
 export interface SingleFormulaSpec {
@@ -176,6 +188,7 @@ export interface DepartmentOverride {
   minInquiryCategoryCount?: number;
   minHistoryGrade?: number;
   minEnglishGrade?: number;
+  gradeSumCutoff?: GradeSumCutoff;
   inquiryCount?: 1 | 2;
   allowSecondLangReplace?: boolean;
   bonuses?: BonusRule;

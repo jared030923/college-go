@@ -947,4 +947,76 @@ describe('csvAdapter and nationwide dataset validation', () => {
     expect(jejuOut.scale).toBe(860);
     expect(univMap.get('u-050')?.name).toBe('제주국제대학교');
   });
+
+  it('enforces combined grade-sum (N합 M) CSAT cutoffs accurately without false positives on special-admission notes', () => {
+    const formulaMap = new Map(DEFAULT_DATASET.formulas.map((f) => [f.id, f]));
+
+    // 1. 경북대 모바일AI공학 (R0677): 수학 + 과탐(평균절사) 합 3 이내
+    const knuAi = formulaMap.get('R0677')!;
+    const knuPass: StudentScore = {
+      ...topNat,
+      math: { ...topNat.math, grade: 1 },
+      inquiry1: { ...topNat.inquiry1, grade: 2 },
+      inquiry2: { ...topNat.inquiry2, grade: 3 }, // avg 2.5 -> floor 2 -> 1+2=3 (pass)
+    };
+    expect(calculateUniversityScore(knuPass, knuAi, undefined, DEFAULT_EXAM_STATS, DEFAULT_DATASET.conversionTables).eligible).toBe(true);
+    const knuFail: StudentScore = {
+      ...knuPass,
+      inquiry1: { ...topNat.inquiry1, grade: 3 },
+      inquiry2: { ...topNat.inquiry2, grade: 3 }, // 1+3=4 > 3 (fail)
+    };
+    const knuFailOut = calculateUniversityScore(knuFail, knuAi, undefined, DEFAULT_EXAM_STATS, DEFAULT_DATASET.conversionTables);
+    expect(knuFailOut.eligible).toBe(false);
+    expect(knuFailOut.ineligibleReasons.some((r) => r.includes('수학+과탐(평균절사) 합 3 이내'))).toBe(true);
+
+    // 2. 춘천교육대학교 (R0977): 국·수·영·탐1 중 3합 14 이내
+    const cnue = formulaMap.get('R0977')!;
+    const cnuePass: StudentScore = {
+      ...midBal,
+      korean: { ...midBal.korean, grade: 5 },
+      math: { ...midBal.math, grade: 4 },
+      english: { grade: 5 },
+      inquiry1: { ...midBal.inquiry1, grade: 6 },
+      inquiry2: { ...midBal.inquiry2, grade: 7 }, // best 3 of [5,4,5,6] = 4+5+5 = 14 (pass)
+    };
+    expect(calculateUniversityScore(cnuePass, cnue, undefined, DEFAULT_EXAM_STATS, DEFAULT_DATASET.conversionTables).eligible).toBe(true);
+    const cnueFail: StudentScore = {
+      ...cnuePass,
+      korean: { ...midBal.korean, grade: 6 }, // best 3 of [6,4,5,6] = 4+5+6 = 15 (fail)
+    };
+    expect(calculateUniversityScore(cnueFail, cnue, undefined, DEFAULT_EXAM_STATS, DEFAULT_DATASET.conversionTables).eligible).toBe(false);
+
+    // 3. 부산대 의예(D3472: 수포함 3합4) vs 치의예(D3475: 수포함 3합5 + 한국사4)
+    const pnuMed = DEFAULT_DATASET.departments.find((d) => d.id === 'D3472')!;
+    const pnuDent = DEFAULT_DATASET.departments.find((d) => d.id === 'D3475')!;
+    const pnuFormula = formulaMap.get('R0705')!;
+    const scoreSum5: StudentScore = {
+      ...topNat,
+      korean: { ...topNat.korean, grade: 2 },
+      math: { ...topNat.math, grade: 2 },
+      english: { grade: 1 },
+      history: { grade: 3 }, // sum = math(2) + eng(1) + kor(2) = 5
+    };
+    expect(calculateUniversityScore(scoreSum5, pnuFormula, pnuMed.override, DEFAULT_EXAM_STATS, DEFAULT_DATASET.conversionTables).eligible).toBe(false);
+    expect(calculateUniversityScore(scoreSum5, pnuFormula, pnuDent.override, DEFAULT_EXAM_STATS, DEFAULT_DATASET.conversionTables).eligible).toBe(true);
+
+    // 4. 화성의과학대 간호(D5357: 국수영 2합10) vs 의료경영(D5351: 무최저)
+    const hwNursing = DEFAULT_DATASET.departments.find((d) => d.id === 'D5357')!;
+    const hwMgmt = DEFAULT_DATASET.departments.find((d) => d.id === 'D5351')!;
+    const hwFormula = formulaMap.get('R0953')!;
+    const lowGrades: StudentScore = {
+      ...midBal,
+      korean: { ...midBal.korean, grade: 6 },
+      math: { ...midBal.math, grade: 5 },
+      english: { grade: 6 }, // best 2 of [6,5,6] = 11 > 10
+    };
+    expect(calculateUniversityScore(lowGrades, hwFormula, hwNursing.override, DEFAULT_EXAM_STATS, DEFAULT_DATASET.conversionTables).eligible).toBe(false);
+    expect(calculateUniversityScore(lowGrades, hwFormula, hwMgmt.override, DEFAULT_EXAM_STATS, DEFAULT_DATASET.conversionTables).eligible).toBe(true);
+
+    // 5. 울산대 의예 일반(R0717): 3합5는 지역의사 전용이므로 일반전형은 gradeSumCutoff 미적용 확인
+    const ulsanSpec = formulaMap.get('R0717')!;
+    if (ulsanSpec.kind === 'single') {
+      expect(ulsanSpec.spec.eligibility?.gradeSumCutoff).toBeUndefined();
+    }
+  });
 });

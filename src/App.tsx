@@ -40,7 +40,7 @@ import type {
 
 const STORAGE_KEYS = {
   score: 'collegego.score.v4',
-  dataset: 'collegego.dataset.v10',
+  dataset: 'collegego.dataset.v11',
   slots: 'collegego.portfolioSlots.v4',
   savedPortfolios: 'collegego.savedPortfolios.v4',
   compareIds: 'collegego.compare.v1',

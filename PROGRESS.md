@@ -333,3 +333,5 @@
 3. **모바일(375px) 레이아웃 개선 (`App.tsx`, `PortfolioPanel.tsx`, `CompareModal.tsx`, `shareUrl.ts`)**:
    - 상단 탭 모바일 단축 라벨(`정밀 예측`/`전체 탐색`)·`whitespace-nowrap`·`break-keep` 적용, 포트폴리오 저장 입력칸 너비 확장(`w-40`), 비교 모달 좌측 `비교 항목` 열 가로 스크롤 고정(`sticky left-0`), 캐시/공유 버전 `v10` 갱신.
 4. **검증**: `validate:master`, `sync:dataset`, `validate:data`(오류 0·경고 0), `npm test`(21/21 통과), `npm run build` 전부 통과.
+5. **합산 등급 최저(`N합 M`) 자동 판정 추가 (`types.ts`, `calculator.ts`, `build-dataset-from-master.mjs`, `shareUrl.ts`)**:
+   - 전형 공통 `gradeSumCutoff` 지원(일반전형 vs 특별전형 조건부 최저 엄격 분리): 경북대 모바일AI공학(`수학+과탐 평균절사 합 3`), 춘천교대(`3합 14`), 우석대 한의·약학·한약·간호(`3합 7`/`3합 9`/`2합 12`), 영남대·경남대 군사학과(`1개 5등급`), 부산대 의예(`수포함 3합 4`)·치의예(`수포함 3합 5+한국사 4`), 화성의과학대 간호(`2합 10`), + `미기+과탐2 필수` 표기 인식 보강. 캐시/공유 버전 `v11` 갱신, `22/22` 테스트·빌드 통과.
