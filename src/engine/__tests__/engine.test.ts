@@ -621,13 +621,15 @@ describe('csvAdapter and nationwide dataset validation', () => {
       expect(res.breakdown.find((b) => b.area === '영어')?.contribution ?? 0).toBeGreaterThan(0);
     }
 
-    // 3. topN rules previously missed when calc_mode='percentile': 한세대(R0553), 신한대(R0543)
-    for (const rid of ['R0553', 'R0543']) {
-      const f = formulaMap.get(rid)!;
-      expect(f.kind).toBe('single');
-      if (f.kind === 'single') {
-        expect(f.spec.selectionMode).toBe('topN');
-      }
+    // 3. topN rules previously missed when calc_mode='percentile': 신한대(R0543) topN, 한세대(R0553) bestOf(국/수1 40+영30+탐30)
+    const r0543 = formulaMap.get('R0543')!;
+    expect(r0543.kind).toBe('single');
+    if (r0543.kind === 'single') {
+      expect(r0543.spec.selectionMode).toBe('topN');
+    }
+    const r0553 = formulaMap.get('R0553')!;
+    expect(r0553.kind).toBe('bestOf');
+    for (const f of [r0543, r0553]) {
       const res = calculateUniversityScore(
         { ...midBal, english: { grade: 2 } },
         f,
@@ -1078,5 +1080,63 @@ describe('csvAdapter and nationwide dataset validation', () => {
     );
     const allRecItems = recs.flatMap((g) => [...g.tiers.안정, ...g.tiers.적정, ...g.tiers.소신]);
     expect(allRecItems.some((r) => /의예|의학과|치의|한의|약학|수의/.test(r.department.name))).toBe(false);
+  });
+
+  it('keeps English/Inquiry weights fixed in Kor/Math-pool rules like Catholic Gen1/Gen2 (v13)', () => {
+    const formulaMap = new Map(DEFAULT_DATASET.formulas.map((f) => [f.id, f]));
+
+    // 1. 모든 국/수 상위 풀 + 고정 영어·탐구 9개 규칙이 2-변형 bestOf(topN 미사용)로 컴파일되는지 검증
+    for (const id of ['R0528', 'R0534', 'R0537', 'R0553', 'R0690', 'R0861', 'R0862', 'R0893', 'R0937']) {
+      const f = formulaMap.get(id)!;
+      expect(f.kind).toBe('bestOf');
+      if (f.kind === 'bestOf') {
+        expect(f.variants.length).toBe(2);
+        for (const v of f.variants) {
+          expect(v.selectionMode).toBeUndefined();
+        }
+      }
+    }
+
+    // 2. 가톨릭대 일반전형Ⅱ(R0537): 국/수 중 상위1 40% + 영어 30% + 탐구(1) 30%
+    // 영어 1등급(100)이 국어(80)·수학(70)보다 높아도 영어가 40%를 가져가지 않고 고정 30%만 반영:
+    // (80*0.4 + 100*0.3 + 75*0.3) * 10 = 845점 (구 버그 시 100*0.4+80*0.3+75*0.3 = 865점)
+    const sampleScore: StudentScore = {
+      ...midBal,
+      korean: { subject: '화법과 작문', stdScore: 118, percentile: 80, grade: 3 },
+      math: { subject: '확률과 통계', stdScore: 112, percentile: 70, grade: 4 },
+      english: { grade: 1 },
+      inquiry1: { subject: '생활과 윤리', category: '사탐', stdScore: 59, percentile: 75, grade: 3 },
+      inquiry2: { subject: '사회·문화', category: '사탐', stdScore: 50, percentile: 50, grade: 5 },
+      history: { grade: 2 },
+    };
+    const cath2 = formulaMap.get('R0537')!;
+    const out2 = calculateUniversityScore(
+      sampleScore,
+      cath2,
+      undefined,
+      DEFAULT_EXAM_STATS,
+      DEFAULT_DATASET.conversionTables
+    );
+    expect(out2.totalScore).toBe(845);
+    expect(out2.selectedVariantLabel).toContain('국어 채택형');
+
+    // 3. 가톨릭대 일반전형Ⅰ(R0534): 국/수 중 상위 35%/25% + 영어 20% + 탐구(1) 20%
+    // 수학이 88, 국어가 76, 영어 1등급(100)이면 영어 20% 고정·수학 35%·국어 25%·탐구 20%:
+    // (76*0.25 + 88*0.35 + 100*0.2 + 75*0.2) * 10 = (19 + 30.8 + 20 + 15) * 10 = 848점
+    const mathBetterScore: StudentScore = {
+      ...sampleScore,
+      korean: { subject: '화법과 작문', stdScore: 115, percentile: 76, grade: 3 },
+      math: { subject: '확률과 통계', stdScore: 122, percentile: 88, grade: 2 },
+    };
+    const cath1 = formulaMap.get('R0534')!;
+    const out1 = calculateUniversityScore(
+      mathBetterScore,
+      cath1,
+      undefined,
+      DEFAULT_EXAM_STATS,
+      DEFAULT_DATASET.conversionTables
+    );
+    expect(out1.totalScore).toBe(848);
+    expect(out1.selectedVariantLabel).toContain('수학 우수');
   });
 });

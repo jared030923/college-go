@@ -760,13 +760,20 @@ function main() {
     }
 
     const rwText = r.raw_weights || '';
-    const isHallymNursing =
-      r.university_name === '한림대학교' &&
-      /국어[·・]수학\s*중\s*상위\s*35%\s*\/\s*하위\s*25%/.test(rwText);
+    const kmTop1FixedMatch = rwText.match(
+      /(?:국어|국)[·・,/]?(?:수학|수)\s*중\s*상위\s*1(?:개\s*영역)?\s*(\d+(?:\.\d+)?)%\s*\+\s*영어\s*(\d+(?:\.\d+)?)%\s*\+\s*탐구(?:\([^)]*\))?\s*(\d+(?:\.\d+)?)%/
+    );
+    const isMokpoKorMathTop1 =
+      r.university_name === '목포가톨릭대학교' &&
+      /국(?:어)?\/수(?:학)?(?:\s*중)?\s*상위\s*1/.test(rwText);
+    const kmRankedFixedMatch = rwText.match(
+      /(?:국어|국)[·・,/]?(?:수학|수)\s*중\s*상위\s*(\d+(?:\.\d+)?)%\s*\/\s*(?:하위\s*)?(\d+(?:\.\d+)?)%\s*\+\s*영어\s*(\d+(?:\.\d+)?)%\s*\+\s*탐구(?:\([^)]*\))?\s*(\d+(?:\.\d+)?)%/
+    );
+    const hasKmFixedPool = Boolean(kmTop1FixedMatch || isMokpoKorMathTop1 || kmRankedFixedMatch);
 
     const isTopN =
       !isRawWeighted &&
-      !isHallymNursing &&
+      !hasKmFixedPool &&
       (r.calc_mode === 'pick_top_n' ||
         r.formula_type === 'pick_top_n' ||
         r.formula_type === 'weighted_top_n' ||
@@ -781,7 +788,7 @@ function main() {
     const rwHasFlexibleEngRatio =
       /40\s*또는\s*30.*20\s*또는\s*10|우수\s*영역\s*순|국어[·・]수학\s*중\s*우수영역|수학[·・]탐구\s*중\s*우수영역|\((?:A형|유형1)\)\s*\/\s*\d+(?:\.\d+)?\((?:B형|유형2)\)/.test(
         rwText
-      ) || isHallymNursing;
+      ) || hasKmFixedPool;
     const defaultEngMode = isSnuRaw
       ? 'deduction'
       : isRawWeighted || rwMentionsEngBonus
@@ -1088,15 +1095,40 @@ function main() {
           { ...spec, id: `${r.rule_id}-B`, label: `탐구 우수 (${kor}/${b}/${eng}/${a})`, weights: { korean: kor, math: b, english: eng, inquiry: a } },
         ],
       });
-    } else if (isHallymNursing) {
+    } else if (kmRankedFixedMatch) {
+      const [, hi, lo, eng, inq] = kmRankedFixedMatch.map(Number);
       formulas.push({
         kind: 'bestOf',
         id: r.rule_id,
         universityId: univRec.id,
         label: spec.label,
         variants: [
-          { ...spec, id: `${r.rule_id}-K`, label: '국어 우수 (35/25/20/20)', weights: { korean: 35, math: 25, english: 20, inquiry: 20 } },
-          { ...spec, id: `${r.rule_id}-M`, label: '수학 우수 (25/35/20/20)', weights: { korean: 25, math: 35, english: 20, inquiry: 20 } },
+          { ...spec, id: `${r.rule_id}-K`, label: `국어 우수 (${hi}/${lo}/${eng}/${inq})`, weights: { korean: hi, math: lo, english: eng, inquiry: inq } },
+          { ...spec, id: `${r.rule_id}-M`, label: `수학 우수 (${lo}/${hi}/${eng}/${inq})`, weights: { korean: lo, math: hi, english: eng, inquiry: inq } },
+        ],
+      });
+    } else if (kmTop1FixedMatch) {
+      const [, km, eng, inq] = kmTop1FixedMatch.map(Number);
+      formulas.push({
+        kind: 'bestOf',
+        id: r.rule_id,
+        universityId: univRec.id,
+        label: spec.label,
+        variants: [
+          { ...spec, id: `${r.rule_id}-K`, label: `국어 채택형 (${km}/0/${eng}/${inq})`, weights: { korean: km, math: 0, english: eng, inquiry: inq } },
+          { ...spec, id: `${r.rule_id}-M`, label: `수학 채택형 (0/${km}/${eng}/${inq})`, weights: { korean: 0, math: km, english: eng, inquiry: inq } },
+        ],
+      });
+    } else if (isMokpoKorMathTop1) {
+      // [(국/수 상위1 백분위) + 영어등급점 + (탐구1 백분위)/2 + 한국사] × 0.4 -> 40:0:40:20 vs 0:40:40:20
+      formulas.push({
+        kind: 'bestOf',
+        id: r.rule_id,
+        universityId: univRec.id,
+        label: spec.label,
+        variants: [
+          { ...spec, id: `${r.rule_id}-K`, label: '국어 채택형 (40/0/40/20)', weights: { korean: 40, math: 0, english: 40, inquiry: 20 } },
+          { ...spec, id: `${r.rule_id}-M`, label: '수학 채택형 (0/40/40/20)', weights: { korean: 0, math: 40, english: 40, inquiry: 20 } },
         ],
       });
     } else if (hasTaggedDual) {
