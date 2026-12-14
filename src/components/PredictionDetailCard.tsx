@@ -6,6 +6,7 @@ import {
   CheckCircle2,
   Edit3,
   Info,
+  Scale,
   ShieldAlert,
 } from 'lucide-react';
 import type { PortfolioSlots, PredictionResult } from '../engine/types.ts';
@@ -18,6 +19,8 @@ interface PredictionDetailCardProps {
   portfolioSlots: PortfolioSlots;
   onTogglePortfolio: (result: PredictionResult) => void;
   onEditDepartment: (result: PredictionResult) => void;
+  compareIds?: string[];
+  onToggleCompare?: (deptId: string) => void;
 }
 
 function formatDiff(val: number | null, suffix = '점'): string {
@@ -33,6 +36,8 @@ export const PredictionDetailCard: React.FC<PredictionDetailCardProps> = ({
   portfolioSlots,
   onTogglePortfolio,
   onEditDepartment,
+  compareIds = [],
+  onToggleCompare,
 }) => {
   if (!result) {
     return (
@@ -52,6 +57,8 @@ export const PredictionDetailCard: React.FC<PredictionDetailCardProps> = ({
   const deptGroup = department.group;
   const isOutGroup = deptGroup === '군외';
   const isInPortfolio = deptGroup !== '군외' && portfolioSlots[deptGroup] === department.id;
+  const isCompared = compareIds.includes(department.id);
+  const compareDisabled = !isCompared && compareIds.length >= 4;
 
   // Compute gauge position if in precise mode
   let markerPct: number | null = null;
@@ -135,7 +142,25 @@ export const PredictionDetailCard: React.FC<PredictionDetailCardProps> = ({
           </p>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+          {onToggleCompare && (
+            <button
+              type="button"
+              disabled={compareDisabled}
+              onClick={() => onToggleCompare(department.id)}
+              className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-semibold transition ${
+                isCompared
+                  ? 'border-indigo-600 bg-indigo-600 text-white hover:bg-indigo-700'
+                  : compareDisabled
+                    ? 'cursor-not-allowed border-slate-200 bg-slate-50 text-slate-400'
+                    : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
+              }`}
+              title={compareDisabled ? '최대 4개 학과까지 비교할 수 있습니다.' : undefined}
+            >
+              <Scale className="h-3.5 w-3.5" />
+              {isCompared ? '비교됨' : '비교 담기'}
+            </button>
+          )}
           <button
             type="button"
             onClick={() => onEditDepartment(result)}

@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertTriangle,
   Compass,
@@ -8,15 +8,25 @@ import {
   ListFilter,
   Loader2,
   RefreshCw,
+  Scale,
+  Sparkles,
+  X,
 } from 'lucide-react';
 import { AllDepartmentsTable } from './components/AllDepartmentsTable.tsx';
+import { CompareModal } from './components/CompareModal.tsx';
 import { DataManagerModal } from './components/DataManagerModal.tsx';
 import { DepartmentEditorModal } from './components/DepartmentEditorModal.tsx';
 import { DepartmentExplorer } from './components/DepartmentExplorer.tsx';
 import { PortfolioPanel } from './components/PortfolioPanel.tsx';
+import { RecommendationDashboard } from './components/RecommendationDashboard.tsx';
 import { ScoreInputPanel } from './components/ScoreInputPanel.tsx';
 import { SCORE_PRESETS } from './data/examStats.ts';
 import { predictAll } from './engine/predictor.ts';
+import {
+  SHARE_DATASET_VERSION,
+  buildShareUrl,
+  decodeShareHash,
+} from './engine/shareUrl.ts';
 import type {
   AdmissionGroup,
   DatasetBundle,
@@ -33,6 +43,7 @@ const STORAGE_KEYS = {
   dataset: 'collegego.dataset.v9',
   slots: 'collegego.portfolioSlots.v4',
   savedPortfolios: 'collegego.savedPortfolios.v4',
+  compareIds: 'collegego.compare.v1',
 };
 
 function loadJson<T>(key: string, fallback: T): T {
@@ -84,8 +95,17 @@ export const App: React.FC = () => {
   const [savedPortfolios, setSavedPortfolios] = useState<SavedPortfolio[]>(() =>
     loadJson(STORAGE_KEYS.savedPortfolios, [])
   );
+  const [compareIds, setCompareIds] = useState<string[]>(() =>
+    loadJson<string[]>(STORAGE_KEYS.compareIds, [])
+  );
+  const [showCompareModal, setShowCompareModal] = useState(false);
+  const [shareNotice, setShareNotice] = useState<{
+    kind: 'info' | 'warning';
+    text: string;
+  } | null>(null);
+  const hydratedHashRef = useRef(false);
 
-  const [activeTab, setActiveTab] = useState<'explorer' | 'all'>('explorer');
+  const [activeTab, setActiveTab] = useState<'recommend' | 'explorer' | 'all'>('explorer');
   const [selectedUniversityId, setSelectedUniversityId] = useState<string>('snu');
   const [selectedDepartmentId, setSelectedDepartmentId] = useState<string>('D0001');
 
@@ -156,6 +176,76 @@ export const App: React.FC = () => {
     }
   }, [savedPortfolios]);
 
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_KEYS.compareIds, JSON.stringify(compareIds));
+    } catch {
+      // ignore
+    }
+  }, [compareIds]);
+
+  useEffect(() => {
+    if (!dataset || hydratedHashRef.current) return;
+    hydratedHashRef.current = true;
+
+    const decoded = decodeShareHash(window.location.hash);
+    if (!decoded) return;
+
+    window.history.replaceState(
+      null,
+      '',
+      window.location.pathname + window.location.search
+    );
+
+    if (!decoded.ok) {
+      setShareNotice({ kind: 'warning', text: decoded.reason });
+      return;
+    }
+
+    const { payload } = decoded;
+    const deptIds = new Set(dataset.departments.map((d) => d.id));
+    let missingCount = 0;
+    const cleanSlots: PortfolioSlots = { 가: null, 나: null, 다: null };
+    for (const g of ['가', '나', '다'] as const) {
+      const id = payload.slots[g];
+      if (!id) continue;
+      if (deptIds.has(id)) {
+        cleanSlots[g] = id;
+      } else {
+        missingCount++;
+      }
+    }
+    setPortfolioSlots(cleanSlots);
+
+    if (payload.score) {
+      setScore(payload.score);
+    }
+    if (payload.compareIds) {
+      setCompareIds(payload.compareIds.filter((id) => deptIds.has(id)).slice(0, 4));
+    }
+
+    const firstId = cleanSlots.가 ?? cleanSlots.나 ?? cleanSlots.다;
+    if (firstId) {
+      const targetDept = dataset.departments.find((d) => d.id === firstId);
+      if (targetDept) {
+        setSelectedUniversityId(targetDept.universityId);
+        setSelectedDepartmentId(targetDept.id);
+      }
+    }
+
+    const versionNote =
+      payload.dv !== SHARE_DATASET_VERSION
+        ? ` (공유 버전 ${payload.dv} → 현재 ${SHARE_DATASET_VERSION} 기준 반영)`
+        : '';
+    const missingNote =
+      missingCount > 0 ? `, 폐지·변경된 모집단위 ${missingCount}건 제외` : '';
+    const scopeLabel = payload.score ? '성적과 포트폴리오' : '지원 포트폴리오';
+    setShareNotice({
+      kind: payload.dv !== SHARE_DATASET_VERSION || missingCount > 0 ? 'warning' : 'info',
+      text: `공유 링크에서 ${scopeLabel}를 불러왔습니다${versionNote}${missingNote}.`,
+    });
+  }, [dataset]);
+
   const results = useMemo(
     () => (dataset ? predictAll(score, dataset) : []),
     [score, dataset]
@@ -164,6 +254,42 @@ export const App: React.FC = () => {
   const resultsByDeptId = useMemo(
     () => new Map(results.map((r) => [r.department.id, r])),
     [results]
+  );
+
+  const compareItems = useMemo(
+    () =>
+      compareIds
+        .map((id) => resultsByDeptId.get(id))
+        .filter((r): r is PredictionResult => Boolean(r)),
+    [compareIds, resultsByDeptId]
+  );
+
+  const handleToggleCompare = useCallback((deptId: string) => {
+    setCompareIds((prev) => {
+      if (prev.includes(deptId)) return prev.filter((id) => id !== deptId);
+      if (prev.length >= 4) return prev;
+      return [...prev, deptId];
+    });
+  }, []);
+
+  const handleCopyShareLink = useCallback(
+    async (includeScore: boolean): Promise<boolean> => {
+      const url = buildShareUrl({
+        v: 1,
+        dv: SHARE_DATASET_VERSION,
+        slots: portfolioSlots,
+        ...(includeScore ? { score } : {}),
+        ...(compareIds.length > 0 ? { compareIds } : {}),
+      });
+      try {
+        await navigator.clipboard.writeText(url);
+        return true;
+      } catch {
+        window.prompt('아래 공유 링크를 복사하세요.', url);
+        return true;
+      }
+    },
+    [portfolioSlots, score, compareIds]
   );
 
   const handleTogglePortfolio = (result: PredictionResult) => {
@@ -266,7 +392,7 @@ export const App: React.FC = () => {
                 2027 정시 데이터셋 불러오는 중
               </h2>
               <p className="mt-1 text-xs text-slate-500">
-                전국 152개 대학 · 5,362개 모집단위 반영공식을 준비하고 있습니다.
+                전국 168개 대학 · 5,502개 모집단위 반영공식을 준비하고 있습니다.
               </p>
             </>
           )}
@@ -297,6 +423,18 @@ export const App: React.FC = () => {
 
           <div className="flex items-center gap-2">
             <div className="flex rounded-xl bg-slate-100 p-1 text-xs font-semibold">
+              <button
+                type="button"
+                onClick={() => setActiveTab('recommend')}
+                className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 transition ${
+                  activeTab === 'recommend'
+                    ? 'bg-white text-indigo-700 shadow-sm'
+                    : 'text-slate-600 hover:text-slate-900'
+                }`}
+              >
+                <Sparkles className="h-3.5 w-3.5" />
+                맞춤 추천
+              </button>
               <button
                 type="button"
                 onClick={() => setActiveTab('explorer')}
@@ -344,7 +482,27 @@ export const App: React.FC = () => {
       </header>
 
       {/* Main Content */}
-      <main className="mx-auto max-w-7xl space-y-5 px-4 py-5">
+      <main className="mx-auto max-w-7xl space-y-5 px-4 py-5 pb-20">
+        {shareNotice && (
+          <div
+            className={`flex items-center justify-between gap-2 rounded-xl border px-4 py-2.5 text-xs ${
+              shareNotice.kind === 'warning'
+                ? 'border-amber-200 bg-amber-50 text-amber-900'
+                : 'border-indigo-200 bg-indigo-50 text-indigo-900'
+            }`}
+          >
+            <span>{shareNotice.text}</span>
+            <button
+              type="button"
+              onClick={() => setShareNotice(null)}
+              className="rounded p-0.5 hover:bg-black/5"
+              aria-label="공유 알림 닫기"
+            >
+              <X className="h-3.5 w-3.5" />
+            </button>
+          </div>
+        )}
+
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
           {/* Left: Score Input */}
           <aside className="lg:col-span-4 xl:col-span-3">
@@ -353,9 +511,23 @@ export const App: React.FC = () => {
             </div>
           </aside>
 
-          {/* Right: Main Explorer / All Table + Portfolio */}
+          {/* Right: Main Recommender / Explorer / All Table + Portfolio */}
           <div className="space-y-5 lg:col-span-8 xl:col-span-9">
-            {activeTab === 'explorer' ? (
+            {activeTab === 'recommend' ? (
+              <RecommendationDashboard
+                results={results}
+                portfolioSlots={portfolioSlots}
+                compareIds={compareIds}
+                onSelectResult={(res) => {
+                  setSelectedUniversityId(res.university.id);
+                  setSelectedDepartmentId(res.department.id);
+                  setActiveTab('explorer');
+                }}
+                onTogglePortfolio={handleTogglePortfolio}
+                onApplyCombo={(slots) => setPortfolioSlots(slots)}
+                onToggleCompare={handleToggleCompare}
+              />
+            ) : activeTab === 'explorer' ? (
               <DepartmentExplorer
                 universities={dataset.universities}
                 results={results}
@@ -371,6 +543,8 @@ export const App: React.FC = () => {
                 onOpenAddDepartment={(presetUnivId) =>
                   setEditorState({ open: true, presetUnivId })
                 }
+                compareIds={compareIds}
+                onToggleCompare={handleToggleCompare}
               />
             ) : (
               <AllDepartmentsTable
@@ -382,6 +556,8 @@ export const App: React.FC = () => {
                   setActiveTab('explorer');
                 }}
                 onTogglePortfolio={handleTogglePortfolio}
+                compareIds={compareIds}
+                onToggleCompare={handleToggleCompare}
               />
             )}
 
@@ -400,6 +576,7 @@ export const App: React.FC = () => {
               onDeletePortfolio={(id) =>
                 setSavedPortfolios((prev) => prev.filter((p) => p.id !== id))
               }
+              onCopyShareLink={handleCopyShareLink}
             />
           </div>
         </div>
@@ -426,7 +603,70 @@ export const App: React.FC = () => {
         </div>
       </footer>
 
+      {/* Floating Compare Bar */}
+      {compareItems.length > 0 && (
+        <div className="fixed inset-x-0 bottom-4 z-40 mx-auto max-w-3xl px-4">
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-indigo-200 bg-white/95 px-4 py-2.5 shadow-lg backdrop-blur">
+            <div className="flex flex-wrap items-center gap-1.5 text-xs">
+              <Scale className="h-4 w-4 text-indigo-600" />
+              <span className="font-bold text-slate-900">
+                비교함 ({compareItems.length}/4)
+              </span>
+              {compareItems.map((r) => (
+                <span
+                  key={r.department.id}
+                  className="inline-flex items-center gap-1 rounded-lg bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-700"
+                >
+                  {r.university.shortName ?? r.university.name} {r.department.name}
+                  <button
+                    type="button"
+                    onClick={() => handleToggleCompare(r.department.id)}
+                    className="text-slate-400 hover:text-rose-600"
+                    aria-label={`${r.department.name} 비교에서 제거`}
+                  >
+                    <X className="h-3 w-3" />
+                  </button>
+                </span>
+              ))}
+            </div>
+            <div className="flex items-center gap-1.5">
+              <button
+                type="button"
+                onClick={() => setCompareIds([])}
+                className="rounded-xl border border-slate-200 px-2.5 py-1.5 text-xs font-medium text-slate-600 hover:bg-slate-50"
+              >
+                비우기
+              </button>
+              <button
+                type="button"
+                disabled={compareItems.length < 2}
+                onClick={() => setShowCompareModal(true)}
+                className="rounded-xl bg-indigo-600 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-40"
+              >
+                비교하기 ({compareItems.length}/4)
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* Modals */}
+      {showCompareModal && compareItems.length >= 2 && (
+        <CompareModal
+          items={compareItems}
+          formulas={dataset.formulas}
+          portfolioSlots={portfolioSlots}
+          onTogglePortfolio={handleTogglePortfolio}
+          onRemove={handleToggleCompare}
+          onSelectDepartment={(univId, deptId) => {
+            setSelectedUniversityId(univId);
+            setSelectedDepartmentId(deptId);
+            setActiveTab('explorer');
+          }}
+          onClose={() => setShowCompareModal(false)}
+        />
+      )}
+
       {editorState.open && (
         <DepartmentEditorModal
           universities={dataset.universities}

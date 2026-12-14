@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { AlertTriangle, Bookmark, CheckCircle2, Save, Trash2, X } from 'lucide-react';
+import { AlertTriangle, Bookmark, Check, CheckCircle2, Link2, Save, Trash2, X } from 'lucide-react';
 import { ADMISSION_GROUPS, diagnosePortfolio } from '../engine/portfolio.ts';
 import type {
   AdmissionGroup,
@@ -18,6 +18,7 @@ interface PortfolioPanelProps {
   onSavePortfolio: (name: string) => void;
   onLoadPortfolio: (saved: SavedPortfolio) => void;
   onDeletePortfolio: (id: string) => void;
+  onCopyShareLink?: (includeScore: boolean) => Promise<boolean> | boolean;
 }
 
 export const PortfolioPanel: React.FC<PortfolioPanelProps> = ({
@@ -29,9 +30,21 @@ export const PortfolioPanel: React.FC<PortfolioPanelProps> = ({
   onSavePortfolio,
   onLoadPortfolio,
   onDeletePortfolio,
+  onCopyShareLink,
 }) => {
   const [comboName, setComboName] = useState('');
+  const [includeScoreInShare, setIncludeScoreInShare] = useState(false);
+  const [shareCopied, setShareCopied] = useState(false);
   const diagnosis = diagnosePortfolio(slots, resultsByDeptId);
+
+  const handleShareClick = async () => {
+    if (!onCopyShareLink) return;
+    const ok = await onCopyShareLink(includeScoreInShare);
+    if (ok) {
+      setShareCopied(true);
+      window.setTimeout(() => setShareCopied(false), 2500);
+    }
+  };
 
   const bannerColors =
     diagnosis.riskLevel === '고위험'
@@ -60,23 +73,56 @@ export const PortfolioPanel: React.FC<PortfolioPanelProps> = ({
           </h2>
         </div>
 
-        <form onSubmit={handleSave} className="flex items-center gap-1.5">
-          <input
-            type="text"
-            value={comboName}
-            onChange={(e) => setComboName(e.target.value)}
-            placeholder="조합 이름 (예: 적정안정)"
-            className="w-36 rounded-lg border border-slate-200 px-2.5 py-1 text-xs focus:border-indigo-400 focus:outline-none"
-          />
-          <button
-            type="submit"
-            disabled={diagnosis.selectedCount === 0}
-            className="inline-flex items-center gap-1 rounded-lg bg-slate-900 px-2.5 py-1 text-xs font-semibold text-white hover:bg-slate-800 disabled:opacity-40"
-          >
-            <Save className="h-3.5 w-3.5" />
-            저장
-          </button>
-        </form>
+        <div className="flex flex-wrap items-center gap-2">
+          {onCopyShareLink && (
+            <div className="flex items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs">
+              <label className="inline-flex cursor-pointer items-center gap-1.5 text-[11px] font-medium text-slate-700">
+                <input
+                  type="checkbox"
+                  checked={includeScoreInShare}
+                  onChange={(e) => setIncludeScoreInShare(e.target.checked)}
+                  className="h-3.5 w-3.5 accent-indigo-600"
+                />
+                내 성적 포함
+              </label>
+              <button
+                type="button"
+                onClick={() => void handleShareClick()}
+                className="inline-flex items-center gap-1 rounded-md bg-indigo-600 px-2 py-0.5 text-[11px] font-semibold text-white hover:bg-indigo-700"
+              >
+                {shareCopied ? (
+                  <>
+                    <Check className="h-3 w-3" />
+                    복사됨
+                  </>
+                ) : (
+                  <>
+                    <Link2 className="h-3 w-3" />
+                    링크 복사
+                  </>
+                )}
+              </button>
+            </div>
+          )}
+
+          <form onSubmit={handleSave} className="flex items-center gap-1.5">
+            <input
+              type="text"
+              value={comboName}
+              onChange={(e) => setComboName(e.target.value)}
+              placeholder="조합 이름 (예: 적정안정)"
+              className="w-36 rounded-lg border border-slate-200 px-2.5 py-1 text-xs focus:border-indigo-400 focus:outline-none"
+            />
+            <button
+              type="submit"
+              disabled={diagnosis.selectedCount === 0}
+              className="inline-flex items-center gap-1 rounded-lg bg-slate-900 px-2.5 py-1 text-xs font-semibold text-white hover:bg-slate-800 disabled:opacity-40"
+            >
+              <Save className="h-3.5 w-3.5" />
+              저장
+            </button>
+          </form>
+        </div>
       </div>
 
       {/* 3군 카드 */}

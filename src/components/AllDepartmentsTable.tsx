@@ -3,6 +3,7 @@ import {
   ArrowUpDown,
   BookmarkCheck,
   BookmarkPlus,
+  Scale,
   Search,
 } from 'lucide-react';
 import type {
@@ -24,6 +25,8 @@ interface AllDepartmentsTableProps {
   portfolioSlots: PortfolioSlots;
   onSelectResult: (result: PredictionResult) => void;
   onTogglePortfolio: (result: PredictionResult) => void;
+  compareIds?: string[];
+  onToggleCompare?: (deptId: string) => void;
 }
 
 type SortKey = 'verdict' | 'diff' | 'percentileCut' | 'name';
@@ -33,6 +36,8 @@ export const AllDepartmentsTable: React.FC<AllDepartmentsTableProps> = ({
   portfolioSlots,
   onSelectResult,
   onTogglePortfolio,
+  compareIds = [],
+  onToggleCompare,
 }) => {
   const [query, setQuery] = useState('');
   const [region, setRegion] = useState<'전체' | Region>('전체');
@@ -372,34 +377,59 @@ export const AllDepartmentsTable: React.FC<AllDepartmentsTableProps> = ({
                     </span>
                   </td>
                   <td
-                    className="px-2.5 py-2.5 text-center"
+                    className="px-2.5 py-2.5 text-center whitespace-nowrap"
                     onClick={(e) => {
                       e.stopPropagation();
-                      if (g !== '군외') onTogglePortfolio(r);
                     }}
                   >
-                    <button
-                      type="button"
-                      disabled={g === '군외'}
-                      className={`rounded-lg p-1.5 transition ${
-                        g === '군외'
-                          ? 'cursor-not-allowed bg-slate-50 text-slate-300'
-                          : isAdded
-                            ? 'bg-indigo-600 text-white'
-                            : 'bg-slate-100 text-slate-500 hover:bg-indigo-100 hover:text-indigo-700'
-                      }`}
-                      title={
-                        g === '군외'
-                          ? '군외 모집단위는 가·나·다군 3장 포트폴리오 제한에 포함되지 않습니다.'
-                          : `${g}군 포트폴리오 담기`
-                      }
-                    >
-                      {isAdded ? (
-                        <BookmarkCheck className="h-3.5 w-3.5" />
-                      ) : (
-                        <BookmarkPlus className="h-3.5 w-3.5" />
-                      )}
-                    </button>
+                    <div className="inline-flex items-center gap-1">
+                      {onToggleCompare && (() => {
+                        const isComp = compareIds.includes(r.department.id);
+                        const compOff = !isComp && compareIds.length >= 4;
+                        return (
+                          <button
+                            type="button"
+                            disabled={compOff}
+                            onClick={() => onToggleCompare(r.department.id)}
+                            className={`rounded-lg p-1.5 transition ${
+                              isComp
+                                ? 'bg-indigo-600 text-white'
+                                : compOff
+                                  ? 'cursor-not-allowed bg-slate-50 text-slate-300'
+                                  : 'bg-slate-100 text-slate-500 hover:bg-indigo-100 hover:text-indigo-700'
+                            }`}
+                            title={compOff ? '최대 4개까지 비교 가능합니다.' : '학과 비교 담기'}
+                          >
+                            <Scale className="h-3.5 w-3.5" />
+                          </button>
+                        );
+                      })()}
+                      <button
+                        type="button"
+                        disabled={g === '군외'}
+                        onClick={() => {
+                          if (g !== '군외') onTogglePortfolio(r);
+                        }}
+                        className={`rounded-lg p-1.5 transition ${
+                          g === '군외'
+                            ? 'cursor-not-allowed bg-slate-50 text-slate-300'
+                            : isAdded
+                              ? 'bg-indigo-600 text-white'
+                              : 'bg-slate-100 text-slate-500 hover:bg-indigo-100 hover:text-indigo-700'
+                        }`}
+                        title={
+                          g === '군외'
+                            ? '군외 모집단위는 가·나·다군 3장 포트폴리오 제한에 포함되지 않습니다.'
+                            : `${g}군 포트폴리오 담기`
+                        }
+                      >
+                        {isAdded ? (
+                          <BookmarkCheck className="h-3.5 w-3.5" />
+                        ) : (
+                          <BookmarkPlus className="h-3.5 w-3.5" />
+                        )}
+                      </button>
+                    </div>
                   </td>
                 </tr>
               );

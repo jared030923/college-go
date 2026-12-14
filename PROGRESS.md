@@ -306,3 +306,17 @@
    - **최종 규모**: **168개 대학 / 518개 환산공식 / 45개 변표 / 5,502개 학과** — 예측 가능 **4,045건(73.5%)** (`정밀환산 3,243건 + 백분위근사 802건` / 미등록 1,457건).
    - 브라우저 캐시 키 `collegego.dataset.v9` 상향 (`src/App.tsx`).
    - 5종 로컬 검증 통과: `validate:master`, `sync:dataset`, `validate:data`(오류 0건, 경고 1건 `D4626`), `npm test`(19/19 통과), `npm run build`(`360.32 kB` / gzip `106.05 kB`).
+
+
+---
+
+## 2단계(Stage C): 맞춤 추천 대시보드 · URL 공유 · 학과 비교 뷰 구현 (2026-12-14)
+
+1. **가·나·다군 자동 추천 대시보드 (`src/engine/recommender.ts`, `src/components/RecommendationDashboard.tsx`)**:
+   - `최초합/추합 안정` → `안정`, `추합 적정` → `적정`, `추합 소신` → `소신`으로 분류해 지역·계열·정밀환산·수시이월 필터를 지원하고, 군별 각 1개(최대 9개) 요약 카드 표시 및 군별 `"더 보기"`(최대 5개/티어) 확장을 구현했다.
+   - `"균형 3장 추천 담기"`(`pickBalancedCombo`)로 가·나·다군 안정·적정·소신 균형 조합을 1클릭 포트폴리오에 반영한다.
+2. **성적·포트폴리오 URL 공유 (`src/engine/shareUrl.ts`, `PortfolioPanel.tsx`, `App.tsx`)**:
+   - 포트폴리오 패널에 `"내 성적 포함"` 체크박스(기본 해제)와 `"링크 복사"` 버튼을 추가해 `#s=...` base64url 해시로 포트폴리오(선택 시 성적·비교함 포함)를 공유하고, 접속 시 `v9` 버전 검증 및 자동 복원을 제공한다.
+3. **관심 학과 나란히 비교 뷰 (`src/components/CompareModal.tsx`, `PredictionDetailCard.tsx`, `AllDepartmentsTable.tsx`, `App.tsx`)**:
+   - 상세 리포트·전체 학과 표·추천 대시보드에서 최대 4개 학과를 비교함에 담아 판정, 보정 컷 대비 격차, 반영비율·지표, 영어·한국사 기여, 가산점/지원자격, 정원·경쟁률·충원순위·주의사항을 나란히 비교할 수 있다.
+4. **검증 결과**: `npm test`(20/20 통과), `npm run build`(`tsc -b && vite build`, `388.61 kB` / gzip `112.83 kB`) 통과 (비수능 시뮬레이션은 요청에 따라 제외).

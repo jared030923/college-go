@@ -16,10 +16,17 @@ import {
 } from '../csvAdapter.ts';
 import { diagnosePortfolio } from '../portfolio.ts';
 import { predictAll, predictDepartment } from '../predictor.ts';
+import { pickBalancedCombo, recommendByGroup } from '../recommender.ts';
 import {
   lookupScoreFromStd,
   lookupStdFromPercentile,
 } from '../scoreLookup.ts';
+import {
+  SHARE_DATASET_VERSION,
+  SHARE_HASH_PREFIX,
+  decodeShareHash,
+  encodeSharePayload,
+} from '../shareUrl.ts';
 import type {
   DepartmentEntry,
   PortfolioSlots,
@@ -827,5 +834,62 @@ describe('csvAdapter and nationwide dataset validation', () => {
     const unistDept = DEFAULT_DATASET.departments.find((d) => d.universityId === 'unist')!;
     const unistHumOut = calculateUniversityScore(upperHum, formulaMap.get(unistDept.formulaId!)!, undefined, DEFAULT_EXAM_STATS, DEFAULT_DATASET.conversionTables);
     expect(unistHumOut.eligible).toBe(false);
+  });
+
+  it('recommends balanced 가/나/다 tiers and encodes/decodes share URLs safely', () => {
+    const allResults = predictAll(midBal, DEFAULT_DATASET);
+    const recs = recommendByGroup(
+      allResults,
+      { region: '전체', track: '전체', onlyPrecise: true, excludeCarryover: true },
+      5
+    );
+
+    expect(recs.map((r) => r.group)).toEqual(['가', '나', '다']);
+    for (const grp of recs) {
+      for (const tier of ['안정', '적정', '소신'] as const) {
+        expect(grp.tiers[tier].length).toBeLessThanOrEqual(5);
+        for (const item of grp.tiers[tier]) {
+          expect(item.department.group).toBe(grp.group);
+          expect(item.mode).toBe('precise');
+          expect(item.eligible).toBe(true);
+          expect(item.department.isCarryoverOnly).not.toBe(true);
+        }
+      }
+    }
+
+    const combo = pickBalancedCombo(recs);
+    expect(combo.가 || combo.나 || combo.다).toBeTruthy();
+
+    // URL share: portfolio-only (without score)
+    const tokenNoScore = encodeSharePayload({
+      v: 1,
+      dv: SHARE_DATASET_VERSION,
+      slots: combo,
+    });
+    const decodedNoScore = decodeShareHash(`${SHARE_HASH_PREFIX}${tokenNoScore}`);
+    expect(decodedNoScore?.ok).toBe(true);
+    if (decodedNoScore?.ok) {
+      expect(decodedNoScore.payload.slots).toEqual(combo);
+      expect(decodedNoScore.payload.score).toBeUndefined();
+    }
+
+    // URL share: with score + compareIds
+    const tokenWithScore = encodeSharePayload({
+      v: 1,
+      dv: SHARE_DATASET_VERSION,
+      slots: combo,
+      score: topNat,
+      compareIds: ['D0001', 'D0002'],
+    });
+    const decodedWithScore = decodeShareHash(`${SHARE_HASH_PREFIX}${tokenWithScore}`);
+    expect(decodedWithScore?.ok).toBe(true);
+    if (decodedWithScore?.ok) {
+      expect(decodedWithScore.payload.score).toEqual(topNat);
+      expect(decodedWithScore.payload.compareIds).toEqual(['D0001', 'D0002']);
+    }
+
+    // Tampered / malformed hash handling
+    expect(decodeShareHash('')).toBeNull();
+    expect(decodeShareHash('#s=not-valid-base64!!!')?.ok).toBe(false);
   });
 });

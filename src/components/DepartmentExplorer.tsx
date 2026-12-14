@@ -22,6 +22,8 @@ interface DepartmentExplorerProps {
   onTogglePortfolio: (result: PredictionResult) => void;
   onEditDepartment: (result: PredictionResult) => void;
   onOpenAddDepartment: (presetUnivId?: string) => void;
+  compareIds?: string[];
+  onToggleCompare?: (deptId: string) => void;
 }
 
 const REGIONS: ('전체' | Region)[] = [
@@ -45,6 +47,8 @@ export const DepartmentExplorer: React.FC<DepartmentExplorerProps> = ({
   onTogglePortfolio,
   onEditDepartment,
   onOpenAddDepartment,
+  compareIds = [],
+  onToggleCompare,
 }) => {
   const [regionFilter, setRegionFilter] = useState<'전체' | Region>('전체');
   const [onlyVerified2027, setOnlyVerified2027] = useState(false);
@@ -358,6 +362,8 @@ export const DepartmentExplorer: React.FC<DepartmentExplorerProps> = ({
           portfolioSlots={portfolioSlots}
           onTogglePortfolio={onTogglePortfolio}
           onEditDepartment={onEditDepartment}
+          compareIds={compareIds}
+          onToggleCompare={onToggleCompare}
         />
       </div>
     </div>
