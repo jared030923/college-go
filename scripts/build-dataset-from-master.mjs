@@ -483,6 +483,15 @@ function parseBonusesAndEligibility(raw) {
     eligibility.minInquiryCategoryCount = 2;
   }
 
+  for (const clause of raw.split(/[;.\n]/)) {
+    const c = clause.trim();
+    if (!c || /합\s*\d|지역|농어촌|저소득|기초|강원인재|수급자/.test(c)) continue;
+    const engMinMatch = c.match(/영어\s*(\d)\s*등급\s*이내/);
+    if (engMinMatch) eligibility.minEnglishGrade = Number(engMinMatch[1]);
+    const histMinMatch = c.match(/한국사\s*(\d)\s*등급\s*이내/);
+    if (histMinMatch) eligibility.minHistoryGrade = Number(histMinMatch[1]);
+  }
+
   // Math bonus % (exclude 필수 lines)
   const mathRateMatch = raw.match(/(?:수학\s*)?(?:미적분?\s*[/·,]\s*기하|미적|미기)[^;.]*?(\d+(?:\.\d+)?)\s*%\s*가산/);
   if (mathRateMatch) {
@@ -1157,7 +1166,10 @@ function main() {
         ...(cut70PercentileAvg !== undefined ? { cut70PercentileAvg } : {}),
       },
       dataSource: hasCut ? '공식입결' : '참고샘플',
-      ruleStatus: rule?.source_tier?.startsWith('공식요강') ? '2027확정' : '기존참고',
+      ruleStatus:
+        rule?.source_tier?.startsWith('공식요강') || rule?.source_tier === '어디가공식'
+          ? '2027확정'
+          : '기존참고',
       ...(notes.length > 0 ? { note: notes.join(' | ') } : {}),
     });
   }
@@ -1166,7 +1178,7 @@ function main() {
 
   const bundle = {
     version: '3.0.0',
-    updatedAt: '2026-12-13',
+    updatedAt: '2026-12-14',
     examStats: DEFAULT_EXAM_STATS,
     conversionTables,
     universities,

@@ -110,8 +110,8 @@ export const PortfolioPanel: React.FC<PortfolioPanelProps> = ({
               type="text"
               value={comboName}
               onChange={(e) => setComboName(e.target.value)}
-              placeholder="조합 이름 (예: 적정안정)"
-              className="w-36 rounded-lg border border-slate-200 px-2.5 py-1 text-xs focus:border-indigo-400 focus:outline-none"
+              placeholder="조합 이름 (예: 안정)"
+              className="w-40 rounded-lg border border-slate-200 px-2.5 py-1 text-xs focus:border-indigo-400 focus:outline-none sm:w-44"
             />
             <button
               type="submit"

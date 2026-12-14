@@ -40,7 +40,7 @@ import type {
 
 const STORAGE_KEYS = {
   score: 'collegego.score.v4',
-  dataset: 'collegego.dataset.v9',
+  dataset: 'collegego.dataset.v10',
   slots: 'collegego.portfolioSlots.v4',
   savedPortfolios: 'collegego.savedPortfolios.v4',
   compareIds: 'collegego.compare.v1',
@@ -392,7 +392,7 @@ export const App: React.FC = () => {
                 2027 정시 데이터셋 불러오는 중
               </h2>
               <p className="mt-1 text-xs text-slate-500">
-                전국 168개 대학 · 5,502개 모집단위 반영공식을 준비하고 있습니다.
+                전국 168개 대학 · 5,509개 모집단위 반영공식을 준비하고 있습니다.
               </p>
             </>
           )}
@@ -414,57 +414,59 @@ export const App: React.FC = () => {
               <h1 className="text-base font-extrabold tracking-tight text-slate-900">
                 CollegeGo 정시 진학 예측기
               </h1>
-              <p className="text-[11px] text-slate-500">
+              <p className="break-keep text-[11px] text-slate-500">
                 {dataset.examStats.yearLabel} · {dataset.universities.length}개 대학 ·{' '}
                 {dataset.departments.length}개 모집단위
               </p>
             </div>
           </div>
 
-          <div className="flex items-center gap-2">
-            <div className="flex rounded-xl bg-slate-100 p-1 text-xs font-semibold">
+          <div className="flex w-full flex-wrap items-center justify-between gap-2 sm:w-auto sm:justify-end">
+            <div className="flex flex-1 rounded-xl bg-slate-100 p-1 text-[11px] font-semibold sm:flex-none sm:text-xs">
               <button
                 type="button"
                 onClick={() => setActiveTab('recommend')}
-                className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 transition ${
+                className={`inline-flex flex-1 items-center justify-center gap-1 whitespace-nowrap rounded-lg px-2 py-1.5 transition sm:flex-none sm:gap-1.5 sm:px-3 ${
                   activeTab === 'recommend'
                     ? 'bg-white text-indigo-700 shadow-sm'
                     : 'text-slate-600 hover:text-slate-900'
                 }`}
               >
-                <Sparkles className="h-3.5 w-3.5" />
+                <Sparkles className="h-3.5 w-3.5 shrink-0" />
                 맞춤 추천
               </button>
               <button
                 type="button"
                 onClick={() => setActiveTab('explorer')}
-                className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 transition ${
+                className={`inline-flex flex-1 items-center justify-center gap-1 whitespace-nowrap rounded-lg px-2 py-1.5 transition sm:flex-none sm:gap-1.5 sm:px-3 ${
                   activeTab === 'explorer'
                     ? 'bg-white text-indigo-700 shadow-sm'
                     : 'text-slate-600 hover:text-slate-900'
                 }`}
               >
-                <Compass className="h-3.5 w-3.5" />
-                대학·학과 정밀 예측
+                <Compass className="h-3.5 w-3.5 shrink-0" />
+                <span className="sm:hidden">정밀 예측</span>
+                <span className="hidden sm:inline">대학·학과 정밀 예측</span>
               </button>
               <button
                 type="button"
                 onClick={() => setActiveTab('all')}
-                className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 transition ${
+                className={`inline-flex flex-1 items-center justify-center gap-1 whitespace-nowrap rounded-lg px-2 py-1.5 transition sm:flex-none sm:gap-1.5 sm:px-3 ${
                   activeTab === 'all'
                     ? 'bg-white text-indigo-700 shadow-sm'
                     : 'text-slate-600 hover:text-slate-900'
                 }`}
               >
-                <ListFilter className="h-3.5 w-3.5" />
-                전체 학과 탐색
+                <ListFilter className="h-3.5 w-3.5 shrink-0" />
+                <span className="sm:hidden">전체 탐색</span>
+                <span className="hidden sm:inline">전체 학과 탐색</span>
               </button>
             </div>
 
             <button
               type="button"
               onClick={() => setShowDataManager(true)}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+              className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-xl border border-slate-200 bg-white px-2.5 py-1.5 text-[11px] font-semibold text-slate-700 hover:bg-slate-50 sm:gap-1.5 sm:px-3 sm:py-2 sm:text-xs"
             >
               <Database className="h-3.5 w-3.5 text-indigo-600" />
               데이터 관리
@@ -473,7 +475,7 @@ export const App: React.FC = () => {
         </div>
 
         {/* Disclaimer Bar */}
-        <div className="border-t border-slate-100 bg-indigo-50/60 px-4 py-1.5 text-center text-[11px] text-indigo-900">
+        <div className="border-t border-slate-100 bg-indigo-50/60 px-4 py-1.5 text-center text-[11px] text-indigo-900 break-keep">
           <span className="inline-flex items-center gap-1">
             <Info className="h-3.5 w-3.5 shrink-0 text-indigo-600" />
             2027학년도 수능 확정 등급컷·표준점수 자동 연동 · 정시 수능위주 전형 전용(실기·수시 제외). [데이터 관리]에서 대학별 최신 확정 변표·70% 컷을 업로드할 수 있습니다.

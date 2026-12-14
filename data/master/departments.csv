@@ -4624,7 +4624,7 @@ D4622,R0882,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,을지대�
 D4623,R0882,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,을지대학교,대전,지역의료인재(특별형),나,학과단위,의예과,0,수시이월,없음,Y,,,,,,미확인,입결미확인
 D4624,R0882,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,을지대학교,대전,기회균형(정원외),나,학과단위,의예과,0,수시이월,없음,Y,,,,,,미확인,입결미확인
 D4625,R0882,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,을지대학교,대전,농어촌학생,나,학과단위,의예과,0,수시이월,없음,Y,,,,,,미확인,입결미확인
-D4626,R0883,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,제주국제대학교,제주,수능위주(일반학생전형),가,계열요약,전 모집단위 합계(세부 미확인),0,미확인,학생부 450점 + 수능 550점,N,,,,,,원문 요강 접근 불가로 학과별 정원·전년도 입결 미확인,입결미확인
+D4626,R0883,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,제주국제대학교,제주,수능(일반학생),가,학과단위,복지상담학부,10,10,학생부 14%,N,,,,,,2026 어디가 입시결과 미존재,입결미확인
 D4627,R0884,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,중부대학교,충청국제,수능우수자,가,학과단위,경찰경호학전공,0,수시이월,없음,Y,,,,,,미확인,입결미확인
 D4628,R0884,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,중부대학교,충청국제,수능우수자,가,학과단위,항공운항서비스학전공,1,1,없음,N,,,,,,미확인,입결미확인
 D4629,R0884,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,중부대학교,충청국제,수능우수자,가,학과단위,스포츠재활복지학전공,0,수시이월,없음,Y,2026,,61,7.33,7,"2026 어디가 공식 70%컷 (백분위 61, 경쟁률 7.33, 충원 7) 2026 환산 613점(2027 환산척도 상이로 백분위 70%컷 기준 적용) (2025 실기우수자→2026 수능우수자 전환)",확정
@@ -5501,3 +5501,10 @@ D5499,R0985,group-F-gyeongsang,울산과학기술원,UNIST,수능우수자전형
 D5500,R0986,group-F-gyeongsang,대구경북과학기술원,DGIST,수능우수자전형,군외,학과단위,기초학부,5,5,없음,N,2026,,,139.4,,미확인,입결미확인
 D5501,R0986,group-F-gyeongsang,대구경북과학기술원,DGIST,수능우수자전형,군외,학과단위,반도체공학과,3,3,없음,N,2026,,,89,,미확인,입결미확인
 D5502,R0987,group-E-jeolla-gangwon-jeju,한국에너지공과대학교,KENTECH,수능우수자전형,군외,학과단위,에너지공학부,10,10,없음,N,2026,393.13,,46.8,,"2026 KENTECH 공식 입결 (환산 393.13, 경쟁률 46.8)",확정
+D5503,R0883,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,제주국제대학교,제주,수능(일반학생),가,학과단위,융합경영학부,10,10,학생부 14%,N,,,,,,2026 어디가 입시결과 미존재,입결미확인
+D5504,R0883,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,제주국제대학교,제주,수능(일반학생),가,학과단위,체육학부,11,11,학생부 14%,N,,,,,,2026 어디가 입시결과 미존재,입결미확인
+D5505,R0883,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,제주국제대학교,제주,수능(일반학생),가,학과단위,체육학부(야),2,2,학생부 14%,N,,,,,,2026 어디가 입시결과 미존재,입결미확인
+D5506,R0883,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,제주국제대학교,제주,수능(일반학생),가,학과단위,건설공학부,8,8,학생부 14%,N,,,,,,2026 어디가 입시결과 미존재,입결미확인
+D5507,R0883,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,제주국제대학교,제주,수능(일반학생),가,학과단위,건설공학부(야),4,4,학생부 14%,N,,,,,,2026 어디가 입시결과 미존재,입결미확인
+D5508,R0883,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,제주국제대학교,제주,수능(일반학생),가,학과단위,안전공학부,8,8,학생부 14%,N,,,,,,2026 어디가 입시결과 미존재,입결미확인
+D5509,R0883,group-L-regional-private-chungcheong-jeolla-gangwon-jeju,제주국제대학교,제주,수능(일반학생),가,학과단위,에너지기계공학부,8,8,학생부 14%,N,,,,,,2026 어디가 입시결과 미존재,입결미확인

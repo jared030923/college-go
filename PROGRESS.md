@@ -320,3 +320,16 @@
 3. **관심 학과 나란히 비교 뷰 (`src/components/CompareModal.tsx`, `PredictionDetailCard.tsx`, `AllDepartmentsTable.tsx`, `App.tsx`)**:
    - 상세 리포트·전체 학과 표·추천 대시보드에서 최대 4개 학과를 비교함에 담아 판정, 보정 컷 대비 격차, 반영비율·지표, 영어·한국사 기여, 가산점/지원자격, 정원·경쟁률·충원순위·주의사항을 나란히 비교할 수 있다.
 4. **검증 결과**: `npm test`(20/20 통과), `npm run build`(`tsc -b && vite build`, `388.61 kB` / gzip `112.83 kB`) 통과 (비수능 시뮬레이션은 요청에 따라 제외).
+
+
+---
+
+## 후속 보완: 영·한 최저 판정, 제주국제대 경고 0건 해소, 모바일 375px 개선 (2026-12-14)
+
+1. **영어·한국사 수능 최저학력기준 파싱 (`scripts/build-dataset-from-master.mjs`)**:
+   - `parseBonusesAndEligibility`가 조건부 특별전형을 제외한 전형 공통 `영어 N등급 이내`·`한국사 N등급 이내`를 추출해 `eligibility.minEnglishGrade`/`minHistoryGrade`에 연결하도록 보강했다(서울교대 `R0974`·경인교대 `R0975`: 영어 3·한국사 4등급 이내 미충족 시 `지원불가` 자동 판정).
+2. **제주국제대학교 2027 공식 반영 및 잔여 경고 `0건` 해소 (`rules.csv`, `departments.csv`, `conversion_tables.csv`)**:
+   - 어디가(`adiga.kr`, `unvCd=0000248&searchSyr=2027`) 기준 `수능(일반학생)` 가군 8개 학과 61명, 백분위(30/30/30/탐구1 10%, 수능86%+학생부14%), 영어 등급점수(`100..25`), 변표 불필요(`conv-u033`)로 교체해 유일한 계열요약·`quota=0`·2차출처 경고(`D4626`)를 완전히 해소했다(`5,509개` 학과, 오류 `0건`, 경고 `0건`).
+3. **모바일(375px) 레이아웃 개선 (`App.tsx`, `PortfolioPanel.tsx`, `CompareModal.tsx`, `shareUrl.ts`)**:
+   - 상단 탭 모바일 단축 라벨(`정밀 예측`/`전체 탐색`)·`whitespace-nowrap`·`break-keep` 적용, 포트폴리오 저장 입력칸 너비 확장(`w-40`), 비교 모달 좌측 `비교 항목` 열 가로 스크롤 고정(`sticky left-0`), 캐시/공유 버전 `v10` 갱신.
+4. **검증**: `validate:master`, `sync:dataset`, `validate:data`(오류 0·경고 0), `npm test`(21/21 통과), `npm run build` 전부 통과.

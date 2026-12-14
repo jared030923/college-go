@@ -362,7 +362,7 @@ describe('calculateUniversityScore — 8 rule types', () => {
     expect(smuOut.advantageTags).toContain('미적분 가산');
     expect(smuOut.advantageTags).toContain('과탐 가산');
 
-    // 2027확정 전국 대학 150개교+ 확인 + 공식PDF 미확보(제주국제대)는 기존참고 유지 확인
+    // 2027확정 전국 대학 150개교+ 확인 + 제주국제대(u-050)도 2027 어디가 공식 요강 반영 완료 확인
     const verifiedDepts = DEFAULT_DATASET.departments.filter((d) => d.ruleStatus === '2027확정');
     const verifiedUnivCount = new Set(verifiedDepts.map((d) => d.universityId)).size;
     expect(verifiedUnivCount).toBeGreaterThanOrEqual(150);
@@ -374,8 +374,8 @@ describe('calculateUniversityScore — 8 rule types', () => {
       DEFAULT_DATASET.departments.find((d) => d.universityId === 'hansung')?.ruleStatus
     ).toBe('2027확정');
     expect(
-      DEFAULT_DATASET.departments.find((d) => d.name.includes('전 모집단위 합계'))?.ruleStatus
-    ).toBe('기존참고');
+      DEFAULT_DATASET.departments.find((d) => d.universityId === 'u-050')?.ruleStatus
+    ).toBe('2027확정');
   });
 });
 
@@ -891,5 +891,60 @@ describe('csvAdapter and nationwide dataset validation', () => {
     // Tampered / malformed hash handling
     expect(decodeShareHash('')).toBeNull();
     expect(decodeShareHash('#s=not-valid-base64!!!')?.ok).toBe(false);
+  });
+
+  it('enforces English/History eligibility cutoffs (SNUE/GINUE) and validates 0-warning dataset with Jeju Int\'l Univ', () => {
+    const report = validateDataset(DEFAULT_DATASET);
+    expect(report.valid).toBe(true);
+    expect(report.errors).toEqual([]);
+    expect(report.warnings).toEqual([]);
+    expect(report.stats.departments).toBe(5509);
+
+    const formulaMap = new Map(DEFAULT_DATASET.formulas.map((f) => [f.id, f]));
+    const univMap = new Map(DEFAULT_DATASET.universities.map((u) => [u.id, u]));
+
+    for (const fid of ['R0974', 'R0975']) {
+      const f = formulaMap.get(fid)!;
+      const passScore: StudentScore = {
+        ...midBal,
+        english: { grade: 3 },
+        history: { grade: 4 },
+      };
+      const failEngScore: StudentScore = {
+        ...midBal,
+        english: { grade: 4 },
+        history: { grade: 4 },
+      };
+      const failHistScore: StudentScore = {
+        ...midBal,
+        english: { grade: 3 },
+        history: { grade: 5 },
+      };
+
+      const passOut = calculateUniversityScore(passScore, f, undefined, DEFAULT_EXAM_STATS, DEFAULT_DATASET.conversionTables);
+      expect(passOut.eligible).toBe(true);
+
+      const failEngOut = calculateUniversityScore(failEngScore, f, undefined, DEFAULT_EXAM_STATS, DEFAULT_DATASET.conversionTables);
+      expect(failEngOut.eligible).toBe(false);
+      expect(failEngOut.ineligibleReasons.some((r) => r.includes('영어 최저등급 미충족'))).toBe(true);
+
+      const failHistOut = calculateUniversityScore(failHistScore, f, undefined, DEFAULT_EXAM_STATS, DEFAULT_DATASET.conversionTables);
+      expect(failHistOut.eligible).toBe(false);
+      expect(failHistOut.ineligibleReasons.some((r) => r.includes('한국사 최저등급 미충족'))).toBe(true);
+    }
+
+    const jejuDepts = DEFAULT_DATASET.departments.filter((d) => d.universityId === 'u-050');
+    expect(jejuDepts.length).toBe(8);
+    expect(jejuDepts.reduce((s, d) => s + d.prevYear.quota, 0)).toBe(61);
+    const jejuOut = calculateUniversityScore(
+      midBal,
+      formulaMap.get('R0883')!,
+      jejuDepts[0].override,
+      DEFAULT_EXAM_STATS,
+      DEFAULT_DATASET.conversionTables
+    );
+    expect(jejuOut.eligible).toBe(true);
+    expect(jejuOut.scale).toBe(860);
+    expect(univMap.get('u-050')?.name).toBe('제주국제대학교');
   });
 });

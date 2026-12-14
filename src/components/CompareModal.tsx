@@ -98,7 +98,7 @@ export const CompareModal: React.FC<CompareModalProps> = ({
           <table className="w-full min-w-[640px] table-fixed border-collapse text-left text-xs">
             <thead>
               <tr className="border-b border-slate-200 bg-slate-50">
-                <th className="w-32 px-3 py-2.5 font-semibold text-slate-500">비교 항목</th>
+                <th className="sticky left-0 z-20 w-24 border-r border-slate-200 bg-slate-50 px-2.5 py-2.5 font-semibold text-slate-500 sm:w-32 sm:px-3">비교 항목</th>
                 {items.map((r) => {
                   const g = r.department.group;
                   const isOutGroup = g === '군외';
@@ -179,7 +179,7 @@ export const CompareModal: React.FC<CompareModalProps> = ({
             </thead>
             <tbody className="divide-y divide-slate-100">
               <tr>
-                <td className="bg-slate-50/50 px-3 py-2.5 font-semibold text-slate-600">
+                <td className="sticky left-0 z-10 border-r border-slate-200 bg-slate-50 px-2.5 py-2.5 font-semibold text-slate-600 sm:px-3">
                   합격 판정
                 </td>
                 {items.map((r) => (
@@ -199,7 +199,7 @@ export const CompareModal: React.FC<CompareModalProps> = ({
               </tr>
 
               <tr>
-                <td className="bg-slate-50/50 px-3 py-2.5 font-semibold text-slate-600">
+                <td className="sticky left-0 z-10 border-r border-slate-200 bg-slate-50 px-2.5 py-2.5 font-semibold text-slate-600 sm:px-3">
                   점수 · 70%컷 비교
                 </td>
                 {items.map((r) => {
@@ -237,7 +237,7 @@ export const CompareModal: React.FC<CompareModalProps> = ({
               </tr>
 
               <tr>
-                <td className="bg-slate-50/50 px-3 py-2.5 font-semibold text-slate-600">
+                <td className="sticky left-0 z-10 border-r border-slate-200 bg-slate-50 px-2.5 py-2.5 font-semibold text-slate-600 sm:px-3">
                   반영비율 · 지표
                 </td>
                 {items.map((r) => {
@@ -258,7 +258,7 @@ export const CompareModal: React.FC<CompareModalProps> = ({
               </tr>
 
               <tr>
-                <td className="bg-slate-50/50 px-3 py-2.5 font-semibold text-slate-600">
+                <td className="sticky left-0 z-10 border-r border-slate-200 bg-slate-50 px-2.5 py-2.5 font-semibold text-slate-600 sm:px-3">
                   영어 · 한국사 기여
                 </td>
                 {items.map((r) => {
@@ -278,7 +278,7 @@ export const CompareModal: React.FC<CompareModalProps> = ({
               </tr>
 
               <tr>
-                <td className="bg-slate-50/50 px-3 py-2.5 font-semibold text-slate-600">
+                <td className="sticky left-0 z-10 border-r border-slate-200 bg-slate-50 px-2.5 py-2.5 font-semibold text-slate-600 sm:px-3">
                   가산점 · 필수조건
                 </td>
                 {items.map((r) => (
@@ -306,7 +306,7 @@ export const CompareModal: React.FC<CompareModalProps> = ({
               </tr>
 
               <tr>
-                <td className="bg-slate-50/50 px-3 py-2.5 font-semibold text-slate-600">
+                <td className="sticky left-0 z-10 border-r border-slate-200 bg-slate-50 px-2.5 py-2.5 font-semibold text-slate-600 sm:px-3">
                   정원 · 경쟁 · 주의사항
                 </td>
                 {items.map((r) => (

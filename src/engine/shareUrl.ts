@@ -1,6 +1,6 @@
 import type { PortfolioSlots, StudentScore } from './types.ts';
 
-export const SHARE_DATASET_VERSION = 'v9';
+export const SHARE_DATASET_VERSION = 'v10';
 export const SHARE_HASH_PREFIX = '#s=';
 
 export interface SharePayloadV1 {
