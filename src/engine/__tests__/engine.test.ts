@@ -1428,4 +1428,43 @@ describe('csvAdapter and nationwide dataset validation', () => {
     );
     expect(ewhaPharmOut.totalScore).toBeCloseTo(926.93, 1);
   });
+
+  it('uses official 2027 inquiry conversion tables for HUFS, Inha, Hanyang ERICA, and Kwangwoon (v17)', () => {
+    const convMap = new Map(DEFAULT_DATASET.conversionTables.map((t) => [t.id, t]));
+    const hufs = convMap.get('conv-u016')!;
+    const inha = convMap.get('conv-u018')!;
+    const erica = convMap.get('conv-u019')!;
+    const kw = convMap.get('conv-u011')!;
+
+    expect(hufs.points[100]).toBe(69.24);
+    expect(hufs.points[99]).toBe(69.18);
+    expect(hufs.points[95]).toBe(67.51);
+    expect(hufs.points[50]).toBe(50.05);
+    expect(hufs.points[0]).toBe(30.39);
+
+    expect(inha.points[100]).toBe(69.24);
+    expect(inha.points[50]).toBe(49.57);
+    expect(inha.points[0]).toBe(30.53);
+
+    expect(erica.points[100]).toBe(69.24);
+    expect(erica.points[50]).toBe(49.57);
+    expect(erica.points[0]).toBe(30.53);
+
+    expect(kw.points[100]).toBe(69.24);
+    expect(kw.points[58]).toBe(52.75);
+    expect(kw.points[50]).toBe(49.57);
+    expect(kw.points[1]).toBe(32.41);
+    expect(kw.points[0]).toBe(30.71);
+
+    const targetUnivNames = new Set(['한국외국어대학교', '인하대학교', '한양대학교 ERICA', '광운대학교']);
+    const targetUnivIds = new Set(
+      DEFAULT_DATASET.universities.filter((u) => targetUnivNames.has(u.name)).map((u) => u.id)
+    );
+    const targetDepts = DEFAULT_DATASET.departments.filter((d) => targetUnivIds.has(d.universityId));
+    expect(targetUnivIds.size).toBe(4);
+    expect(targetDepts.length).toBeGreaterThan(0);
+    for (const d of targetDepts) {
+      expect(d.convTableStatus).toBe('공지완료');
+    }
+  });
 });
