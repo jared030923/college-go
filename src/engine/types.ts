@@ -72,8 +72,9 @@ export interface ConversionTable {
   socialPoints?: Record<number, number>;
 }
 
-export type AreaMetric = 'stdScore' | 'percentile' | 'stdScoreRatio';
-export type InquiryMetric = 'stdScore' | 'percentile' | 'convertedStdScore';
+export type AreaMetric = 'stdScore' | 'percentile' | 'stdScoreRatio' | 'grade';
+export type InquiryMetric = 'stdScore' | 'percentile' | 'convertedStdScore' | 'grade';
+export type FormulaAreaKey = 'korean' | 'math' | 'english' | 'inquiry' | 'history';
 
 export interface GradeTableRule {
   mode: 'ratio' | 'deduction' | 'bonus';
@@ -137,8 +138,14 @@ export interface SingleFormulaSpec {
   selectionMode?: 'fixed' | 'topN';
   /** topN 후보 풀: 'all'(전체), 'kme'(국·수·영 중 상위 N + 탐구 고정 비중) */
   topNPool?: 'all' | 'kme';
+  /** 명시적 topN 영역 풀 (예: ['korean','math','inquiry'], ['korean','math','english','inquiry','history']) */
+  topNPoolAreas?: FormulaAreaKey[];
+  /** topNPoolAreas 내 필수 포함 영역 (예: ['math']는 필수 채택 후 나머지와 통합 순위 가중치 적용) */
+  topNRequiredAreas?: FormulaAreaKey[];
   /** 4개 영역 평균등급 득점표 (예: 경동대 R0557) */
   avgGradeTable?: Record<number, number>;
+  /** 영역별 등급 환산점수표 (metric === 'grade' 시 0~100 정규화 기준표) */
+  areaGradeTable?: Record<number, number>;
   topNCount?: number;
   topNWeights?: number[]; // 상위 N개에 순서대로 부여할 가중치 (예: [40, 35, 25])
   koreanMetric: AreaMetric;
@@ -152,6 +159,7 @@ export interface SingleFormulaSpec {
     math: number;
     inquiry: number;
     english?: number;
+    history?: number;
   };
   englishScoring: GradeTableRule;
   historyScoring: GradeTableRule;

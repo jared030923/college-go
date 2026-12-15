@@ -6,6 +6,7 @@ import type {
   DepartmentOverride,
   EligibilityRule,
   ExamStats,
+  FormulaAreaKey,
   FormulaProfile,
   GradeCutoffArea,
   GradeTableRule,
@@ -286,11 +287,15 @@ function computeEffectiveInquiries(
   const scoreForInquiry = (
     percentile: number,
     stdScore: number,
-    category: InquiryCategory
+    category: InquiryCategory,
+    grade: number
   ): number => {
     const metric: InquiryMetric = spec.inquiryMetric;
     if (metric === 'percentile') {
       return percentile;
+    }
+    if (metric === 'grade' && spec.areaGradeTable) {
+      return spec.areaGradeTable[clamp(grade, 1, 9)] ?? 0;
     }
     if (metric === 'convertedStdScore' && table) {
       return lookupConversionTable(table, percentile, category);
@@ -308,7 +313,8 @@ function computeEffectiveInquiries(
       value: scoreForInquiry(
         score.inquiry1.percentile,
         score.inquiry1.stdScore,
-        score.inquiry1.category
+        score.inquiry1.category,
+        score.inquiry1.grade
       ),
       replacedBySecondLang: false,
     },
@@ -321,7 +327,8 @@ function computeEffectiveInquiries(
       value: scoreForInquiry(
         score.inquiry2.percentile,
         score.inquiry2.stdScore,
-        score.inquiry2.category
+        score.inquiry2.category,
+        score.inquiry2.grade
       ),
       replacedBySecondLang: false,
     },
@@ -331,7 +338,12 @@ function computeEffectiveInquiries(
   if (spec.allowSecondLangReplace && score.secondLang?.enabled) {
     const secondLangPct =
       examStats.secondLangGradeToPercentile[clamp(score.secondLang.grade, 1, 9)] ?? 50;
-    const secondLangValue = scoreForInquiry(secondLangPct, secondLangPct * 0.7, '사탐');
+    const secondLangValue = scoreForInquiry(
+      secondLangPct,
+      secondLangPct * 0.7,
+      '사탐',
+      score.secondLang.grade
+    );
 
     // Only replace a 사탐 subject if secondLang yields a higher converted value
     const socialIndices = candidates
@@ -376,6 +388,8 @@ function metricLabel(metric: AreaMetric | InquiryMetric): string {
       return '표점 최고점 비율';
     case 'convertedStdScore':
       return '변환표준점수';
+    case 'grade':
+      return '등급환산';
   }
 }
 
@@ -456,24 +470,32 @@ export function evaluateSingleFormula(
     );
   } else {
     // normalizedScale
-    const korNorm = resolveAreaNormalized100(
-      spec.koreanMetric,
-      score.korean.stdScore,
-      score.korean.percentile,
-      examStats.koreanMaxStd,
-      spec.stdDenominator
-    );
-    const mathNorm = resolveAreaNormalized100(
-      spec.mathMetric,
-      score.math.stdScore,
-      score.math.percentile,
-      examStats.mathMaxStd,
-      spec.stdDenominator
-    );
+    const korNorm =
+      spec.koreanMetric === 'grade' && spec.areaGradeTable
+        ? (spec.areaGradeTable[clamp(score.korean.grade, 1, 9)] ?? 0)
+        : resolveAreaNormalized100(
+            spec.koreanMetric,
+            score.korean.stdScore,
+            score.korean.percentile,
+            examStats.koreanMaxStd,
+            spec.stdDenominator
+          );
+    const mathNorm =
+      spec.mathMetric === 'grade' && spec.areaGradeTable
+        ? (spec.areaGradeTable[clamp(score.math.grade, 1, 9)] ?? 0)
+        : resolveAreaNormalized100(
+            spec.mathMetric,
+            score.math.stdScore,
+            score.math.percentile,
+            examStats.mathMaxStd,
+            spec.stdDenominator
+          );
 
     const table = spec.conversionTableId ? tableMap.get(spec.conversionTableId) : undefined;
     let inqMax = examStats.inquiryMaxStd;
-    if (spec.inquiryMetric === 'percentile') {
+    if (spec.inquiryMetric === 'grade' && spec.areaGradeTable) {
+      inqMax = 100;
+    } else if (spec.inquiryMetric === 'percentile') {
       inqMax = 100;
     } else if (
       spec.stdDenominator === 200 &&
@@ -582,6 +604,121 @@ export function evaluateSingleFormula(
         appliedRulesSummary.push(
           `국·수·영 중 우수 ${spec.topNCount}개(${spec.topNWeights.slice(0, spec.topNCount).join('/')}%) + 탐구 ${inqW}% 고정`
         );
+      } else if (spec.topNPoolAreas && spec.topNPoolAreas.length > 0) {
+        const engPts =
+          spec.englishScoring.pointsByGrade[clamp(score.english.grade, 1, 9)] ?? 0;
+        const histPts =
+          spec.historyScoring.pointsByGrade[clamp(score.history.grade, 1, 9)] ?? 0;
+        const areaInfo: Record<
+          FormulaAreaKey,
+          { area: string; rawInput: string; norm: number; note?: string }
+        > = {
+          korean: {
+            area: '국어',
+            rawInput: `${score.korean.subject} · 표점 ${score.korean.stdScore} / 백 ${score.korean.percentile}`,
+            norm: korNorm,
+          },
+          math: {
+            area: '수학',
+            rawInput: `${score.math.subject} · 표점 ${score.math.stdScore} / 백 ${score.math.percentile}`,
+            norm: mathNorm,
+          },
+          inquiry: {
+            area: `탐구(${spec.inquiryCount}과목)`,
+            rawInput: effectiveInq.items.map((i) => `${i.subject}(${i.percentile})`).join(', '),
+            norm: inqNorm,
+            note: effectiveInq.replacedNote,
+          },
+          english: {
+            area: '영어',
+            rawInput: `${score.english.grade}등급`,
+            norm: engPts,
+          },
+          history: {
+            area: '한국사',
+            rawInput: `${score.history.grade}등급`,
+            norm: histPts,
+          },
+        };
+        const assignContrib = (key: FormulaAreaKey, contrib: number) => {
+          if (key === 'korean') koreanContrib = contrib;
+          else if (key === 'math') mathContrib = contrib;
+          else if (key === 'inquiry') inquiryContrib = contrib;
+          else if (key === 'english') englishContrib = contrib;
+          else if (key === 'history') historyContrib = contrib;
+        };
+
+        const poolSet = new Set(spec.topNPoolAreas);
+        const fixedParts: string[] = [];
+        for (const key of ['korean', 'math', 'inquiry', 'english', 'history'] as FormulaAreaKey[]) {
+          if (poolSet.has(key)) continue;
+          const fw = spec.weights[key] ?? 0;
+          if (fw <= 0) continue;
+          const info = areaInfo[key];
+          const contrib = round2(info.norm * (fw / 100) * scaleFactor);
+          assignContrib(key, contrib);
+          breakdown.push({
+            area: info.area,
+            rawInput: info.rawInput,
+            convertedValue: round2(info.norm),
+            weightLabel: `${fw}% (고정)`,
+            contribution: contrib,
+            note: info.note,
+          });
+          fixedParts.push(`${info.area.replace(/\([^)]*\)/, '')} ${fw}%`);
+        }
+
+        const poolItems = spec.topNPoolAreas.map((key) => ({ key, ...areaInfo[key] }));
+        const reqSet = new Set(spec.topNRequiredAreas ?? []);
+        let orderedSelected: typeof poolItems;
+        let droppedItems: typeof poolItems;
+        if (reqSet.size > 0) {
+          const reqItems = poolItems.filter((p) => reqSet.has(p.key));
+          const optSorted = poolItems
+            .filter((p) => !reqSet.has(p.key))
+            .sort((a, b) => b.norm - a.norm);
+          const optTake = Math.max(0, spec.topNCount - reqItems.length);
+          orderedSelected = [...reqItems, ...optSorted.slice(0, optTake)].sort(
+            (a, b) => b.norm - a.norm
+          );
+          droppedItems = optSorted.slice(optTake);
+        } else {
+          const sortedPool = [...poolItems].sort((a, b) => b.norm - a.norm);
+          orderedSelected = sortedPool.slice(0, spec.topNCount);
+          droppedItems = sortedPool.slice(spec.topNCount);
+        }
+
+        orderedSelected.forEach((cand, idx) => {
+          const w = spec.topNWeights![idx] ?? 0;
+          const contrib = round2(cand.norm * (w / 100) * scaleFactor);
+          assignContrib(cand.key, contrib);
+          breakdown.push({
+            area: cand.area,
+            rawInput: cand.rawInput,
+            convertedValue: round2(cand.norm),
+            weightLabel: `${w}% (${reqSet.has(cand.key) ? '필수·' : ''}상위 ${idx + 1}위)`,
+            contribution: contrib,
+            note: cand.note,
+          });
+        });
+        for (const cand of droppedItems) {
+          breakdown.push({
+            area: cand.area,
+            rawInput: cand.rawInput,
+            convertedValue: round2(cand.norm),
+            weightLabel: '미반영 (하위 영역 제외)',
+            contribution: 0,
+            note: cand.note,
+          });
+        }
+
+        const poolNames = spec.topNPoolAreas
+          .map((k) => areaInfo[k].area.replace(/\([^)]*\)/, ''))
+          .join('·');
+        const poolText = `${poolNames} 중 ${reqSet.size > 0 ? '필수 포함 ' : ''}상위 ${spec.topNCount}개(${spec.topNWeights.join('/')}%)`;
+        appliedRulesSummary.push(
+          fixedParts.length > 0 ? `${fixedParts.join(' + ')} 고정 + ${poolText}` : poolText
+        );
       } else {
         const areaCandidates = [
           {
@@ -683,7 +820,12 @@ export function evaluateSingleFormula(
   const engAlreadyHandled =
     Boolean(spec.avgGradeTable && Object.keys(spec.avgGradeTable).length > 0) ||
     (spec.selectionMode === 'topN' &&
-      (spec.topNPool === 'kme' || spec.englishScoring.mode === 'ratio'));
+      (spec.topNPool === 'kme' ||
+        Boolean(
+          spec.topNPoolAreas &&
+            (spec.topNPoolAreas.includes('english') || (spec.weights.english ?? 0) > 0)
+        ) ||
+        (!spec.topNPoolAreas && spec.englishScoring.mode === 'ratio')));
   if (!engAlreadyHandled) {
     const engRaw = getGradeTableDelta(spec.englishScoring, score.english.grade);
     if (spec.englishScoring.mode === 'ratio') {
@@ -722,14 +864,21 @@ export function evaluateSingleFormula(
   }
 
   // Korean history scoring
-  historyContrib = round2(getGradeTableDelta(spec.historyScoring, score.history.grade));
-  breakdown.push({
-    area: '한국사',
-    rawInput: `${score.history.grade}등급`,
-    convertedValue: historyContrib,
-    weightLabel: spec.historyScoring.mode === 'deduction' ? '등급 감점' : '등급 가산',
-    contribution: historyContrib,
-  });
+  const histHandledInPool = Boolean(
+    spec.selectionMode === 'topN' &&
+      spec.topNPoolAreas &&
+      (spec.topNPoolAreas.includes('history') || (spec.weights.history ?? 0) > 0)
+  );
+  if (!histHandledInPool) {
+    historyContrib = round2(getGradeTableDelta(spec.historyScoring, score.history.grade));
+    breakdown.push({
+      area: '한국사',
+      rawInput: `${score.history.grade}등급`,
+      convertedValue: historyContrib,
+      weightLabel: spec.historyScoring.mode === 'deduction' ? '등급 감점' : '등급 가산',
+      contribution: historyContrib,
+    });
+  }
 
   // Bonuses
   let bonusContrib = 0;

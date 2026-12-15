@@ -621,12 +621,9 @@ describe('csvAdapter and nationwide dataset validation', () => {
       expect(res.breakdown.find((b) => b.area === '영어')?.contribution ?? 0).toBeGreaterThan(0);
     }
 
-    // 3. topN rules previously missed when calc_mode='percentile': 신한대(R0543) topN, 한세대(R0553) bestOf(국/수1 40+영30+탐30)
+    // 3. topN/bestOf rules previously missed when calc_mode='percentile': 신한대(R0543) bestOf(국/수1 50+잔여1 50), 한세대(R0553) bestOf(국/수1 40+영30+탐30)
     const r0543 = formulaMap.get('R0543')!;
-    expect(r0543.kind).toBe('single');
-    if (r0543.kind === 'single') {
-      expect(r0543.spec.selectionMode).toBe('topN');
-    }
+    expect(r0543.kind).toBe('bestOf');
     const r0553 = formulaMap.get('R0553')!;
     expect(r0553.kind).toBe('bestOf');
     for (const f of [r0543, r0553]) {
@@ -1138,5 +1135,231 @@ describe('csvAdapter and nationwide dataset validation', () => {
     );
     expect(out1.totalScore).toBe(848);
     expect(out1.selectedVariantLabel).toContain('수학 우수');
+  });
+
+  it('verifies comprehensive 518-formula audit fixes across SKKU, fixed+topN pools, history pools, grade metrics, and bonuses (v14)', () => {
+    const formulaMap = new Map(DEFAULT_DATASET.formulas.map((f) => [f.id, f]));
+
+    // 1. 성균관대(R0009, R0484): 영어 1등급 참고변표 100점 반영(0점 누락 수정)
+    const skkuHum = formulaMap.get('R0009')!;
+    const skkuOut = calculateUniversityScore(
+      topNat,
+      skkuHum,
+      undefined,
+      DEFAULT_EXAM_STATS,
+      DEFAULT_DATASET.conversionTables
+    );
+    expect(skkuOut.breakdown.find((b) => b.area === '영어')?.contribution ?? 0).toBeGreaterThanOrEqual(99);
+    const skku484 = formulaMap.get('R0484')!;
+    const skku95 = calculateUniversityScore(
+      {
+        korean: { subject: '언어와 매체', stdScore: 131, percentile: 95, grade: 1 },
+        math: { subject: '미적분', stdScore: 132, percentile: 95, grade: 1 },
+        english: { grade: 1 },
+        inquiry1: { subject: '물리학Ⅰ', category: '과탐', stdScore: 66, percentile: 95, grade: 1 },
+        inquiry2: { subject: '화학Ⅰ', category: '과탐', stdScore: 66, percentile: 95, grade: 1 },
+        history: { grade: 1 },
+      },
+      skku484,
+      undefined,
+      DEFAULT_EXAM_STATS,
+      DEFAULT_DATASET.conversionTables
+    );
+    expect(skku95.totalScore).toBeGreaterThan(930);
+
+    // 2. 국립목포해양대(R0617~R0619): 빈 inquiry_count로 인한 탐구 0% 소실 복원
+    for (const [id, inqW] of [
+      ['R0617', 20],
+      ['R0618', 20],
+      ['R0619', 30],
+    ] as const) {
+      const f = formulaMap.get(id)!;
+      expect(f.kind).toBe('single');
+      if (f.kind === 'single') {
+        expect(f.spec.weights.inquiry).toBe(inqW);
+        const w = f.spec.weights;
+        expect(w.korean + w.math + (w.english ?? 0) + w.inquiry).toBe(100);
+      }
+    }
+
+    // 3. 고정영역 + 상위N 풀: 수원대(R0109/R0111), 한밭대(R0587), 서경대(R0520), 한림대 글로벌(R0894), 한국공학대(R0552), 세명대(R0938)
+    const testProbe: StudentScore = {
+      korean: { subject: '화법과 작문', stdScore: 118, percentile: 80, grade: 3 },
+      math: { subject: '확률과 통계', stdScore: 108, percentile: 60, grade: 4 },
+      english: { grade: 1 }, // 100점
+      inquiry1: { subject: '생활과 윤리', category: '사탐', stdScore: 56, percentile: 70, grade: 3 },
+      inquiry2: { subject: '사회·문화', category: '사탐', stdScore: 52, percentile: 55, grade: 4 },
+      history: { grade: 1 }, // 100점(ratio 풀 시)
+    };
+    // 수원대 인문(R0109): 국30 고정 + 수/영/탐 상위 30/25/15 -> 80*3 + 100*3 + 70*2.5 + 60*1.5 = 240+300+175+90 = 805 (+한국사가산)
+    const suwonHum = calculateUniversityScore(
+      testProbe,
+      formulaMap.get('R0109')!,
+      undefined,
+      DEFAULT_EXAM_STATS,
+      DEFAULT_DATASET.conversionTables
+    );
+    expect(suwonHum.breakdown.find((b) => b.area === '국어')?.weightLabel).toContain('30% (고정)');
+    expect(suwonHum.totalScore).toBeGreaterThanOrEqual(805);
+    const suwonNat = formulaMap.get('R0111')!;
+    if (suwonNat.kind === 'single') {
+      expect(suwonNat.spec.weights.math).toBe(30);
+      expect(suwonNat.spec.topNPoolAreas).toEqual(['korean', 'english', 'inquiry']);
+    }
+
+    // 한밭대(R0587): 수학 40% 고정 + 국/영/탐 상위2 각30% -> 60*2 + 100*1.5 + 80*1.5 = 120+150+120 = 390
+    const hanbat = calculateUniversityScore(
+      testProbe,
+      formulaMap.get('R0587')!,
+      undefined,
+      DEFAULT_EXAM_STATS,
+      DEFAULT_DATASET.conversionTables
+    );
+    expect(hanbat.totalScore).toBe(390);
+
+    // 서경대(R0520): 영어 20% 고정 + 국/수/탐(2평균=62.5) 상위2 각40% -> 100*2 + 80*4 + 62.5*4 = 200+320+250 = 770 (+한국사가산)
+    const seokyeong = calculateUniversityScore(
+      testProbe,
+      formulaMap.get('R0520')!,
+      undefined,
+      DEFAULT_EXAM_STATS,
+      DEFAULT_DATASET.conversionTables
+    );
+    expect(seokyeong.breakdown.find((b) => b.area === '영어')?.weightLabel).toContain('20% (고정)');
+    expect(seokyeong.totalScore).toBeGreaterThanOrEqual(770);
+
+    // 한림대 글로벌(R0894): 영어 60% 고정 + 국/수/탐2(62.5) 상위1 40% -> 100*6 + 80*4 = 920
+    const hallymGlobal = calculateUniversityScore(
+      testProbe,
+      formulaMap.get('R0894')!,
+      undefined,
+      DEFAULT_EXAM_STATS,
+      DEFAULT_DATASET.conversionTables
+    );
+    expect(hallymGlobal.totalScore).toBe(920);
+
+    // 한국공학대(R0552, scale 500): 수학 필수 + 국/영/탐 상위2 -> 상위순 45/35/20 => (100*4.5 + 80*3.5 + 60*2)/2 = 425
+    const tukorea = calculateUniversityScore(
+      testProbe,
+      formulaMap.get('R0552')!,
+      undefined,
+      DEFAULT_EXAM_STATS,
+      DEFAULT_DATASET.conversionTables
+    );
+    expect(tukorea.totalScore).toBe(425);
+
+    // 세명대 일반(R0938): 영어 1등급이어도 국/수/탐(2평균 62.5) 상위2 각 50% (영어 미반영) -> 80*5 + 62.5*5 = 712.5
+    const semyungGen = calculateUniversityScore(
+      testProbe,
+      formulaMap.get('R0938')!,
+      undefined,
+      DEFAULT_EXAM_STATS,
+      DEFAULT_DATASET.conversionTables
+    );
+    expect(semyungGen.totalScore).toBe(712.5);
+
+    // 4. extractTopNWeights 교정 확인 & custom bestOf (R0887, R0546, R0565, R0639, R0635, R0895)
+    for (const id of ['R0609', 'R0863', 'R0914', 'R0948']) {
+      const f = formulaMap.get(id)!;
+      if (f.kind === 'single') {
+        expect(f.spec.topNWeights).toEqual([50, 50]);
+      }
+    }
+    const woosong = formulaMap.get('R0881')!;
+    if (woosong.kind === 'single') {
+      expect(woosong.spec.topNWeights).toEqual([60, 40]);
+    }
+    expect(formulaMap.get('R0887')!.kind).toBe('bestOf');
+    expect(formulaMap.get('R0546')!.kind).toBe('bestOf');
+    expect(formulaMap.get('R0565')!.kind).toBe('bestOf');
+    expect(formulaMap.get('R0639')!.kind).toBe('bestOf');
+    expect(formulaMap.get('R0635')!.kind).toBe('bestOf');
+    expect(formulaMap.get('R0895')!.kind).toBe('bestOf');
+
+    // 5. 한국사 상위풀 (신한대 R0543·R0544·R0545 & 중부대 R0562·R0563): 한국사 1등급이 약한 탐구·수학을 대체
+    const shinhan1 = calculateUniversityScore(
+      testProbe,
+      formulaMap.get('R0543')!,
+      undefined,
+      DEFAULT_EXAM_STATS,
+      DEFAULT_DATASET.conversionTables
+    );
+    // 국80*5 + 한100*5 (또는 영100*5) = 900점 (구 버그 시 800점 미만)
+    expect(shinhan1.totalScore).toBe(900);
+    const shinhan2 = calculateUniversityScore(
+      testProbe,
+      formulaMap.get('R0544')!,
+      undefined,
+      DEFAULT_EXAM_STATS,
+      DEFAULT_DATASET.conversionTables
+    );
+    // 국/수/영/한/탐 상위3: 영100*5.5 + 한100*3 + 국80*1.5 = 550+300+120 = 970점
+    expect(shinhan2.totalScore).toBe(970);
+    const joongbu = calculateUniversityScore(
+      { ...testProbe, math: { subject: '확률과 통계', stdScore: 120, percentile: 85, grade: 2 } },
+      formulaMap.get('R0562')!,
+      undefined,
+      DEFAULT_EXAM_STATS,
+      DEFAULT_DATASET.conversionTables
+    );
+    // 영100*3.5 + 수85*3.5 + 한100*3.0 = 350+297.5+300 = 947.5점 (한국사 채택형 자동 선택, 이중 가산 없음)
+    expect(joongbu.totalScore).toBe(947.5);
+    expect(joongbu.selectedVariantLabel).toContain('한(30)');
+
+    // 6. 등급환산(가천 일반2 R0081, 경동 원주 R0848) & mixed 지표(단국대 R0601, 경북대 R0679)
+    const gachon2 = formulaMap.get('R0081')!;
+    const allOneGrade: StudentScore = {
+      korean: { subject: '언어와 매체', stdScore: 135, percentile: 99, grade: 1 },
+      math: { subject: '미적분', stdScore: 135, percentile: 99, grade: 1 },
+      english: { grade: 1 },
+      inquiry1: { subject: '물리학Ⅰ', category: '과탐', stdScore: 70, percentile: 99, grade: 1 },
+      inquiry2: { subject: '화학Ⅰ', category: '과탐', stdScore: 70, percentile: 99, grade: 1 },
+      history: { grade: 1 },
+    };
+    const gachon2Out = calculateUniversityScore(
+      allOneGrade,
+      gachon2,
+      undefined,
+      DEFAULT_EXAM_STATS,
+      DEFAULT_DATASET.conversionTables
+    );
+    expect(gachon2Out.totalScore).toBe(980);
+
+    const kdWonju = formulaMap.get('R0848')!;
+    if (kdWonju.kind === 'single') {
+      expect(kdWonju.spec.avgGradeTable?.[1]).toBe(700);
+    }
+    const dankook = formulaMap.get('R0601')!;
+    if (dankook.kind === 'single') {
+      expect(dankook.spec.inquiryMetric).toBe('percentile');
+    }
+    const knuKorean = formulaMap.get('R0679')!;
+    if (knuKorean.kind === 'single') {
+      expect(knuKorean.spec.koreanMetric).toBe('stdScore');
+    }
+
+    // 7. 가산점 파싱 보강: 경희대(R0020/R0489), 홍익대(R0036), 숭실대(R0047), 덕성여대 약학(R0264=2%)
+    const khuNat = formulaMap.get('R0020')!;
+    if (khuNat.kind === 'single') {
+      expect(khuNat.spec.bonuses?.inquiryBonusFlat).toBe(8);
+    }
+    const khuIntl = formulaMap.get('R0489')!;
+    if (khuIntl.kind === 'single') {
+      expect(khuIntl.spec.bonuses).toBeUndefined();
+    }
+    const hongikNat = formulaMap.get('R0036')!;
+    if (hongikNat.kind === 'single') {
+      expect(hongikNat.spec.bonuses?.mathBonusRate).toBe(0.03);
+      expect(hongikNat.spec.bonuses?.inquiryBonusRate).toBe(0.03);
+    }
+    const ssuHum = formulaMap.get('R0047')!;
+    if (ssuHum.kind === 'single') {
+      expect(ssuHum.spec.bonuses?.inquiryCategory).toBe('사탐');
+      expect(ssuHum.spec.bonuses?.inquiryBonusRate).toBe(0.06);
+    }
+    const duksungPharm = formulaMap.get('R0264')!;
+    if (duksungPharm.kind === 'single') {
+      expect(duksungPharm.spec.bonuses?.inquiryBonusRate).toBe(0.02);
+    }
   });
 });

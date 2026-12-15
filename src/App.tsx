@@ -40,7 +40,7 @@ import type {
 
 const STORAGE_KEYS = {
   score: 'collegego.score.v4',
-  dataset: 'collegego.dataset.v13',
+  dataset: 'collegego.dataset.v14',
   slots: 'collegego.portfolioSlots.v4',
   savedPortfolios: 'collegego.savedPortfolios.v4',
   compareIds: 'collegego.compare.v1',
@@ -585,7 +585,11 @@ export const App: React.FC = () => {
       </main>
 
       {/* Footer */}
-      <footer className="border-t border-slate-200 bg-white/80 px-4 py-5 text-xs text-slate-500">
+      <footer
+        className={`border-t border-slate-200 bg-white/80 px-4 py-5 text-xs text-slate-500 ${
+          compareItems.length > 0 ? 'pb-24' : ''
+        }`}
+      >
         <div className="mx-auto flex max-w-7xl flex-col gap-1.5 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <p className="font-semibold text-slate-700">

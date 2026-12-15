@@ -410,6 +410,7 @@ function extractTopNWeights(rule) {
     .filter((n) => n > 0 && n < 100) ?? [];
 
   const desc = `${rule.formula_type} ${rule.raw_weights}`;
+  const cleanDesc = desc.replace(/탐구?\([^)]*\)/g, '탐구');
 
   // Check if explicit area weights in raw_weights sum directly to 100 (e.g. [35,25,20,20], [40,30,30], [55,30,15], [50,30,20], [60,40])
   if (nums.length >= 2 && nums.length <= 4) {
@@ -444,26 +445,29 @@ function extractTopNWeights(rule) {
     }
   }
 
-  const isTop2 = /상위\s*2|우수\s*2|택\s*2|최우수\s*2/.test(desc);
-  const isTop3 = /상위\s*3|우수\s*3|택\s*3/.test(desc);
-  const isTop1 = /상위\s*1|우수\s*1/.test(desc);
+  const isTop2 = /상위\s*2|우수\s*2|택\s*2|최우수\s*2/.test(cleanDesc);
+  const isTop3 = /상위\s*3|우수\s*3|택\s*3/.test(cleanDesc);
+  const isTop1 = /상위\s*1|우수\s*1/.test(cleanDesc);
+  const hasExtraAreaPlus = /(?:상위|우수)\s*[12][^+]*(?:\+\s*(?:탐구|사\/과|영어|국어|수학(?!\s*\(미기\))|선택|잔여|미반영))/.test(
+    cleanDesc
+  );
 
-  if (isTop2 && !/상위\s*1.*\+|중\s*상위\s*2.*?\+/.test(desc)) {
+  if (isTop2 && !hasExtraAreaPlus) {
     if (nums.length >= 2 && Math.abs(nums[0] + nums[1] - 100) <= 5) {
       return { topNCount: 2, topNWeights: [nums[0], nums[1]].sort((a, b) => b - a) };
     }
-    if (/60.*40/.test(desc)) return { topNCount: 2, topNWeights: [60, 40] };
-    if (/70.*30/.test(desc)) return { topNCount: 2, topNWeights: [70, 30] };
-    if (/80.*20/.test(desc)) return { topNCount: 2, topNWeights: [80, 20] };
+    if (/60.*40/.test(cleanDesc)) return { topNCount: 2, topNWeights: [60, 40] };
+    if (/70.*30/.test(cleanDesc)) return { topNCount: 2, topNWeights: [70, 30] };
+    if (/80.*20/.test(cleanDesc)) return { topNCount: 2, topNWeights: [80, 20] };
     return { topNCount: 2, topNWeights: [50, 50] };
   }
   if (isTop3) {
     if (nums.length >= 3 && Math.abs(nums[0] + nums[1] + nums[2] - 100) <= 5) {
       return { topNCount: 3, topNWeights: [nums[0], nums[1], nums[2]].sort((a, b) => b - a) };
     }
-    if (/40.*35.*25/.test(desc)) return { topNCount: 3, topNWeights: [40, 35, 25] };
-    if (/40.*30.*30/.test(desc)) return { topNCount: 3, topNWeights: [40, 30, 30] };
-    if (/35.*35.*30/.test(desc)) return { topNCount: 3, topNWeights: [35, 35, 30] };
+    if (/40.*35.*25/.test(cleanDesc)) return { topNCount: 3, topNWeights: [40, 35, 25] };
+    if (/40.*30.*30/.test(cleanDesc)) return { topNCount: 3, topNWeights: [40, 30, 30] };
+    if (/35.*35.*30/.test(cleanDesc)) return { topNCount: 3, topNWeights: [35, 35, 30] };
     return { topNCount: 3, topNWeights: [33.34, 33.33, 33.33] };
   }
   if (isTop1) {
@@ -476,14 +480,14 @@ function extractTopNWeights(rule) {
         };
       }
     }
-    if (/40.*30.*30/.test(desc)) return { topNCount: 3, topNWeights: [40, 30, 30] };
-    if (/60.*40/.test(desc)) return { topNCount: 2, topNWeights: [60, 40] };
+    if (/40.*30.*30/.test(cleanDesc)) return { topNCount: 3, topNWeights: [40, 30, 30] };
+    if (/60.*40/.test(cleanDesc)) return { topNCount: 2, topNWeights: [60, 40] };
     return { topNCount: 1, topNWeights: [100] };
   }
   return { topNCount: 3, topNWeights: [40, 35, 25] };
 }
 
-function parseBonusesAndEligibility(raw) {
+function parseBonusesAndEligibility(raw, rawWeights = '') {
   if (!raw || /^미확인$/.test(raw)) return {};
   const bonuses = {};
   const eligibility = {};
@@ -552,32 +556,73 @@ function parseBonusesAndEligibility(raw) {
     }
   }
 
-  // Math bonus % (exclude 필수 lines)
-  const mathRateMatch = raw.match(/(?:수학\s*)?(?:미적분?\s*[/·,]\s*기하|미적|미기)[^;.]*?(\d+(?:\.\d+)?)\s*%\s*가산/);
-  if (mathRateMatch) {
-    bonuses.mathSubjects = ['미적분', '기하'];
-    bonuses.mathBonusRate = Number(mathRateMatch[1]) / 100;
-  }
-  const mathFlatMatch = raw.match(/(?:미적분?\s*[/·,]\s*기하|미적|미기)[^;.]*?\+\s*(\d+(?:\.\d+)?)\s*점/);
-  if (mathFlatMatch) {
-    bonuses.mathSubjects = ['미적분', '기하'];
-    bonuses.mathBonusFlat = Number(mathFlatMatch[1]);
-  }
+  const noBonusInRaw = !raw || /가산점?\s*없|가산\s*없|가산점\s*미적용|가산\s*미적용|가산점\s*제외/.test(raw);
+  const bonusSource = [raw || '', !noBonusInRaw ? rawWeights || '' : ''].join(';');
+  const bonusClauses = bonusSource
+    .split(/[;\n,]/)
+    .map((s) => s.trim())
+    .filter((s) => s && !/가산점?\s*없|가산\s*없|미적용|가산점?\s*제외|가산\s*제외/.test(s));
 
-  // Science bonus %
-  const sci2RateMatch = raw.match(/(?:과탐\s*[ⅡII2]|Ⅱ과목)[^;.]*?(\d+(?:\.\d+)?)\s*%\s*가산/);
-  if (sci2RateMatch) {
-    bonuses.scienceIIBonusRate = Number(sci2RateMatch[1]) / 100;
+  for (const bc of bonusClauses) {
+    const mathPctMatch = bc.match(
+      /(?:미적분?\s*[/·,]?\s*기하|기하\s*[/·,]?\s*미적분?|미적|미기|수학)[^;,+]*?(?:(?:가산점?\s*|표준점수\s*|백분위\s*|\(\s*\+?\s*)(\d+(?:\.\d+)?)\s*%|\+\s*(\d+(?:\.\d+)?)\s*%|(\d+(?:\.\d+)?)\s*%\s*(?:\([^)]*\))?\s*가산)/
+    );
+    if (mathPctMatch && /미적|기하|미기|IT·첨단융합|자연생명/.test(bc)) {
+      const pctVal = Number(mathPctMatch[1] ?? mathPctMatch[2] ?? mathPctMatch[3]);
+      if (Number.isFinite(pctVal) && pctVal > 0 && pctVal <= 30) {
+        bonuses.mathSubjects = ['미적분', '기하'];
+        bonuses.mathBonusRate = pctVal / 100;
+      }
+    }
+    const mathFlatMatch = bc.match(/(?:미적분?\s*[/·,]\s*기하|미적|미기)[^;.]*?\+\s*(\d+(?:\.\d+)?)\s*점/);
+    if (mathFlatMatch) {
+      bonuses.mathSubjects = ['미적분', '기하'];
+      bonuses.mathBonusFlat = Number(mathFlatMatch[1]);
+    }
+
+    const sci2RateMatch = bc.match(/(?:과탐\s*(?:[ⅡII]|2(?!\s*(?:과목|평균)))|Ⅱ과목)[^;]*?(\d+(?:\.\d+)?)\s*%\s*(?:\([^)]*\))?\s*가산/);
+    if (sci2RateMatch) {
+      bonuses.scienceIIBonusRate = Number(sci2RateMatch[1]) / 100;
+      continue;
+    }
+
+    const sciFlatPerMatch = bc.match(/과(?:학)?탐(?:구)?\s*과목당[^;]*?(\d+(?:\.\d+)?)\s*점\s*가산/);
+    if (sciFlatPerMatch) {
+      bonuses.inquiryCategory = '과탐';
+      bonuses.inquiryBonusFlat = Number(sciFlatPerMatch[1]) * 2;
+      continue;
+    }
+
+    const sciRateMatch = bc.match(
+      /(?:과(?:학)?탐(?:구)?|탐구영역)[^;]*?(?:(?:\+\s*|표준점수\s*|변환표준점수\s*|환산점수\s*|백분위\s*)(\d+(?:\.\d+)?)\s*%|\b(\d+(?:\.\d+)?)\s*%\s*(?:\([^)]*\)|총점)?\s*가산)/
+    );
+    if (sciRateMatch && !/과탐\s*(?:[ⅡII]|2(?!\s*(?:과목|평균)))|Ⅱ과목/.test(bc)) {
+      const pctVal = Number(sciRateMatch[1] ?? sciRateMatch[2]);
+      if (Number.isFinite(pctVal) && pctVal > 0 && pctVal <= 30) {
+        bonuses.inquiryCategory = '과탐';
+        bonuses.inquiryBonusRate = pctVal / 100;
+      }
+    }
+
+    const socRateMatch = bc.match(/사(?:회)?탐(?:구)?[^;]*?(\d+(?:\.\d+)?)\s*%\s*(?:\([^)]*\)|총점)?\s*가산/);
+    if (socRateMatch) {
+      const pctVal = Number(socRateMatch[1]);
+      if (Number.isFinite(pctVal) && pctVal > 0 && pctVal <= 30) {
+        bonuses.inquiryCategory = '사탐';
+        bonuses.inquiryBonusRate = pctVal / 100;
+      }
+    }
   }
-  const sciRateMatch = raw.match(/과(?:학)?탐(?:구)?[^;.]*?(\d+(?:\.\d+)?)\s*%\s*가산/);
-  if (sciRateMatch && !/과탐\s*[ⅡII2]|Ⅱ과목/.test(raw)) {
+  // R0045 세종대: 자연생명(5%) 외 공과·IT·첨단융합 등 다수 모집단위 각 3% 기준
+  if (/IT·첨단융합·공과 등 각 3%/.test(raw || '')) {
+    bonuses.mathSubjects = ['미적분', '기하'];
+    bonuses.mathBonusRate = 0.03;
     bonuses.inquiryCategory = '과탐';
-    bonuses.inquiryBonusRate = Number(sciRateMatch[1]) / 100;
+    bonuses.inquiryBonusRate = 0.03;
   }
-  const socRateMatch = raw.match(/사(?:회)?탐(?:구)?[^;.]*?(\d+(?:\.\d+)?)\s*%\s*가산/);
-  if (socRateMatch) {
-    bonuses.inquiryCategory = '사탐';
-    bonuses.inquiryBonusRate = Number(socRateMatch[1]) / 100;
+  // R0264 덕성여대 약학(2026.11.26 입학처 공식 안내): 100점 기준 탐구 환산(25점)의 20% = 1000점 기준 2%(최대 5점) 가산
+  if (/탐구영역 환산점수 20% 총점 가산/.test(raw || '') && bonuses.inquiryCategory === '과탐') {
+    bonuses.inquiryBonusRate = 0.02;
   }
 
   return {
@@ -770,10 +815,25 @@ function main() {
       /(?:국어|국)[·・,/]?(?:수학|수)\s*중\s*상위\s*(\d+(?:\.\d+)?)%\s*\/\s*(?:하위\s*)?(\d+(?:\.\d+)?)%\s*\+\s*영어\s*(\d+(?:\.\d+)?)%\s*\+\s*탐구(?:\([^)]*\))?\s*(\d+(?:\.\d+)?)%/
     );
     const hasKmFixedPool = Boolean(kmTop1FixedMatch || isMokpoKorMathTop1 || kmRankedFixedMatch);
+    const CUSTOM_FIXED_TOPN_IDS = new Set([
+      'R0109', 'R0111', 'R0520', 'R0527', 'R0529', 'R0532', 'R0544', 'R0552',
+      'R0585', 'R0586', 'R0587', 'R0638', 'R0697', 'R0860', 'R0865', 'R0886',
+      'R0889', 'R0890', 'R0894', 'R0936', 'R0938', 'R0939', 'R0947', 'R0949',
+    ]);
+    const CUSTOM_BESTOF_IDS = new Set([
+      'R0121', 'R0122', 'R0543', 'R0545', 'R0546', 'R0547', 'R0562', 'R0563',
+      'R0565', 'R0566', 'R0628', 'R0635', 'R0636', 'R0637', 'R0639', 'R0640',
+      'R0641', 'R0884', 'R0885', 'R0887', 'R0895',
+    ]);
+    const isCustomFormula = CUSTOM_FIXED_TOPN_IDS.has(r.rule_id) || CUSTOM_BESTOF_IDS.has(r.rule_id);
+    const hasHistoryInTopN = new Set([
+      'R0121', 'R0122', 'R0529', 'R0543', 'R0544', 'R0545', 'R0562', 'R0563', 'R0860', 'R0884',
+    ]).has(r.rule_id);
 
     const isTopN =
       !isRawWeighted &&
       !hasKmFixedPool &&
+      !isCustomFormula &&
       (r.calc_mode === 'pick_top_n' ||
         r.formula_type === 'pick_top_n' ||
         r.formula_type === 'weighted_top_n' ||
@@ -788,16 +848,27 @@ function main() {
     const rwHasFlexibleEngRatio =
       /40\s*또는\s*30.*20\s*또는\s*10|우수\s*영역\s*순|국어[·・]수학\s*중\s*우수영역|수학[·・]탐구\s*중\s*우수영역|\((?:A형|유형1)\)\s*\/\s*\d+(?:\.\d+)?\((?:B형|유형2)\)/.test(
         rwText
-      ) || hasKmFixedPool;
+      ) || hasKmFixedPool || isCustomFormula;
     const defaultEngMode = isSnuRaw
       ? 'deduction'
-      : isRawWeighted || rwMentionsEngBonus
+      : isRawWeighted || rwMentionsEngBonus || r.rule_id === 'R0938'
         ? 'bonus'
         : we > 0 || isTopN || rwHasFlexibleEngRatio
           ? 'ratio'
           : 'deduction';
     const engParsed = parseGradeTable(r.raw_english_table, defaultEngMode);
     let englishScoring = engParsed.rule;
+    if (r.university_name === '성균관대학교' && engParsed.parsedCount === 0) {
+      englishScoring = {
+        mode: 'ratio',
+        pointsByGrade: { 1: 100, 2: 98.5, 3: 96, 4: 90, 5: 80, 6: 68, 7: 55, 8: 40, 9: 20 },
+      };
+    } else if (r.rule_id === 'R0529') {
+      englishScoring = {
+        mode: 'ratio',
+        pointsByGrade: { 1: 100, 2: 90, 3: 80, 4: 70, 5: 60, 6: 50, 7: 40, 8: 20, 9: 0 },
+      };
+    }
 
     if (isSnuRaw) {
       wk = 1.0;
@@ -850,13 +921,17 @@ function main() {
     const mType = r.metric_type;
     const rawMetText = `${r.raw_metric || ''} ${r.raw_weights || ''}`;
     const isStdRatio = mType === 'std_ratio' || r.calc_mode === 'max_std_ratio';
-    const isMixedStd = mType === 'mixed' && /국[·・]?수\s*표준점수/.test(rawMetText);
+    const isMixedStd = mType === 'mixed' && /국(?:[·・]?수)?\s*표준점수/.test(rawMetText);
+    const isMixedInqPct =
+      mType === 'mixed' &&
+      /(?:탐구|과탐|사탐)\s*백분위/.test(rawMetText) &&
+      !/변표|변환표준점수/.test(rawMetText);
     const isStd = mType === 'stdScore' || mType === 'standard_score' || mType === '표준점수+자체변표' || mType === 'convertedStdScore' || mType === 'conv_std' || isStdRatio || isMixedStd;
     const isConv = mType === 'convertedStdScore' || mType === 'conv_std' || mType === '표준점수+자체변표' || r.conv_table_required === 'Y' || (isMixedStd && /변표|변환표준점수/.test(rawMetText));
 
-    const koreanMetric = isStdRatio ? 'stdScoreRatio' : isStd ? 'stdScore' : 'percentile';
-    const mathMetric = isStdRatio ? 'stdScoreRatio' : isStd ? 'stdScore' : 'percentile';
-    const inquiryMetric = isConv ? 'convertedStdScore' : isStd ? 'stdScore' : 'percentile';
+    let koreanMetric = isStdRatio ? 'stdScoreRatio' : isStd ? 'stdScore' : 'percentile';
+    let mathMetric = isStdRatio ? 'stdScoreRatio' : isStd ? 'stdScore' : 'percentile';
+    let inquiryMetric = isConv ? 'convertedStdScore' : isMixedInqPct ? 'percentile' : isStd ? 'stdScore' : 'percentile';
 
     const MAX_STD_RATIO_UNIVS = new Set([
       '서울시립대학교',
@@ -894,7 +969,7 @@ function main() {
 
     const rawInqCnt = Number(r.inquiry_count);
     const inquiryCount = rawInqCnt === 2 ? 2 : 1;
-    if (rawInqCnt === 0) wi = 0;
+    if (r.inquiry_count === '0') wi = 0;
 
     let conversionTableId;
     if (inquiryMetric === 'convertedStdScore') {
@@ -908,7 +983,7 @@ function main() {
       // In rawWeighted mode, raw points in table are added directly as bonus/penalty; set weight to 0
       we = 0;
       if (englishScoring.mode === 'ratio') englishScoring = { ...englishScoring, mode: 'bonus' };
-    } else if (englishScoring.mode === 'ratio') {
+    } else if (englishScoring.mode === 'ratio' && r.rule_id !== 'R0081' && r.rule_id !== 'R0529') {
       englishScoring = normalizeGradeTable100(englishScoring, engParsed.maxPoint);
     }
 
@@ -926,7 +1001,26 @@ function main() {
       englishScoring = scalePts(englishScoring);
       historyScoring = scalePts(historyScoring);
     }
-    if (!isRawWeighted && !isTopN && wh > 0 && histParsed.maxPoint > 0) {
+    if (r.rule_id === 'R0861' || r.rule_id === 'R0862') {
+      const hMult = r.rule_id === 'R0861' ? 0.4 : 0.24;
+      historyScoring = {
+        mode: historyScoring.mode,
+        pointsByGrade: Object.fromEntries(
+          Object.entries(historyScoring.pointsByGrade).map(([g, v]) => [g, Math.round(v * hMult * 100) / 100])
+        ),
+      };
+    } else if (hasHistoryInTopN) {
+      if (r.rule_id === 'R0529') {
+        historyScoring = {
+          mode: 'ratio',
+          pointsByGrade: { 1: 100, 2: 90, 3: 80, 4: 70, 5: 60, 6: 50, 7: 40, 8: 20, 9: 0 },
+        };
+      } else if (histParsed.parsedCount > 0) {
+        historyScoring = normalizeGradeTable100({ ...histParsed.rule, mode: 'ratio' }, histParsed.maxPoint);
+      } else if (r.rule_id === 'R0884') {
+        historyScoring = { mode: 'ratio', pointsByGrade: { ...englishScoring.pointsByGrade } };
+      }
+    } else if (!isRawWeighted && !isTopN && wh > 0 && histParsed.maxPoint > 0) {
       // Scale history grade table onto its weight share of scale as additive points
       const scaledPts = {};
       const histShare = (wh / 100) * scale;
@@ -966,22 +1060,67 @@ function main() {
       }
     }
 
-    const { bonuses: rawParsedBonuses, eligibility } = parseBonusesAndEligibility(r.raw_bonuses_eligibility);
+    const { bonuses: rawParsedBonuses, eligibility } = parseBonusesAndEligibility(r.raw_bonuses_eligibility, rwText);
     const bonuses = isSnuRaw
       ? { ...(rawParsedBonuses ?? {}), scienceIIBonusFlat: 3, scienceIIDoubleFlat: 5 }
       : rawParsedBonuses;
 
     const isAvgGradeRule =
-      r.calc_mode === 'grade_only' && /평균등급\s*득점표/.test(`${r.raw_metric || ''} ${r.raw_weights || ''}`);
+      (r.calc_mode === 'grade_only' || r.metric_type === 'grade') &&
+      /평균등급/.test(`${r.raw_metric || ''} ${r.raw_weights || ''}`);
     let avgGradeTable;
     if (isAvgGradeRule) {
-      const gt = parseGradeTable(r.raw_metric, 'ratio');
-      if (gt.parsedCount > 0) {
-        avgGradeTable = gt.rule.pointsByGrade;
+      if (r.rule_id === 'R0850') {
+        avgGradeTable = { 1: 600, 2: 585, 3: 570, 4: 555, 5: 540, 6: 525, 7: 510, 8: 495, 9: 480 };
+      } else {
+        const gt = parseGradeTable(r.raw_metric, 'ratio');
+        const gtAlt = gt.parsedCount > 0 ? gt : parseGradeTable(r.raw_english_table, 'ratio');
+        if (gtAlt.parsedCount > 0) {
+          avgGradeTable = gtAlt.rule.pointsByGrade;
+        }
+      }
+      if (avgGradeTable) {
         we = 0;
         englishScoring = { mode: 'bonus', pointsByGrade: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0, 8: 0, 9: 0 } };
       }
     }
+
+    let areaGradeTable;
+    if (!avgGradeTable && r.metric_type === 'grade') {
+      koreanMetric = 'grade';
+      mathMetric = 'grade';
+      inquiryMetric = 'grade';
+      areaGradeTable = { ...englishScoring.pointsByGrade };
+    }
+
+    const CUSTOM_FIXED_TOPN_SPECS = {
+      R0109: { weights: { korean: 30, math: 0, inquiry: 0 }, topNPoolAreas: ['math', 'english', 'inquiry'], topNCount: 3, topNWeights: [30, 25, 15] },
+      R0111: { weights: { korean: 0, math: 30, inquiry: 0 }, topNPoolAreas: ['korean', 'english', 'inquiry'], topNCount: 3, topNWeights: [30, 25, 15] },
+      R0585: { weights: { korean: 0, math: 33.34, inquiry: 0 }, topNPoolAreas: ['korean', 'english', 'inquiry'], topNCount: 2, topNWeights: [33.33, 33.33] },
+      R0586: { weights: { korean: 0, math: 33.34, inquiry: 0 }, topNPoolAreas: ['korean', 'english', 'inquiry'], topNCount: 2, topNWeights: [33.33, 33.33] },
+      R0587: { weights: { korean: 0, math: 40, inquiry: 0 }, topNPoolAreas: ['korean', 'english', 'inquiry'], topNCount: 2, topNWeights: [30, 30] },
+      R0889: { weights: { korean: 33.34, math: 0, inquiry: 0 }, topNPoolAreas: ['math', 'english', 'inquiry'], topNCount: 2, topNWeights: [33.33, 33.33] },
+      R0890: { weights: { korean: 0, math: 33.34, inquiry: 0 }, topNPoolAreas: ['korean', 'english', 'inquiry'], topNCount: 2, topNWeights: [33.33, 33.33] },
+      R0638: { weights: { korean: 0, math: 0, english: 33.34, inquiry: 0 }, topNPoolAreas: ['korean', 'math', 'inquiry'], topNCount: 2, topNWeights: [33.33, 33.33] },
+      R0697: { weights: { korean: 0, math: 0, english: 33.34, inquiry: 0 }, topNPoolAreas: ['korean', 'math', 'inquiry'], topNCount: 2, topNWeights: [33.33, 33.33] },
+      R0520: { weights: { korean: 0, math: 0, english: 20, inquiry: 0 }, topNPoolAreas: ['korean', 'math', 'inquiry'], topNCount: 2, topNWeights: [40, 40] },
+      R0532: { weights: { korean: 0, math: 0, english: 20, inquiry: 0 }, topNPoolAreas: ['korean', 'math', 'inquiry'], topNCount: 2, topNWeights: [40, 40] },
+      R0939: { weights: { korean: 0, math: 0, english: 20, inquiry: 0 }, topNPoolAreas: ['korean', 'math', 'inquiry'], topNCount: 2, topNWeights: [40, 40] },
+      R0949: { weights: { korean: 0, math: 0, english: 30, inquiry: 0 }, topNPoolAreas: ['korean', 'math', 'inquiry'], topNCount: 2, topNWeights: [35, 35] },
+      R0894: { weights: { korean: 0, math: 0, english: 60, inquiry: 0 }, topNPoolAreas: ['korean', 'math', 'inquiry'], topNCount: 1, topNWeights: [40] },
+      R0527: { weights: { korean: 0, math: 0, inquiry: 40 }, topNPoolAreas: ['korean', 'math', 'english'], topNCount: 1, topNWeights: [60] },
+      R0886: { weights: { korean: 0, math: 0, inquiry: 20 }, topNPoolAreas: ['korean', 'math', 'english'], topNCount: 2, topNWeights: [50, 30] },
+      R0947: { weights: { korean: 0, math: 0, inquiry: 30 }, topNPoolAreas: ['korean', 'math', 'english'], topNCount: 2, topNWeights: [35, 35] },
+      R0936: { weights: { korean: 0, math: 0, inquiry: 30 }, topNPoolAreas: ['korean', 'math', 'english'], topNCount: 2, topNWeights: [35, 35] },
+      R0865: { weights: { korean: 0, math: 0, inquiry: 20 }, topNPoolAreas: ['korean', 'math', 'english'], topNCount: 2, topNWeights: [40, 40] },
+      R0938: { weights: { korean: 0, math: 0, inquiry: 0 }, topNPoolAreas: ['korean', 'math', 'inquiry'], topNCount: 2, topNWeights: [50, 50], disableEng: true },
+      R0552: { weights: { korean: 0, math: 0, inquiry: 0 }, topNPoolAreas: ['korean', 'math', 'english', 'inquiry'], topNRequiredAreas: ['math'], topNCount: 3, topNWeights: [45, 35, 20] },
+      R0529: { weights: { korean: 0, math: 0, inquiry: 0 }, topNPoolAreas: ['korean', 'math', 'english', 'inquiry', 'history'], topNCount: 3, topNWeights: [35, 35, 30] },
+      R0544: { weights: { korean: 0, math: 0, inquiry: 0 }, topNPoolAreas: ['korean', 'math', 'english', 'inquiry', 'history'], topNCount: 3, topNWeights: [55, 30, 15] },
+      R0860: { weights: { korean: 0, math: 0, inquiry: 0 }, topNPoolAreas: ['korean', 'math', 'english', 'inquiry', 'history'], topNCount: 2, topNWeights: [60, 40] },
+    };
+    const customFixedTopN = CUSTOM_FIXED_TOPN_SPECS[r.rule_id];
+    const zeroNinePts = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0, 8: 0, 9: 0 };
 
     const spec = {
       id: r.rule_id,
@@ -990,20 +1129,33 @@ function main() {
       scale,
       ...(baseScore > 0 ? { baseScore } : {}),
       ...(avgGradeTable ? { avgGradeTable } : {}),
+      ...(areaGradeTable ? { areaGradeTable } : {}),
       ...(scoringBase === 'normalizedScale' && isStd ? { stdDenominator } : {}),
-      ...topNConfig,
+      ...(customFixedTopN
+        ? {
+            selectionMode: 'topN',
+            topNPoolAreas: customFixedTopN.topNPoolAreas,
+            ...(customFixedTopN.topNRequiredAreas ? { topNRequiredAreas: customFixedTopN.topNRequiredAreas } : {}),
+            topNCount: customFixedTopN.topNCount,
+            topNWeights: customFixedTopN.topNWeights,
+          }
+        : topNConfig),
       koreanMetric,
       mathMetric,
       inquiryMetric,
       inquiryCount,
       ...(conversionTableId ? { conversionTableId } : {}),
-      weights: {
-        korean: wk,
-        math: wm,
-        inquiry: wi,
-        ...(we > 0 && topNConfig.topNPool !== 'kme' ? { english: we } : {}),
-      },
-      englishScoring,
+      weights: customFixedTopN
+        ? customFixedTopN.weights
+        : {
+            korean: wk,
+            math: wm,
+            inquiry: wi,
+            ...(we > 0 && topNConfig.topNPool !== 'kme' ? { english: we } : {}),
+          },
+      englishScoring: customFixedTopN?.disableEng
+        ? { mode: 'bonus', pointsByGrade: zeroNinePts }
+        : englishScoring,
       historyScoring,
       ...(bonuses ? { bonuses } : {}),
       ...(eligibility ? { eligibility } : {}),
@@ -1173,6 +1325,119 @@ function main() {
         universityId: univRec.id,
         label: spec.label,
         variants,
+      });
+    } else if (CUSTOM_BESTOF_IDS.has(r.rule_id)) {
+      const zeroEngBonus = { mode: 'bonus', pointsByGrade: zeroNinePts };
+      const buildFixedVar = (suffix, label, w) => ({
+        ...spec,
+        id: `${r.rule_id}-${suffix}`,
+        label,
+        weights: w,
+        ...(!(w.english > 0) ? { englishScoring: zeroEngBonus } : {}),
+      });
+      const buildPoolVar = (suffix, label, w, poolAreas, cnt = 1, tWeights = [w._top]) => {
+        const { _top, ...cleanW } = w;
+        return {
+          ...spec,
+          id: `${r.rule_id}-${suffix}`,
+          label,
+          selectionMode: 'topN',
+          topNPoolAreas: poolAreas,
+          topNCount: cnt,
+          topNWeights: tWeights,
+          weights: cleanW,
+        };
+      };
+      const CUSTOM_VARIANTS = {
+        R0628: () => [
+          buildFixedVar('KM', '국50·수50', { korean: 50, math: 50, inquiry: 0 }),
+          buildFixedVar('KE', '국50·영50', { korean: 50, math: 0, english: 50, inquiry: 0 }),
+        ],
+        R0635: () => [
+          buildFixedVar('M', '국40·영30·수30', { korean: 40, math: 30, english: 30, inquiry: 0 }),
+          buildFixedVar('I', '국40·영30·탐30', { korean: 40, math: 0, english: 30, inquiry: 30 }),
+        ],
+        R0636: () => [
+          buildFixedVar('K', '수40·영30·국30', { korean: 30, math: 40, english: 30, inquiry: 0 }),
+          buildFixedVar('I', '수40·영30·탐30', { korean: 0, math: 40, english: 30, inquiry: 30 }),
+        ],
+        R0637: () => [
+          buildFixedVar('K', '수40·탐30·국30', { korean: 30, math: 40, inquiry: 30 }),
+          buildFixedVar('E', '수40·탐30·영30', { korean: 0, math: 40, english: 30, inquiry: 30 }),
+        ],
+        R0639: () => [
+          buildFixedVar('M', '국33·영33·수33', { korean: 33.34, math: 33.33, english: 33.33, inquiry: 0 }),
+          buildFixedVar('I', '국33·영33·탐33', { korean: 33.34, math: 0, english: 33.33, inquiry: 33.33 }),
+        ],
+        R0640: () => [
+          buildFixedVar('K', '수33·영33·국33', { korean: 33.33, math: 33.34, english: 33.33, inquiry: 0 }),
+          buildFixedVar('I', '수33·영33·탐33', { korean: 0, math: 33.34, english: 33.33, inquiry: 33.33 }),
+        ],
+        R0641: () => [
+          buildFixedVar('K', '수33·탐33·국33', { korean: 33.33, math: 33.34, inquiry: 33.33 }),
+          buildFixedVar('E', '수33·탐33·영33', { korean: 0, math: 33.34, english: 33.33, inquiry: 33.33 }),
+        ],
+        R0546: () => [
+          buildFixedVar('K', '수40·영30·국30', { korean: 30, math: 40, english: 30, inquiry: 0 }),
+          buildFixedVar('I', '수40·영30·탐30', { korean: 0, math: 40, english: 30, inquiry: 30 }),
+        ],
+        R0547: () => [
+          buildFixedVar('M', '영40·국30·수30', { korean: 30, math: 30, english: 40, inquiry: 0 }),
+          buildFixedVar('I', '영40·국30·탐30', { korean: 30, math: 0, english: 40, inquiry: 30 }),
+        ],
+        R0565: () => [
+          buildFixedVar('K', '수35·영30·국35', { korean: 35, math: 35, english: 30, inquiry: 0 }),
+          buildFixedVar('I', '수35·영30·탐35', { korean: 0, math: 35, english: 30, inquiry: 35 }),
+        ],
+        R0566: () => [
+          buildFixedVar('K', '수30·영35·국35', { korean: 35, math: 30, english: 35, inquiry: 0 }),
+          buildFixedVar('I', '수30·영35·탐35', { korean: 0, math: 30, english: 35, inquiry: 35 }),
+        ],
+        R0887: () => [
+          buildFixedVar('A', 'A형 (국30·수35·영15·탐20)', { korean: 30, math: 35, english: 15, inquiry: 20 }),
+          buildFixedVar('B', 'B형 (국20·수35·영15·탐30)', { korean: 20, math: 35, english: 15, inquiry: 30 }),
+        ],
+        R0895: () => [
+          buildPoolVar('K70', '국70 + 잔여상위1(30)', { korean: 70, math: 0, inquiry: 0, _top: 30 }, ['math', 'english', 'inquiry']),
+          buildPoolVar('M70', '수70 + 잔여상위1(30)', { korean: 0, math: 70, inquiry: 0, _top: 30 }, ['korean', 'english', 'inquiry']),
+          buildPoolVar('E70', '영70 + 잔여상위1(30)', { korean: 0, math: 0, english: 70, inquiry: 0, _top: 30 }, ['korean', 'math', 'inquiry']),
+        ],
+        R0885: () => [
+          buildPoolVar('KM', '국40·수40 + 영/탐(20)', { korean: 40, math: 40, inquiry: 0, _top: 20 }, ['english', 'inquiry']),
+          buildPoolVar('KE', '국40·영40 + 수/탐(20)', { korean: 40, math: 0, english: 40, inquiry: 0, _top: 20 }, ['math', 'inquiry']),
+          buildPoolVar('ME', '수40·영40 + 국/탐(20)', { korean: 0, math: 40, english: 40, inquiry: 0, _top: 20 }, ['korean', 'inquiry']),
+        ],
+        R0121: () => [
+          buildPoolVar('K60', '국60 + 잔여1(40)', { korean: 60, math: 0, inquiry: 0, _top: 40 }, ['math', 'english', 'inquiry', 'history']),
+          buildPoolVar('M60', '수60 + 잔여1(40)', { korean: 0, math: 60, inquiry: 0, _top: 40 }, ['korean', 'english', 'inquiry', 'history']),
+          buildPoolVar('E60', '영60 + 잔여1(40)', { korean: 0, math: 0, english: 60, inquiry: 0, _top: 40 }, ['korean', 'math', 'inquiry', 'history']),
+        ],
+        R0543: () => [
+          buildPoolVar('K50', '국50 + 잔여1(50)', { korean: 50, math: 0, inquiry: 0, _top: 50 }, ['math', 'english', 'inquiry', 'history']),
+          buildPoolVar('M50', '수50 + 잔여1(50)', { korean: 0, math: 50, inquiry: 0, _top: 50 }, ['korean', 'english', 'inquiry', 'history']),
+        ],
+        R0545: () => [
+          buildPoolVar('KH', '국·한50 + 수/영/탐1(50)', { korean: 25, math: 0, inquiry: 0, history: 25, _top: 50 }, ['math', 'english', 'inquiry']),
+          buildPoolVar('KM', '국·수50 + 한/영/탐1(50)', { korean: 25, math: 25, inquiry: 0, _top: 50 }, ['history', 'english', 'inquiry']),
+          buildPoolVar('MH', '수·한50 + 국/영/탐1(50)', { korean: 0, math: 25, inquiry: 0, history: 25, _top: 50 }, ['korean', 'english', 'inquiry']),
+        ],
+        R0562: () => [
+          {
+            ...buildPoolVar('I', '국·수·영 상위2(70) + 탐(30)', { korean: 0, math: 0, inquiry: 30 }, ['korean', 'math', 'english'], 2, [35, 35]),
+            historyScoring: { mode: 'bonus', pointsByGrade: zeroNinePts },
+          },
+          buildPoolVar('H', '국·수·영 상위2(70) + 한(30)', { korean: 0, math: 0, inquiry: 0, history: 30 }, ['korean', 'math', 'english'], 2, [35, 35]),
+        ],
+      };
+      CUSTOM_VARIANTS.R0122 = CUSTOM_VARIANTS.R0121;
+      CUSTOM_VARIANTS.R0563 = CUSTOM_VARIANTS.R0562;
+      CUSTOM_VARIANTS.R0884 = CUSTOM_VARIANTS.R0562;
+      formulas.push({
+        kind: 'bestOf',
+        id: r.rule_id,
+        universityId: univRec.id,
+        label: spec.label,
+        variants: CUSTOM_VARIANTS[r.rule_id](),
       });
     } else if (isBestTwoOfKme) {
       const zeroHist = { mode: 'bonus', pointsByGrade: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0, 8: 0, 9: 0 } };
