@@ -69,7 +69,7 @@ export const App: React.FC = () => {
   const fetchDefaultDataset = useCallback(async () => {
     setLoadError(null);
     try {
-      const url = `${import.meta.env.BASE_URL}data/masterDataset.json`;
+      const url = `${import.meta.env.BASE_URL}data/masterDataset.json?v=${SHARE_DATASET_VERSION}`;
       const res = await fetch(url);
       if (!res.ok) {
         throw new Error(`데이터셋을 불러오지 못했습니다 (HTTP ${res.status})`);
