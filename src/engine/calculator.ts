@@ -493,6 +493,7 @@ export function evaluateSingleFormula(
 
     const table = spec.conversionTableId ? tableMap.get(spec.conversionTableId) : undefined;
     let inqMax = examStats.inquiryMaxStd;
+    let inqNormOverride: number | undefined;
     if (spec.inquiryMetric === 'grade' && spec.areaGradeTable) {
       inqMax = 100;
     } else if (spec.inquiryMetric === 'percentile') {
@@ -504,11 +505,30 @@ export function evaluateSingleFormula(
       // 200점 고정 분모 체계에서는 탐구 1과목 평균 만점 100점 (= 2과목 합 200점) 기준
       inqMax = 100;
     } else if (spec.inquiryMetric === 'convertedStdScore' && table) {
-      const vals = Object.values(table.points);
-      const maxTablePoint = vals.length > 0 ? Math.max(...vals) : 0;
-      inqMax = maxTablePoint > 0 ? maxTablePoint : examStats.inquiryMaxStd;
+      if (table.socialPoints || table.sciencePoints) {
+        const getCatMax = (cat: InquiryCategory): number => {
+          const map =
+            cat === '과탐' && table.sciencePoints
+              ? table.sciencePoints
+              : cat === '사탐' && table.socialPoints
+                ? table.socialPoints
+                : table.points;
+          const vals = Object.values(map);
+          const m = vals.length > 0 ? Math.max(...vals) : 0;
+          return m > 0 ? m : examStats.inquiryMaxStd;
+        };
+        const normSum = effectiveInq.items.reduce(
+          (acc, item) => acc + (item.value / getCatMax(item.category)) * 100,
+          0
+        );
+        inqNormOverride = normSum / effectiveInq.items.length;
+      } else {
+        const vals = Object.values(table.points);
+        const maxTablePoint = vals.length > 0 ? Math.max(...vals) : 0;
+        inqMax = maxTablePoint > 0 ? maxTablePoint : examStats.inquiryMaxStd;
+      }
     }
-    const inqNorm = inqMax > 0 ? (inqAvgValue / inqMax) * 100 : 0;
+    const inqNorm = inqNormOverride ?? (inqMax > 0 ? (inqAvgValue / inqMax) * 100 : 0);
 
     const baseScore = spec.baseScore && spec.baseScore > 0 && spec.baseScore < spec.scale ? spec.baseScore : 0;
     const effectiveScale = spec.scale - baseScore;

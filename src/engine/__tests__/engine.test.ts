@@ -1362,4 +1362,70 @@ describe('csvAdapter and nationwide dataset validation', () => {
       expect(duksungPharm.spec.bonuses?.inquiryBonusRate).toBe(0.02);
     }
   });
+
+  it('matches official 2027 Ewha PDF worked examples and Dongguk official 2027 conversion tables (v15)', () => {
+    const convMap = new Map(DEFAULT_DATASET.conversionTables.map((t) => [t.id, t]));
+    const formulaMap = new Map(DEFAULT_DATASET.formulas.map((f) => [f.id, f]));
+
+    const ewhaTable = convMap.get('conv-u007')!;
+    expect(ewhaTable.socialPoints?.[100]).toBe(68.78);
+    expect(ewhaTable.sciencePoints?.[100]).toBe(69.75);
+    expect(convMap.get('conv-u012')!.points[100]).toBe(69.24);
+
+    // 이화여대 2027 공식 안내 PDF p.1~4 산출 예시 (국 119, 수 129, 영 2등급, 한 2등급)
+    const ewhaMixedSample: StudentScore = {
+      korean: { subject: '언어와 매체', stdScore: 119, percentile: 88, grade: 2 },
+      math: { subject: '미적분', stdScore: 129, percentile: 95, grade: 1 },
+      english: { grade: 2 },
+      inquiry1: { subject: '생활과 윤리', category: '사탐', stdScore: 62, percentile: 86, grade: 2 },
+      inquiry2: { subject: '지구과학Ⅰ', category: '과탐', stdScore: 65, percentile: 92, grade: 2 },
+      history: { grade: 2 },
+    };
+    const ewhaHumOut = calculateUniversityScore(
+      ewhaMixedSample,
+      formulaMap.get('R0021')!,
+      undefined,
+      DEFAULT_EXAM_STATS,
+      DEFAULT_DATASET.conversionTables
+    );
+    expect(ewhaHumOut.totalScore).toBeCloseTo(924.04, 1);
+
+    const ewhaNatSample: StudentScore = {
+      ...ewhaMixedSample,
+      korean: { subject: '화법과 작문', stdScore: 119, percentile: 88, grade: 2 },
+      inquiry1: { subject: '화학Ⅰ', category: '과탐', stdScore: 62, percentile: 86, grade: 2 },
+      inquiry2: { subject: '생명과학Ⅰ', category: '과탐', stdScore: 65, percentile: 92, grade: 2 },
+    };
+    const ewhaNatOut = calculateUniversityScore(
+      ewhaNatSample,
+      formulaMap.get('R0022')!,
+      undefined,
+      DEFAULT_EXAM_STATS,
+      DEFAULT_DATASET.conversionTables
+    );
+    expect(ewhaNatOut.totalScore).toBeCloseTo(939.93, 1);
+
+    const ewhaNursing = formulaMap.get('R0491')!;
+    if (ewhaNursing.kind === 'bestOf') {
+      expect(ewhaNursing.variants[0].bonuses).toBeUndefined();
+      expect(ewhaNursing.variants[1].bonuses?.inquiryBonusRate).toBe(0.06);
+    }
+    const ewhaNursOut = calculateUniversityScore(
+      ewhaMixedSample,
+      ewhaNursing,
+      undefined,
+      DEFAULT_EXAM_STATS,
+      DEFAULT_DATASET.conversionTables
+    );
+    expect(ewhaNursOut.totalScore).toBeCloseTo(933.89, 0);
+
+    const ewhaPharmOut = calculateUniversityScore(
+      ewhaMixedSample,
+      formulaMap.get('R0492')!,
+      undefined,
+      DEFAULT_EXAM_STATS,
+      DEFAULT_DATASET.conversionTables
+    );
+    expect(ewhaPharmOut.totalScore).toBeCloseTo(926.93, 1);
+  });
 });

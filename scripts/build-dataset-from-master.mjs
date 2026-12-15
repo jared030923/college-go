@@ -654,7 +654,12 @@ function main() {
     if (row.anchors_json) {
       try {
         const parsed = JSON.parse(row.anchors_json);
-        if (normalizeAnchors(parsed).length > 0) {
+        const isSplitObj =
+          parsed &&
+          typeof parsed === 'object' &&
+          !Array.isArray(parsed) &&
+          (parsed.social || parsed.science);
+        if (isSplitObj || normalizeAnchors(parsed).length > 0) {
           rawAnchorsById.set(row.conv_table_id, parsed);
         }
       } catch {
@@ -956,6 +961,7 @@ function main() {
       '한양대학교',
       '고려대학교 (세종캠퍼스)',
       '대구경북과학기술원',
+      '이화여자대학교',
     ]);
     const mentionsMaxStd = /최고점|최고표점|최고표준점수|표점만점/.test(`${r.raw_scale || ''} ${r.raw_metric || ''}`);
     const usesStd200 =
@@ -1318,6 +1324,7 @@ function main() {
           english: Number(m[3]),
           inquiry: Number(m[4]),
         },
+        ...(r.rule_id === 'R0491' && idx === 0 ? { bonuses: undefined } : {}),
       }));
       formulas.push({
         kind: 'bestOf',
@@ -1664,7 +1671,7 @@ function main() {
 
   const bundle = {
     version: '3.0.0',
-    updatedAt: '2026-12-14',
+    updatedAt: '2026-12-15',
     examStats: DEFAULT_EXAM_STATS,
     conversionTables,
     universities,
