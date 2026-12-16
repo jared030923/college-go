@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+﻿import { describe, expect, it } from 'vitest';
 import { DEFAULT_CONVERSION_TABLES } from '../../data/conversionTables.ts';
 import { CSAT_2027_CURVES } from '../../data/scoreDistribution.ts';
 import { DEFAULT_EXAM_STATS, SCORE_PRESETS } from '../../data/examStats.ts';
@@ -1466,5 +1466,23 @@ describe('csvAdapter and nationwide dataset validation', () => {
     for (const d of targetDepts) {
       expect(d.convTableStatus).toBe('공지완료');
     }
+  });
+
+  it('applies 2027 official guideline fixes: Inha bonus exceptions, 4-univ scales (v18)', () => {
+    const fm = new Map(DEFAULT_DATASET.formulas.map((f) => [f.id, f]));
+    const spec = (id: string) => {
+      const f = fm.get(id)!;
+      return f.kind === 'bestOf' ? f.variants[0] : f.spec;
+    };
+    expect(spec('R0058').bonuses).toBeUndefined();
+    expect(spec('R0059').bonuses).toBeUndefined();
+    for (const id of ['R0060', 'R0065']) {
+      expect(spec(id).bonuses?.inquiryBonusRate).toBe(0.03);
+      expect(spec(id).bonuses?.mathBonusRate).toBeUndefined();
+    }
+    expect(spec('R0023').scale).toBe(550);
+    expect(spec('R0583').scale).toBe(550);
+    expect(spec('R0985').scale).toBe(550);
+    expect(spec('R0987').scale).toBe(450);
   });
 });
